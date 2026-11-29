@@ -1,0 +1,54 @@
+{
+  "wax": {
+    "tip_to_bed_center_y_mm": -39.0,
+    "y_samples_frame_mm": [
+      -99,
+      -70,
+      -35,
+      0,
+      29,
+      65,
+      97
+    ],
+    "shell_and_canopy_collision": {
+      "-99": [],
+      "-70": [],
+      "-35": [],
+      "0": [],
+      "29": [],
+      "65": [],
+      "97": []
+    },
+    "nominal_axis_only_bed_y_mm": [
+      -90,
+      60.0
+    ],
+    "nominal_axial_y_width_mm": 150.0
+  },
+  "pla": {
+    "tip_to_bed_center_y_mm": -12.0,
+    "y_samples_frame_mm": [
+      -99,
+      -70,
+      -35,
+      0,
+      29,
+      65,
+      97
+    ],
+    "shell_and_canopy_collision": {
+      "-99": [],
+      "-70": [],
+      "-35": [],
+      "0": [],
+      "29": [],
+      "65": [],
+      "97": []
+    },
+    "nominal_axis_only_bed_y_mm": [
+      -90,
+      87.0
+    ],
+    "nominal_axial_y_width_mm": 177.0
+  }
+}

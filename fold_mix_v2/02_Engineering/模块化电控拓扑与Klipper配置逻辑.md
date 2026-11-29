@@ -1,0 +1,339 @@
+# Fold Mix v2.0 模块化电控拓扑与 Klipper 配置逻辑
+
+> 版本：2026-11-27 / v2.0  
+> 适用平台：Fold Mix 桌面折叠制造平台（主机 Manta M8P V2.0 + CB1 / 打印头 EBB42 & EBB36 CAN V1.2 / 独立备料站外设）  
+> 状态说明：本文件定义 v2.0 电控系统架构、硬件互锁回路与 Klipper 固件配置逻辑（当前架构为 `DECIDED`，具体引脚号、UUID、偏置与加速度阈值须在装机后实测校准，当前标记为 `TARGET/TBD`）。
+
+---
+
+## 1. 电控架构改版背景与核心原则
+
+v1.0 方案采用 `Hirose HR10 12 芯` 硬连线直驱打印头，存在三大工程风险：（1）两路加热 + 两路测温 + 4 线步进电机刚好占满 12 芯，**无独立接地与扩展余量**；（2）单触点目录额定仅 2 A，双温区加热与电机并跑时温升与降额风险高；（3）12 芯粗线束弯折刚度大，不适配龙门 90° 后倒 + 196 mm 回抽折展包络。
+
+v2.0 全面转向 **Klipper + CAN-bus 模块化总线架构**：
+- **驱动与加热下沉**：将挤出电机驱动（TMC2209）、温控 MOS、测温采集（NTC/PT1000）与加速度计（ADXL345）全部下沉至各打印头本地 CAN 工具板。
+- **机身至打印头仅留 4 芯**：`24V`、`GND`、`CAN_H`、`CAN_L`，经 [Amass XT30(2+2)](https://evelta.com/amass-xt30-2-2-fgb-xt30-2-2-pb-mgb-connector-plug-male-female/) 混合快插完成机械与电气同步快换。
+- **硬件级折叠安全互锁**：不依赖软件兜底，双立柱展开位硬定位座串联微动开关，物理切断动力与加热供电回路。
+
+---
+
+## 2. 系统电控拓扑与配电架构
+
+### 2.1 整机电气拓扑图
+
+```text
+[AC 220V 市电] ──(船型开关 + 5A 保险丝 + PE 接地)──> [Mean Well UHP-200-24 (后底仓)]
+                                                          │ 24V DC / 8.4A / 201.6W
+                   ┌──────────────────────────────────────┴──────────────────────────────────────┐
+                   │ (常供电逻辑轨 24V_LOGIC，经 3A 保险丝)                                      │ (互锁受控动力/加热轨 24V_PWR_SAFE)
+                   ▼                                                                             ▼
+      [Manta M8P V2.0 + CB1]                                                 [急停开关 NC] ──串联──> [左柱展开互锁 NO] ──串联──> [右柱展开互锁 NO]
+       (右舱下层隔离干区)                                                                        │ (仅当急停未拍下 且 左右立柱均完全展开锁紧时闭合)
+        ├── Motor1: X 轴步进 (TMC2209)                                                           ▼
+        ├── Motor2: Y 轴步进 (TMC2209)                                               [24V 安全继电器 / 高侧大电流 MOSFET 线圈]
+        ├── Motor3: Z_L 左立柱独立 Z 步进 (TMC2209)                                              │ (主触点吸合后供电；同时输出状态信号给 M8P GPIO)
+        ├── Motor4: Z_R 右立柱独立 Z 步进 (TMC2209)                                              ├──> M8P MOTOR_POWER (X/Y/Z 动力供电)
+        ├── BED_OUT: 180×180 热床 (PLA 模式启用 / 蜡材模式软硬禁能)                              ├──> M8P BED_IN (热床加热供电)
+        ├── 120Ω CAN 终端电阻 + 内置 CAN 收发器                                                  └──> [4 芯脐带线 24V_TOOL] ──┐
+        │     ├──(CAN_H / CAN_L 内部总线)──────────────────────────────────────────────────────────────────────────────────┼──> [XT30(2+2) 快插母座]
+        │     └──(后侧壁 4 芯 CAN/RS485 扩展口)──> [第 7 组独立备料站外设 (ESP32 + SHT30 + PTC)]                           │         │ (冷态断电快换)
+        └── USB-C / 网口 / 调试口 ──> 引出至箱体右侧壁面板                                                                 │         ▼
+                                                                                                                           │  [打印头本地 CAN 工具板]
+                                                                                                                           │  • 蜡材头: EBB42 CAN V1.2 (120Ω)
+                                                                                                                           │  • PLA 头: EBB36 CAN V1.2 (120Ω)
+```
+
+### 2.2 核心器件空间与功率校核
+
+| 模块 | 选型参考 | 关键尺寸 / 规格 | 空间布局与工程约束 | 状态 |
+|---|---|---|---|---|
+| 开关电源 | [Mean Well UHP-200-24](https://www.newark.com/mean-well/uhp-200-24/power-supply-ac-dc-24v-8-4a/dp/01AH8009) | `194 × 55 × 26 mm`，24 V / 8.4 A / 201.6 W，无风扇自然散热 | 置于**箱体后底仓**（2040 纵梁间/后侧），重心下沉后移；底面紧贴铝板散热，避让 Y 轴导轨与 M08 排料盒 | `VERIFIED`（规格） / `TARGET`（装机） |
+| 主控 + 上位机 | [BIGTREETECH Manta M8P V2.0](https://global.bttwiki.com/M8P-V2_0.html) + CB1 | `170 × 102.7 mm`，STM32H723，8 驱动位，原生 CAN | 置于**右舱下层隔离干区**（可用平面 `117 × 299 mm`，上层停放厚约 59 mm 冷头，中间双层隔板隔离涉蜡区） | `VERIFIED`（规格） / `TARGET`（装机） |
+| 4 芯快插 | [Amass XT30(2+2)](https://bharatskytech.com/product/amass-xt3022-female-connector-xt3022-f-g-b-drone-connectors/) | 2 电源（15 A 连续 / 20 A 峰值）+ 2 信号，500 V DC，UL94-V0 | 安装于 MGN12H 换头背板顶部/冷侧；严禁带电热插拔，温升验证见 V2 | `VERIFIED`（规格） / `TBD`（V2 实测） |
+| 蜡头工具板 | [BIGTREETECH EBB42 CAN V1.2](https://global.bttwiki.com/EBB%2042%20CAN.html) | 适配 NEMA17（31×31 mm 孔距），STM32G0B1 + TMC2209 + ADXL345 + MAX31865 | `HE0` 最大 5 A、`FAN0/1` 最大 1 A、**单板总电流 < 6 A**（见下节双温区校核） | `VERIFIED`（规格） / `TARGET`（装机） |
+| PLA 头工具板 | [BIGTREETECH EBB36 CAN V1.2](https://global.bttwiki.com/EBB%2036%20CAN.html) | `51.5 × 37 mm`，STM32G0B1 + TMC2209 + ADXL345 | 适配轻量挤出头（36 圆电机或背板转接），驱动热端加热、喉管/吹料风扇与限位 | `VERIFIED`（规格） / `TARGET`（装机） |
+
+---
+
+## 3. 接线定义、双温区功率分配与硬件互锁回路
+
+### 3.1 `XT30(2+2)` 4 芯快插与脐带线定义
+
+| 触点位置 | 信号名称 | 线规与材质建议 | 额定电流 / 电气要求 | 备注 |
+|---|---|---|---|---|
+| **P+（粗针正极）** | `24V_TOOL` | 16–18 AWG 高柔性特氟龙/硅胶多股线（红） | 负载 ≤ 6 A（插头额定 15 A 连续，留足降额） | 由折叠互锁继电器后端引出 |
+| **P-（粗针负极）** | `GND_TOOL` | 16–18 AWG 高柔性特氟龙/硅胶多股线（黑） | 与主机 24 V 负极共地 | 严禁反接 |
+| **S1（细针 1）** | `CAN_H` | 22–24 AWG 双绞硅胶线（黄） | 1 Mbps 波特率，两端各接 120 Ω 终端电阻 | 必须与 `CAN_L` 紧密双绞抗 PWM 干扰 |
+| **S2（细针 2）** | `CAN_L` | 22–24 AWG 双绞硅胶线（绿） | 与 `CAN_H` 组成差分对 | 过铰链轴心处留圆弧 Service Loop |
+
+> **走线规范**：严禁在龙门 90° 翻转轴心使用硬质工程拖链硬折。4 芯脐带线在右柱铰链旋转中心做直径 ≥ 35 mm 的圆弧过渡环（Service Loop），随后沿 L300 滑轨外侧槽走低高度柔性拖链入箱体右舱下层干区。
+
+### 3.2 蜡头双温区在 EBB42 CAN V1.2 上的驱动策略（关键工程注意）
+
+根据 [BIGTREETECH EBB36/EBB42 CAN V1.2 手册](https://www.scribd.com/document/816548607/BIGTREETECH-EBB36-CAN-V1-1-User-Manual)，单块 EBB42 提供 1 路大电流加热口（`HE0`，最大 5 A）、2 路 PWM 风扇口（`FAN0`/`FAN1`，各最大 1 A）及 2 路测温口（`TH0` 100K NTC + `MAX31865` PT100/PT1000），**全板总电流须 < 6 A**。针对蜡头上下独立双温区（工作温区约 45–65 °C，无需高温热端功率）：
+
+- **温区 1（短筒身导热套加热片）**：接入 `HE0`（24 V，目标功率 `30–40 W`，约 `1.25–1.67 A`），测温接 `TH0`（100K NTC 3950）。
+- **温区 2（喷嘴后座弧形加热片）**：
+  - **方案 A（轻量直驱，优先）**：若喷嘴弧形加热片功率 **≤ 18 W**（≤ 0.75 A @ 24 V），可直接接入 `FAN0`（额定 1 A），并在 Klipper 中配置为 `[heater_generic wax_nozzle]`（`max_power: 0.85`），测温接 `MAX31865`（PT1000）。
+  - **方案 B（外置微型 MOSFET，功率 > 18 W 时必选）**：由 `FAN0` 输出低电流 PWM 信号驱动一块贴装在蜡头冷侧的微型 24 V MOSFET 模块（额定 ≥ 5 A），直接从 `XT30(2+2)` 后端 `24V_TOOL` 取电，避免烧毁 EBB42 风扇 MOS。
+- **整头峰值电流核算**：筒身 40 W（1.67 A）+ 喷嘴 18 W（0.75 A）+ NEMA17 驱动（~0.8 A RMS @ 24 V 折算母线约 0.4 A）+ 逻辑（0.15 A）≈ **3.0 A**，远低于 `XT30(2+2)` 15 A 连续额定与 EBB42 6 A 整板上限。
+
+### 3.3 折叠展开位硬件互锁回路（P0 安全底线）
+
+1. **机械布置**：在左右 2020 立柱展开位硬定位座上各安装 1 枚常开（NO）微动开关（候选 [Omron SS-5GL](https://omronfs.omron.com/en_US/ecb/products/pdf/en-ss.pdf) 或超小型 [D2F-L](https://omronfs.omron.com/en_US/ecb/products/pdf/en-d2f.pdf)）；仅当立柱完全展开贴合硬定位面且 M6 手拧锁止压紧到位时，两枚开关同时被压合导通。
+2. **电气串联逻辑**：`24V_LOGIC` → `急停开关 (NC)` → `左柱微动 (NO)` → `右柱微动 (NO)` → `24V 安全继电器线圈 (K1)` → `GND`。
+3. **双层保护效果**：
+   - **硬件强制断电**：任一立柱未展开锁紧、折展中或拍下急停时，K1 立即释放，**物理切断** M8P 电机动力供电（`MOTOR_POWER`）、热床供电（`BED_IN`）与 `XT30(2+2)` 打印头 24 V 供电，同时主板 5 V/24 V 逻辑与 CB1 保持在线不掉电。
+   - **软件状态联动**：K1 辅助触点（或经光耦分压）接入 M8P 闲置限位口（如 `^!PF0`），Klipper 通过 `[gcode_button fold_interlock]` 实时监测，展开解锁瞬间触发 `M112` 或停止任务并弹窗告警。
+
+### 3.4 主机后侧壁备料站扩展通信口
+
+在主机后侧壁预留 1 个 4 芯航空/工业快插（如 GX12-4 或 Molex Micro-Fit 4-pin），用于与第 7 组独立备料站（自带独立电源，不占用主机驱动位）联动：
+- **Pin 1**：`CAN_H`（或 `RS485_A`）
+- **Pin 2**：`CAN_L`（或 `RS485_B`）
+- **Pin 3**：`GND_ISO`（信号参考地）
+- **Pin 4**：`AUX_SYNC / READY`（备料站温控就绪干接点或备用）
+
+---
+
+## 4. 模块自动识别与 Klipper 固件配置架构
+
+### 4.1 配置文件目录结构
+
+采用主从分层 Include 架构，避免每次换头手动改 `printer.cfg`：
+
+```text
+~/printer_data/config/
+├── printer.cfg                 # 主机骨架：Manta M8P V2.0、X/Y/双Z、热床、互锁按钮、基础运动学
+├── macros_fold_calib.cfg       # 折叠展开自检：Z_TILT_ADJUST、SET_SKEW 标定与加载
+├── macros_wax_extrusion.cfg    # 蜡材活塞头专用：关 PA、启动预压、停机/空移定量回抽卸压
+├── toolhead_active.cfg         # 由上电自检脚本自动软链接指向 pla 或 wax 配置
+├── toolheads/
+│   ├── toolhead_pla.cfg        # PLA 头 CAN UUID、单温区热端、Input Shaper、Y 偏置 -12 mm、软限位
+│   └── toolhead_wax.cfg        # 蜡材头 CAN UUID、双温区、限速限加、Input Shaper、Y 偏置 -39 mm、软限位
+```
+
+### 4.2 上电自动识别打印头逻辑（CAN UUID 方案）
+
+由于两套打印头各自搭载独立的 EBB CAN 工具板，其 STM32 芯片出厂自带全球唯一 12 位十六进制 `canbus_uuid`：
+1. **断电换头 → 上电开机**：CB1 启动后，在 `klipper.service` 启动前由 systemd Oneshot 脚本（`foldmix-head-detect.sh`）调用 `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` 扫描在线节点。
+2. **自动匹配与软链接切换**：
+   - 检出 `UUID_PLA` → `ln -sf toolheads/toolhead_pla.cfg toolhead_active.cfg`；
+   - 检出 `UUID_WAX` → `ln -sf toolheads/toolhead_wax.cfg toolhead_active.cfg`；
+   - 未检出任何头（冷态收纳/空载状态）→ 链接至安全空载配置 `toolhead_none.cfg`（禁止加热与挤出，仅允许检修与回零检查）。
+3. **备选兜底（识别电阻方案）**：若后续开发无 MCU 的轻量被动执行器，可在工具座预留 1 路 ADC 识别脚，通过不同上拉分压电阻区分模块类型。
+
+---
+
+## 5. 核心 Klipper 配置逻辑与宏模板
+
+> **注意**：下方引脚编号（如 `PF0`、`EBBCan:PB13`）为基于 Manta M8P V2.0 与 EBB42 V1.2 官方原理图的**工程配置模板**，装机通电前必须对照实物丝印逐一复核。
+
+### 5.1 折叠展开自动标定（双独立 Z 调平 + YZ 垂直度 Skew 补偿）
+
+每次展开龙门并锁紧 M6 压紧件后，必须执行一次 `FOLD_UNFOLD_CALIBRATE` 宏：
+
+```ini
+# === printer.cfg 片段：双独立 Z 轴与 Z_TILT ===
+[stepper_z]                     # 左立柱 2020 Z 电机 (Motor3)
+step_pin: PB8
+dir_pin: PB7
+enable_pin: !PE0
+microsteps: 16
+rotation_distance: 8            # 按实际丝杆导程核对 (TARGET)
+endstop_pin: probe:z_virtual_endstop
+position_min: -2.0
+position_max: 165               # 动态受当前头软限位约束
+
+[stepper_z1]                    # 右立柱 2020 Z 电机 (Motor4，独立驱动)
+step_pin: PB4
+dir_pin: PB3
+enable_pin: !PB6
+microsteps: 16
+rotation_distance: 8
+
+[z_tilt]
+# 左右立柱中心距 270 mm，以床面中心为基准对称布置
+z_positions:
+    -45, 90
+    225, 90
+points:
+    20, 90
+    160, 90
+speed: 80
+horizontal_move_z: 8
+retries: 5
+retry_tolerance: 0.02           # 消除折叠复位 ≤0.5 mm 的 X 梁左右倾角
+
+[skew_correction]               # 用于补偿 90° 翻转铰链的固定 YZ 垂直度倾角
+
+# === macros_fold_calib.cfg ===
+[gcode_button fold_interlock]
+pin: ^!PF0                      # 接安全继电器 K1 辅助状态反馈触点
+press_gcode:
+    RESPOND TYPE=echo MSG="Fold Mix: 龙门展开互锁已锁紧，动力与加热允许使能。"
+release_gcode:
+    RESPOND TYPE=error MSG="Fold Mix SAFETY: 检测到龙门互锁断开！强制停机！"
+    M112
+
+[gcode_macro FOLD_UNFOLD_CALIBRATE]
+description: 每次折叠展开锁紧后执行：回零 -> 双Z调平 -> 加载铰链 YZ Skew 矩阵
+gcode:
+    G28
+    Z_TILT_ADJUST
+    G28 Z
+    SKEW_PROFILE LOAD=hinge_yz_baseline
+    RESPOND TYPE=echo MSG="展开标定完成：已消除 X 梁倾斜并加载 YZ 垂直度补偿。"
+```
+
+> **YZ 垂直度 Skew 标定方法**：首次装配锁紧后，用标准直角尺/标定块打印或打表测得 YZ 平面固定倾角（AC、BD、AD 三边长），执行 `CALC_MEASURED_SKEW` 与 `SKEW_PROFILE SAVE=hinge_yz_baseline` 固化至 `printer.cfg`；后续每次展开自动加载，只需机械复位偏差 ≤ 0.5 mm（V1 判据）即可由软件兜底。
+
+### 5.2 分头动力学切换、喷嘴 XY 偏置与动态软限位
+
+```ini
+# === toolheads/toolhead_pla.cfg ===
+[mcu EBBCan]
+canbus_uuid: <TBD_PLA_EBB36_UUID>
+
+[adxl345]
+cs_pin: EBBCan:PB12
+spi_software_sclk_pin: EBBCan:PB10
+spi_software_mosi_pin: EBBCan:PB11
+spi_software_miso_pin: EBBCan:PB2
+
+[input_shaper]
+# PLA 轻量头独立扫频参数 (实测后替换)
+shaper_type_x: mzv
+shaper_freq_x: 55.0             # TARGET
+shaper_type_y: mzv
+shaper_freq_y: 45.0             # TARGET
+
+[gcode_macro APPLY_HEAD_PROFILE_PLA]
+description: 加载 PLA 头动力学上限、XY 偏置与软限位
+gcode:
+    SET_VELOCITY_LIMIT VELOCITY=150 ACCEL=2500 SQUARE_CORNER_VELOCITY=5.0
+    # v1 CAD 参考：PLA 喷嘴相对原床中心偏前 12 mm（装机实测后更新）
+    SET_GCODE_OFFSET X=0.0 Y=-12.0 Z=0.0 MOVE=0
+    RESPOND TYPE=echo MSG="已切换至 PLA 验证头配置 (Y_offset=-12mm, MaxAccel=2500)。"
+```
+
+```ini
+# === toolheads/toolhead_wax.cfg ===
+[mcu EBBCan]
+canbus_uuid: <TBD_WAX_EBB42_UUID>
+
+[adxl345]
+cs_pin: EBBCan:PB12
+spi_software_sclk_pin: EBBCan:PB10
+spi_software_mosi_pin: EBBCan:PB11
+spi_software_miso_pin: EBBCan:PB2
+
+[input_shaper]
+# 满载蜡材活塞头质量显著增大，必须单独扫频保存低频整形参数
+shaper_type_x: ei
+shaper_freq_x: 28.0             # TARGET (实测后替换)
+shaper_type_y: mzv
+shaper_freq_y: 32.0             # TARGET (实测后替换)
+
+[extruder]
+# 第 8 组 NEMA17 + TR8×2 丝杆活塞驱动 (导程 2 mm)
+step_pin: EBBCan:PD0
+dir_pin: EBBCan:PD1
+enable_pin: !EBBCan:PD2
+microsteps: 16
+# 换算基准：Ø16 mm 活塞截面积 ≈ 201.06 mm²，丝杆导程 2 mm/rev
+# 若切片机按等效直径或体积映射，须在 B 台架标定 rotation_distance
+rotation_distance: 2.0          # TARGET (按导程 2 mm 基准待标定)
+nozzle_diameter: 1.350          # 候选 1.20 / 1.35 mm
+filament_diameter: 16.000       # 短筒内径 Ø16 mm
+heater_pin: EBBCan:PB13         # 温区 1：短筒身导热套 (HE0, max 5A)
+sensor_type: Generic 3950
+sensor_pin: EBBCan:PA3          # TH0
+min_temp: 5
+max_temp: 85                    # 蜡材安全上限保护，防过热碳化
+min_extrude_temp: 38
+pressure_advance: 0.0           # 强制关闭常规 Pressure Advance！
+
+[heater_generic wax_nozzle]
+# 温区 2：喷嘴后座独立弧形加热片 (方案A接 FAN0 ≤18W；超 18W 改外置 MOSFET)
+heater_pin: EBBCan:PA0
+max_power: 0.85
+sensor_type: MAX31865
+sensor_pin: EBBCan:PA4
+spi_bus: spi1
+rtd_nominal_r: 1000             # PT1000 推荐
+rtd_reference_r: 4300
+control: pid
+pid_Kp: 20.0                    # TARGET (台架 PID 整定)
+pid_Ki: 1.0
+pid_Kd: 80.0
+min_temp: 5
+max_temp: 85
+
+[gcode_macro APPLY_HEAD_PROFILE_WAX]
+description: 强制限速限加、加载蜡头 XY 偏置与冷床围边/M08 排料盒避让软限位
+gcode:
+    # 蜡头质量大且重心偏前，强制限速限加防止失步与过冲
+    SET_VELOCITY_LIMIT VELOCITY=40 ACCEL=350 SQUARE_CORNER_VELOCITY=2.0
+    SET_PRESSURE_ADVANCE ADVANCE=0.0
+    # v1 CAD 参考：蜡头喷嘴相对床心偏前 39 mm（装机实测后更新）
+    SET_GCODE_OFFSET X=0.0 Y=-39.0 Z=0.0 MOVE=0
+    # 蜡材模式强制关闭热床加热
+    M140 S0
+    RESPOND TYPE=echo MSG="已切换至蜡材活塞头配置 (PA=0, MaxAccel=350, Y_offset=-39mm, 热床已关闭)。"
+```
+
+> **动态软限位保护（防撞冷床围边与 M08 排料盒）**：在 `toolhead_wax.cfg` 中将 `[stepper_x]` / `[stepper_y]` 的有效打印软限位覆盖收紧至扣除冷床防溢围边与床角 M08 排料盒后的安全矩形（目标 `150 × 150 mm`，精确坐标待 v2.0 CAD 重跑与实机标定后填入）；排料动作仅允许通过专用宏 `WAX_PURGE_AT_M08` 以低速抬 Z 越过围边后进入 M08 盒上方执行。
+
+### 5.3 蜡材活塞头挤出控制宏（关闭 PA + 预压 + 定量回抽卸压）
+
+相变蜡材在半熔融态具有明显触变性与可压缩气泡，且 TR8×2 梯形丝杆存在机械背隙，常规 FDM 的 Pressure Advance 会引发高频加减速震荡与滴漏。因此强制关闭 PA，改用**启动预压 + 空移/停机定量回抽卸压**宏：
+
+```ini
+# === macros_wax_extrusion.cfg ===
+[gcode_macro WAX_PRIME_PRELOAD]
+description: 启动前定量预压，消除 TR8×2 丝杆背隙并建立稳定腔压（在 M08 排料盒上方执行）
+gcode:
+    {% set preload_mm = params.PRELOAD|default(0.6)|float %}   # TARGET: 丝杆轴向推进量 (mm)
+    {% set speed_mm_s = params.SPEED|default(1.5)|float %}
+    SET_PRESSURE_ADVANCE ADVANCE=0.0
+    M83                                                         # 挤出机相对坐标模式
+    G1 E{preload_mm} F{speed_mm_s * 60}
+    G4 P800                                                     # 静置 0.8s 观察喷嘴出丝连续性
+    RESPOND TYPE=echo MSG="蜡头预压完成 (推进 {preload_mm} mm)。"
+
+[gcode_macro WAX_TRAVEL_DEPRESSURIZE]
+description: 空移前快速定量回抽卸压，抑制跨区空移滴蜡（切片机 Retraction 钩子调用）
+gcode:
+    {% set retract_mm = params.RETRACT|default(0.45)|float %}   # TARGET: 实测整定
+    {% set speed_mm_s = params.SPEED|default(6.0)|float %}
+    M83
+    G1 E-{retract_mm} F{speed_mm_s * 60}
+    G4 P150                                                     # 短暂泄压等待
+
+[gcode_macro WAX_TRAVEL_RECOVER]
+description: 空移到位后恢复腔压（切片机 Unretract 钩子调用）
+gcode:
+    {% set recover_mm = params.RECOVER|default(0.42)|float %}   # 略小于回抽量以防起笔堆料
+    {% set speed_mm_s = params.SPEED|default(3.0)|float %}
+    M83
+    G1 E{recover_mm} F{speed_mm_s * 60}
+
+[gcode_macro WAX_STOP_RELIEF]
+description: 停机、暂停或换筒前强制大幅回退卸压，严禁带压拔出快退销
+gcode:
+    {% set relief_mm = params.RELIEF|default(2.0)|float %}
+    M83
+    G1 E-{relief_mm} F360
+    M400
+    RESPOND TYPE=echo MSG="已完成停机卸压回抽 ({relief_mm} mm)，可安全移动至停靠位。"
+```
+
+---
+
+## 6. 装机前电气与固件验收检查清单
+
+1. **互锁优先检查**：不插打印头、不接加热负载，先用万用表通断档验证左右柱展开互锁串联回路，确认任一侧松开 1 mm 即刻断开 K1 线圈。
+2. **CAN 终端电阻检查**：断电状态下测 `XT30(2+2)` 的 `CAN_H` 与 `CAN_L` 间直流电阻应为 **60 Ω**（主板端 120 Ω ∥ 工具板端 120 Ω）。
+3. **V2 通流与抗干扰测试**：先用模拟满功率负载跑通 30 分钟温升（< 15 °C）与 CAN 零丢包测试，再接入真实双温区蜡头。
+4. **蜡头热失控保护**：确认 Klipper `[verify_heater extruder]` 与 `[verify_heater wax_nozzle]` 已启用，最高温度硬上限锁死在 `85 °C`。
