@@ -2,13 +2,22 @@
 
 可折叠 3D 打印机方案的研究、点评、技术规划与开放项目参考资料。
 
+## 当前主线：Fold Mix v2.1 / R2（2026-11-29）
+
+第 11 组折叠主机、第 8 组挤出头与第 7 组备料仓已汇入 Fold Mix 模块化桌面折叠制造平台。最新工程文档、R2 A1 打印与试装包、课堂汇报和三组采购清单位于 `fold_mix_v2/`。
+
+- [Fold Mix 文件导航与验证边界](fold_mix_v2/00_项目导航.md)
+- [大体积 CAD 源件云盘索引](fold_mix_v2/LARGE_FILES_INDEX.md)
+
+早期仿真与选型结论保留在下文作为第一阶段归档，不替代当前 Fold Mix 方案口径。
+
 ## 当前任务
 
 折叠是已确定的工程任务。围绕一台具体打印机，研究其龙门／立柱及关联杆件如何折叠、收纳、展开、锁紧和恢复打印；首版不叠加 AI、五轴、长打印或自动展开。
 
 **先读：`docs/planning/现有准备工作总结.md`。**
 
-## 全方案仿真当前结论（2026-11-14）
+## 第一阶段全方案仿真归档（2026-11-14）
 
 已完成 F01–F14 与剪刀式 Z 轴 SCZ 的统一参数化初筛、优化和可行性筛选：
 
@@ -27,7 +36,7 @@
 - [实物验证计划](simulation/verification/PHYSICAL_VALIDATION_PLAN.md)
 - [实物材料清单](simulation/verification/third_option_bom.csv)（48 项，概念估算，不是报价）
 
-当前成果已同步到 GitHub `main` 与 `feature/full-mechanism-simulation` 分支；尚未把仿真候选当作实机可行产品。
+该阶段成果已同步到 GitHub `main` 与 `feature/full-mechanism-simulation` 分支；尚未把仿真候选当作实机可行产品。
 
 ## 文件导航
 

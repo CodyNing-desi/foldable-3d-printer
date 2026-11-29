@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fold Mix v2.0｜3D 装配指导与改版讲解动画</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    canvas { display: block; outline: none; touch-action: none; }
+    .step-pill::-webkit-scrollbar { display: none; }
+    .step-pill { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"] { accent-color: #2563EB; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm flex items-center justify-center">FM</div>
+      <div>
+        <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Fold Mix v2.0｜3D 装配指导与改版讲解动画</h1>
+        <p class="text-xs text-slate-500">第 7、8、11 组联合宣讲 · 560×455×245 mm 模块化折叠制造平台</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 flex-wrap">
+      <button id="btnAutoPlay" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition flex items-center gap-1.5">
+        <span id="playIcon">▶</span><span id="playLabel">自动播放讲解</span>
+      </button>
+      <button id="btnSwapHead" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition">
+        当前：蜡材活塞头 (EBB42)
+      </button>
+      <button id="btnResetCam" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition">
+        重置视角
+      </button>
+    </div>
+  </header>
+
+  <!-- Step Selector Strip -->
+  <nav class="bg-white border-b border-slate-200 px-3 py-2 shrink-0">
+    <div id="stepNav" class="step-pill flex items-center gap-1.5 overflow-x-auto"></div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
+
+    <!-- Left: 3D Interactive Viewport -->
+    <section class="relative flex-1 min-h-[380px] lg:min-h-0 bg-gradient-to-b from-slate-100 to-slate-200 flex flex-col">
+      <div id="viewport" class="relative flex-1 w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+      <!-- Floating Top-Left HUD: Status & Safety Interlock -->
+      <div class="pointer-events-none absolute top-3 left-3 flex flex-col gap-1.5">
+        <div id="hudEnvelope" class="bg-white/90 backdrop-blur border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs shadow-sm">
+          <span class="font-semibold text-slate-800">外包络：</span><span id="hudDimText" class="text-blue-700 font-mono font-semibold">560 × 455 × 417 mm（展开态）</span>
+        </div>
+        <div id="hudInterlock" class="bg-emerald-50/95 backdrop-blur border border-emerald-200 rounded-lg px-2.5 py-1 text-xs shadow-sm flex items-center gap-1.5">
+          <span id="interlockDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="interlockText" class="text-emerald-800 font-medium">互锁状态：双柱已锁紧 · 24V 动力/加热允许使能</span>
+        </div>
+      </div>
+
+      <!-- Floating Top-Right Camera Presets -->
+      <div class="absolute top-3 right-3 flex flex-wrap gap-1 justify-end max-w-[230px]">
+        <button data-cam="iso" class="cam-btn px-2 py-1 rounded bg-white/90 hover:bg-white border border-slate-200 text-[11px] font-medium text-slate-700 shadow-sm">等轴测</button>
+        <button data-cam="top" class="cam-btn px-2 py-1 rounded bg-white/90 hover:bg-white border border-slate-200 text-[11px] font-medium text-slate-700 shadow-sm">俯视布局</button>
+        <button data-cam="rightbay" class="cam-btn px-2 py-1 rounded bg-white/90 hover:bg-white border border-slate-200 text-[11px] font-medium text-slate-700 shadow-sm">右舱干区</button>
+        <button data-cam="rear" class="cam-btn px-2 py-1 rounded bg-white/90 hover:bg-white border border-slate-200 text-[11px] font-medium text-slate-700 shadow-sm">后底仓电源</button>
+      </div>
+
+      <!-- Bottom Interactive Sliders Bar -->
+      <div class="bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 flex-1 min-w-[180px]">
+          <label for="explodeSlider" class="text-xs font-semibold text-slate-700 whitespace-nowrap">💥 爆炸视图</label>
+          <input id="explodeSlider" type="range" min="0" max="100" value="0" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer" />
+          <span id="explodeVal" class="text-xs font-mono text-slate-600 w-9 text-right">0%</span>
+        </div>
+        <div class="flex items-center gap-2.5 flex-1 min-w-[200px]">
+          <label for="foldSlider" class="text-xs font-semibold text-slate-700 whitespace-nowrap">📐 折展收纳</label>
+          <input id="foldSlider" type="range" min="0" max="100" value="0" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer" />
+          <span id="foldVal" class="text-xs font-mono text-slate-600 w-9 text-right">0%</span>
+        </div>
+        <div class="text-[11px] text-slate-500 hidden sm:block">左键旋转 · 滚轮缩放 · 空格播放</div>
+      </div>
+    </section>
+
+    <!-- Right: Presenter & Assembly Guide Panel -->
+    <aside class="w-full lg:w-[400px] xl:w-[430px] bg-white border-t lg:border-t-0 lg:border-l border-slate-200 flex flex-col shrink-0">
+      <div class="p-4 flex-1 overflow-y-auto space-y-3.5">
+        <!-- Group Badge + Step Counter -->
+        <div class="flex items-center justify-between gap-2">
+          <span id="stepGroup" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">三组协同</span>
+          <span id="stepCounter" class="text-xs font-mono text-slate-500">STEP 1 / 8</span>
+        </div>
+
+        <!-- Title & Subtitle -->
+        <div>
+          <h2 id="stepTitle" class="text-lg font-bold text-slate-900 leading-snug"></h2>
+          <p id="stepSubtitle" class="text-xs text-slate-500 mt-1"></p>
+        </div>
+
+        <!-- Why Changed Box -->
+        <div class="rounded-xl bg-amber-50/80 border border-amber-200/80 p-3">
+          <div class="text-xs font-bold text-amber-900 mb-1">💡 为什么这么改（对比 v1 痛点）</div>
+          <p id="stepWhy" class="text-xs text-amber-950/90 leading-relaxed"></p>
+        </div>
+
+        <!-- Industry Benchmark Box -->
+        <div class="rounded-xl bg-blue-50/70 border border-blue-200/70 p-3">
+          <div class="text-xs font-bold text-blue-900 mb-1">🏆 行业成熟案例对标</div>
+          <p id="stepBenchmark" class="text-xs text-blue-950/90 leading-relaxed"></p>
+        </div>
+
+        <!-- Step-by-Step Assembly Instructions -->
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+          <div class="text-xs font-bold text-slate-900 mb-2">🔧 现场怎么组装（按顺序操作）</div>
+          <ol id="stepAssembly" class="space-y-1.5 text-xs text-slate-700 list-decimal list-inside leading-relaxed"></ol>
+        </div>
+
+        <!-- Red-Line Pitfall Warning -->
+        <div class="rounded-xl bg-rose-50 border border-rose-200 p-3">
+          <div class="text-xs font-bold text-rose-900 mb-1">⚠️ 装配与采购防错红线</div>
+          <p id="stepPitfall" class="text-xs text-rose-900/90 leading-relaxed"></p>
+        </div>
+
+        <!-- Color Legend -->
+        <div class="pt-1 flex flex-wrap gap-2 text-[11px] text-slate-600">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400 inline-block"></span>铝型材/外壳</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span>电源/导轨</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600 inline-block"></span>主板/CAN板</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-orange-500 inline-block"></span>安全互锁/操作件</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-yellow-400 inline-block"></span>XT30(2+2)</span>
+        </div>
+      </div>
+
+      <!-- Bottom Prev / Next Controls -->
+      <div class="p-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-2 shrink-0">
+        <button id="btnPrev" class="flex-1 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-semibold text-slate-700 transition">
+          ◀ 上一步
+        </button>
+        <button id="btnNext" class="flex-1 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-white transition">
+          下一步 ▶
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. Grounded Presentation & Assembly Steps Data (Fold Mix v2.0)
+    // =========================================================================
+    const STEPS = [
+      {
+        short: "0. 总览",
+        group: "第 7 / 8 / 11 组协同",
+        groupColor: "bg-slate-100 text-slate-800 border-slate-300",
+        title: "v2.0 架构纠偏：高度模块化的桌面折叠制造平台",
+        subtitle: "取消垂直行业场景绑定，统一机-电-控快换母座，PLA 与蜡头作为首轮跨材料验证样件",
+        why: "v1 绑定了香薰工作室商业闭环与烛芯/燃烧测试，导致 12.11 前过度工程化且三组边界耦合过重。v2.0 回归“折叠底盘（11组）+ 异质执行器（8组）+ 双芯预处理外设（7组）”三子系统，把资源集中在快换、折展与 V1–V4 四项硬核验证上。",
+        benchmark: "对标 Snapmaker U1 与 Bambu Lab H3C Swaptek 的独立执行器快换架构：主机只做高刚性运动平台与统一接口，不同材料执行器通过标准快换座解耦迭代。",
+        assembly: [
+          "第 11 组负责 560×455×245 mm 折叠底盘、双独立 Z 龙门、右舱干区与后底仓电源。",
+          "第 8 组负责基于 MGN12H 背板与 XT30(2+2) 的 PLA/蜡材双验证头（含本地 EBB 工具板）。",
+          "第 7 组保持独立桌面外设，通过主机后侧壁 4 芯 CAN/RS485 接口联动状态，不占主板驱动位。"
+        ],
+        pitfall: "12.11 结课前严禁再加烛芯夹具、直芯孔或燃烧验证；M08 瘦身为纯工程排料/清嘴盒，所有无实测项严格标注 TBD。",
+        cam: { theta: 0.72, phi: 1.05, radius: 9.2, target: [0.4, 1.3, 0] },
+        showUpTo: 6,
+        highlight: [],
+        foldTarget: 0
+      },
+      {
+        short: "1. 底架与电源",
+        group: "第 11 组 · 底座与配电",
+        groupColor: "bg-blue-50 text-blue-700 border-blue-200",
+        title: "底座 2040 纵梁 + 后底仓 26 mm 超薄电源",
+        subtitle: "先建底盘基准，用 Mean Well UHP-200-24 压低并后移重心",
+        why: "龙门（约 2 kg）向后放倒 90° 时会探出箱体后缘 138 mm，重心显著后移。把 24 V 开关电源沉入 2040 纵梁后底仓，既能抵消翻转偏移、将抗倾覆安全系数提到 7.6×，又能避让前部 Y 轴导轨与 M08 排料盒。",
+        benchmark: "参考 Voron Trident / 2.4 的底仓沉降配电逻辑：重型电源（明纬 UHP 系列）紧贴金属底板无风扇自然散热，降低整机质心与噪音。",
+        assembly: [
+          "用 M5 T 型螺母固定两根 440 mm 2040 纵梁至底壳（两端各留 5.5 mm 装配与走线余量）。",
+          "将 2 mm 铝散热底板平铺在后底仓，再放入打印件「05_RearBay_UHP200_24_Bracket.stl」。",
+          "把明纬 UHP-200-24（194×55×26 mm）嵌入 05 号架并锁紧 4 颗 M5 螺钉，确保底面紧贴铝板散热。"
+        ],
+        pitfall: "采购排雷：原清单 24V 电源未核对厚度！若买成常规 30 mm 厚 / 115 mm 宽电源会直接撞 Y 轴导轨，务必锁定 ≤26 mm 超薄款。",
+        cam: { theta: 2.55, phi: 1.08, radius: 7.4, target: [-0.4, 0.3, 1.2] },
+        showUpTo: 1,
+        highlight: ["psuGroup"],
+        foldTarget: 0
+      },
+      {
+        short: "2. 右舱双层干区",
+        group: "第 11 组 · 干湿隔离",
+        groupColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+        title: "右舱 117×299 mm 双层干区：下层主控 / 上层冷头",
+        subtitle: "物理隔绝左侧涉蜡热床区，竖向堆叠 146 mm ≤ 245 mm（余量 +99 mm）",
+        why: "涉蜡区可能产生滴蜡或残渣，电控板卡不能与热床共腔。右舱净宽 117 mm 刚好容下 Manta M8P V2.0（102.7×170 mm），做双层隔板后下层放主板+CB1、上层停放拆下的冷头（厚 59 mm），彻底干湿分离。",
+        benchmark: "对标工业桌面机与 Voron 电气舱设计：主控板卡、安全继电器与调试接口独立封闭在干区，外部仅在侧壁开孔引出 AC 电源与 USB/网口。",
+        assembly: [
+          "在右舱底面安装 6 mm 铜柱，固定 BIGTREETECH Manta M8P V2.0 + CB1 及 4 颗 TMC2209 驱动。",
+          "在同层固定 24 V 安全互锁继电器，并将 USB/电源调试口引出至箱体右侧壁面板。",
+          "在主板上方 55 mm 高度安装带 6 mm 防滴围边的打印件「04_RightBay_DryZone_Divider_M8P.stl」，上表面贴 5 mm 软垫停放冷头。"
+        ],
+        pitfall: "给 Manta M8P 插好 CAN 终端 120 Ω 跳帽；CB1 散热片上方预留 ≥15 mm 走线与气流空间，隔板务必用 PETG/ABS 打印防变形。",
+        cam: { theta: 1.05, phi: 0.92, radius: 6.4, target: [2.2, 0.7, -0.2] },
+        showUpTo: 2,
+        highlight: ["rightBayGroup"],
+        foldTarget: 0
+      },
+      {
+        short: "3. 回抽轨与桥接",
+        group: "第 11 组 · 行程瓶颈",
+        groupColor: "bg-indigo-50 text-indigo-700 border-indigo-200",
+        title: "双侧 L300 回抽导轨 + 20 mm 刚性桥接板",
+        subtitle: "全机最紧几何瓶颈：锁死双滑块间距 20 mm，保住 196 mm 回抽行程",
+        why: "力学计算发现：300 mm 导轨装 1 个 MGN9C（28.9 mm）+ 1 个 MGN9H（39.9 mm）时，两滑块净间距一旦超过 35 mm，可用行程就会跌破 196 mm 导致合盖顶壳！必须用桥接板硬锁定在 20 mm。",
+        benchmark: "参考 Voron 官方装配手册（Rail Guide 治具法）：用打印定位桥接板把两滑块与导轨一次对中锁死，避免凭手感安装导致行程缩水或卡滞。",
+        assembly: [
+          "在左右 2040 纵梁顶面平行锁紧两根 L300 MGN9 导轨，滑块上先装好 MGN9C + MGN9H。",
+          "用打印件「06_L300_DualBlock_Carriage_Spacer_20mm.stl」（×2）将两滑块按 20.0 mm 净间距锁成刚性滑车（总长 88.8 mm）。",
+          "手动来回推拉测试：确认全程顺滑且有效行程达到 211.2 mm（相对 196 mm 目标留出 +15.2 mm 止挡余量）。"
+        ],
+        pitfall: "不要把两滑块拉太宽！间距 50 mm 时行程仅剩 181 mm 必然合不上盖；另需补齐 180×180 热床 Y 轴开口 GT2 同步带与惰轮。",
+        cam: { theta: 0.55, phi: 1.02, radius: 6.8, target: [-0.2, 0.5, 0.2] },
+        showUpTo: 3,
+        highlight: ["railGroup"],
+        foldTarget: 0
+      },
+      {
+        short: "4. 双柱双Z与互锁",
+        group: "第 11 组 · 精度与安全",
+        groupColor: "bg-orange-50 text-orange-700 border-orange-200",
+        title: "2020 双立柱、双独立 Z 电机与展开位硬件互锁",
+        subtitle: "废止单 Z 同步带改双独立 Z 调平（Z_TILT），双微动开关串联实现物理断电",
+        why: "反复折展后龙门必然存在 ≤0.5 mm 微小复位差，旧版单 Z 同步带无法自动调平左右倾角；改成双独立 Z 电机后，每次展开执行 Z_TILT_ADJUST + SET_SKEW 即可软件兜底。同时硬定位座串联微动开关，防折展中误通电烫伤或绞线。",
+        benchmark: "对标 Voron Trident 独立多 Z 自动调平（Z_TILT_ADJUST）+ 工业机械安全门双触点串联急停回路，安全不依赖软件兜底。",
+        assembly: [
+          "用 Ø10 钢轴 + 青铜衬套将两根 288 mm 2020 立柱（中心距 270 mm）铰接在 06 号桥接滑车上。",
+          "在左右立柱底端安装「02_DualZ_Motor_Mount_2020_Bottom.stl」（×2），分别接入 M8P 的 Motor3 / Motor4 独立驱动。",
+          "在左右展开位安装「03_FoldLock_HardStop_Interlock_Mount.stl」（×2），嵌入 2 枚 Omron SS-5GL 常开微动开关并与急停 NC 串联接安全继电器线圈。"
+        ],
+        pitfall: "采购排雷：原清单只买了 3 个主机电机且配了闭环带，必须补 1 颗 Z 电机并取消闭环带！另核对 Ø10 销轴是否带卡簧槽，光杆无法用普通卡簧防脱。",
+        cam: { theta: 0.9, phi: 1.0, radius: 7.8, target: [-0.3, 1.5, 0.5] },
+        showUpTo: 4,
+        highlight: ["gantryGroup", "interlockGroup"],
+        foldTarget: 0
+      },
+      {
+        short: "5. 4芯CAN与快换",
+        group: "第 11 + 8 组 · 接口升级",
+        groupColor: "bg-yellow-50 text-yellow-800 border-yellow-300",
+        title: "MGN12H 快换背板 + XT30(2+2) + 4 芯 CAN 脐带线",
+        subtitle: "废止 Hirose 12 芯硬连线，驱动与测温下沉至头侧，铰链轴心做圆弧过渡环",
+        why: "原 12 芯快插触点全满无接地余量、单芯 2 A 过热风险高、粗硬线束不利于 90° 折展。改用 CAN-bus 后机身到打印头仅留 4 根高柔线（24V/GND/CAN_H/CAN_L），XT30(2+2) 电源触点 15 A 连续额定，安全余量翻倍。",
+        benchmark: "对标 Voron 2.4 + BTT EBB CAN 与 Prusa XL Nextruder Dwarf 架构：每颗打印头自带本地 MCU 与 ADXL345 加速度计，一根 4 芯高柔线走完所有动力、加热与传感。",
+        assembly: [
+          "将 HIWIN MGN12H 滑块装上 X 梁，锁紧「01_MGN12H_QuickChange_Backplate_XT30.stl」（4 颗 M3 沉头螺钉）。",
+          "在 01 号背板顶部冷端固定 XT30(2+2) 混合快插，并用两侧扎带槽做好应力释放。",
+          "4 芯硅胶线（2×16/18 AWG + 2×22/24 AWG 双绞）在右柱铰链轴心绕出 R≥18 mm 圆弧 Service Loop，再沿 L300 导轨侧槽引入右舱下层 M8P。"
+        ],
+        pitfall: "严禁在铰链处用硬质拖链硬折！严禁带电热插拔 XT30(2+2)！断电状态下用万用表测 CAN_H 与 CAN_L 间电阻应为 60 Ω（两端 120 Ω 并联）。",
+        cam: { theta: 0.42, phi: 0.95, radius: 6.2, target: [0.3, 2.2, -0.3] },
+        showUpTo: 5,
+        highlight: ["backplateGroup", "cableGroup"],
+        foldTarget: 0
+      },
+      {
+        short: "6. 打印头与M08",
+        group: "第 8 + 7 组 · 跨材料与外设",
+        groupColor: "bg-purple-50 text-purple-700 border-purple-200",
+        title: "双验证打印头快换 + M08 瘦身排料盒 + 7 组联动口",
+        subtitle: "点击顶部「切换打印头」可实时演示蜡材活塞头（EBB42）与 PLA 头（EBB36）互换",
+        why: "蜡材活塞头质量大、重心偏前 39 mm 且需 TR8×2 丝杆自锁推挤，与轻量 PLA 头（偏前 12 mm）动力学完全不同。通过 CAN UUID 上电自动识别换头，Klipper 自动切换 Input Shaping、XY 偏置、动态软限位与蜡头关 PA 回抽宏。",
+        benchmark: "对标 Prusa XL 多头独立标定 + 工业点胶阀卸压逻辑：相变蜡材关闭常规 Pressure Advance，改用启动预压 + 空移/停机定量回抽卸压防滴蜡。",
+        assembly: [
+          "蜡头电机尾部先装「08_WaxHead_EBB42_NEMA17_RearMount.stl」，再固定 EBB42 CAN V1.2（筒身热片接 HE0，喷嘴 ≤18 W 接 FAN0 或外置 MOSFET）。",
+          "确认蜡头丝杆为 Tr8×2 梯形丝杆 + 配套 T8 导程 2 mm 铜/POM 螺母（具备 5.2° 机械自锁，400 N 推力）。",
+          "热床铺磁吸冷态接蜡板，右下角放「07_M08_Corner_PurgeBox_Slim.stl」（纯工程排料/刮嘴）；主机后侧壁留 4 芯 CAN/RS485 口对接第 7 组双芯备料站。"
+        ],
+        pitfall: "采购排雷：原清单买了 M8 普通三角牙螺母（拧不进 T8 丝杆！）且 8 cm 光轴推不完 30 mL 注射器！下单前务必统一导程 2 mm 与光轴长度。",
+        cam: { theta: -0.45, phi: 1.05, radius: 6.2, target: [-0.3, 2.1, -0.4] },
+        showUpTo: 6,
+        highlight: ["headGroup", "m08Group", "rearPortGroup"],
+        foldTarget: 0
+      },
+      {
+        short: "7. 折展收纳演示",
+        group: "三组联调 · V1–V4 验证",
+        groupColor: "bg-teal-50 text-teal-700 border-teal-200",
+        title: "全流程折展收纳与 12.11 四项可行性验证",
+        subtitle: "拖动下方「折展收纳」滑块或观看自动演示：卸头入右舱 → 断电后倒 90° → 前移 196 mm → 合盖",
+        why: "通过完整四步折展动画向三组直观证明：合盖后高度由 417 mm 压至 245 mm（降高 172 mm / −41.2%），同时验证右舱双层干区、后底仓电源与 4 芯脐带线在收纳全过程中的空间兼容性。",
+        benchmark: "对应 12.11 结课四项 Pass/Fail 台架验证：V1（10 次折展复位 ≤0.5 mm）、V2（XT30 满载 30 min 温升 <15 °C & CAN 0 丢包）、V3（满载下垂 <0.3 mm & 罩顶净空 ≥2 mm）、V4（50 次折展线束无损伤不顶盖）。",
+        assembly: [
+          "① 停机冷却断电，拔开 XT30(2+2)，拆下冷态打印头横放入右舱上层 04 号隔板软垫位。",
+          "② 松开双柱 M6 锁柄——03 号互锁座微动开关立即断开，硬件物理切断 24 V 动力与加热轨。",
+          "③ 将 2020 双柱龙门向后放倒 90°（4 芯线沿铰链 Service Loop 顺滑弯曲），再沿 L300 导轨向前推回 196 mm。",
+          "④ 扣合顶盖成 560×455×245 mm 规整箱体，单机轻松推入桌下；第 7 组外设可留桌继续防潮。"
+        ],
+        pitfall: "务必先冷态断电拆头再折展！12.11 前聚焦 V1–V4 台架实测取证，取得原始数据后再将基线表状态从 TBD 升级为 VERIFIED。",
+        cam: { theta: 0.78, phi: 1.0, radius: 9.4, target: [0.3, 1.1, 0] },
+        showUpTo: 6,
+        highlight: [],
+        foldTarget: 100
+      }
+    ];
+
+    // =========================================================================
+    // 2. Three.js Scene Setup (Scale: 1 unit = 100 mm, centered near chassis)
+    // =========================================================================
+    const viewport = document.getElementById("viewport");
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf1f5f9);
+
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    viewport.appendChild(renderer.domElement);
+
+    // Lighting
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 0.85);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.85);
+    dirLight.position.set(8, 14, 9);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 1024;
+    dirLight.shadow.mapSize.height = 1024;
+    scene.add(dirLight);
+
+    const fillLight = new THREE.DirectionalLight(0xbfdbfe, 0.35);
+    fillLight.position.set(-7, 5, -6);
+    scene.add(fillLight);
+
+    // Studio Grid Floor
+    const grid = new THREE.GridHelper(16, 32, 0xcbd5e1, 0xe2e8f0);
+    grid.position.y = -0.02;
+    scene.add(grid);
+
+    // Shared Materials
+    const matShell = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45, metalness: 0.05 });
+    const matAlum = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.35, metalness: 0.65 });
+    const matRail = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.3, metalness: 0.8 });
+    const matBlue = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.4, metalness: 0.25 });
+    const matPCB = new THREE.MeshStandardMaterial({ color: 0x059669, roughness: 0.5, metalness: 0.15 });
+    const matOrange = new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.4, metalness: 0.1 });
+    const matYellow = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.35, metalness: 0.2 });
+    const matDark = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55, metalness: 0.3 });
+    const matBed = new THREE.MeshStandardMaterial({ color: 0xdbeafe, roughness: 0.3, metalness: 0.4 });
+    const matPurple = new THREE.MeshStandardMaterial({ color: 0x7c3aed, roughness: 0.4, metalness: 0.2 });
+    const matLid = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.2, metalness: 0.1, transparent: true, opacity: 0.22, depthWrite: false });
+    const matDivider = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.5, metalness: 0.15 });
+
+    function makeBox(w, h, d, mat, x = 0, y = 0, z = 0) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat.clone());
+      m.position.set(x, y, z);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      return m;
+    }
+
+    function makeCyl(r, h, mat, x = 0, y = 0, z = 0, rotX = 0, rotZ = 0) {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 24), mat.clone());
+      m.position.set(x, y, z);
+      m.rotation.set(rotX, 0, rotZ);
+      m.castShadow = true;
+      return m;
+    }
+
+    // Root machine container (1 unit = 100 mm; total 5.6 x 2.45 x 4.55)
+    // X: [-2.8, +2.8] (left print zone [-2.8, +1.5], right bay [+1.55, +2.72])
+    // Z: [-2.275 front, +2.275 rear]
+    const machine = new THREE.Group();
+    scene.add(machine);
+
+    // Registry for animation, explode vectors, and step visibility
+    const partGroups = {};
+    function registerGroup(key, stepNum, explodeVec) {
+      const g = new THREE.Group();
+      g.userData = { stepNum, basePos: new THREE.Vector3(), explodeVec: new THREE.Vector3(...explodeVec) };
+      machine.add(g);
+      partGroups[key] = g;
+      return g;
+    }
+
+    // --- Base Shell & 2040 Rails + Rear Bottom Bay PSU (Step 1) ---
+    const baseGroup = registerGroup("baseGroup", 0, [0, -0.4, 0]);
+    // Bottom plate & low side walls of 560x455 mm enclosure
+    baseGroup.add(makeBox(5.6, 0.12, 4.55, matShell, 0, 0.06, 0));
+    baseGroup.add(makeBox(5.6, 0.72, 0.08, matShell, 0, 0.42, -2.235)); // front wall
+    baseGroup.add(makeBox(5.6, 0.72, 0.08, matShell, 0, 0.42, 2.235));  // rear wall
+    baseGroup.add(makeBox(0.08, 0.72, 4.55, matShell, -2.76, 0.42, 0)); // left wall
+    baseGroup.add(makeBox(0.08, 0.72, 4.55, matShell, 2.76, 0.42, 0));  // right wall
+    // Partition wall separating left print bay from right dry zone
+    baseGroup.add(makeBox(0.08, 0.95, 4.35, matShell, 1.48, 0.54, 0));
+    // Two 440 mm 2040 longitudinal base rails (5.5 mm margin each end)
+    baseGroup.add(makeBox(0.20, 0.40, 4.40, matAlum, -2.15, 0.32, 0));
+    baseGroup.add(makeBox(0.20, 0.40, 4.40, matAlum, 0.55, 0.32, 0));
+    // 180x180 Heated bed + magnetic cold wax plate
+    baseGroup.add(makeBox(1.80, 0.10, 1.80, matBed, -0.80, 0.46, -0.35));
+
+    // Rear Bottom Bay PSU (Mean Well UHP-200-24: 194x55x26 mm)
+    const psuGroup = registerGroup("psuGroup", 1, [0, 0.9, 1.2]);
+    psuGroup.add(makeBox(2.04, 0.04, 0.65, matAlum, -0.80, 0.14, 1.62)); // 2mm Al plate
+    psuGroup.add(makeBox(2.12, 0.16, 0.69, matDark, -0.80, 0.22, 1.62)); // 05 bracket
+    psuGroup.add(makeBox(1.94, 0.26, 0.55, matBlue, -0.80, 0.29, 1.62)); // UHP-200-24
+
+    // --- Right Bay Dual-Layer Dry Zone (Step 2) ---
+    const rightBayGroup = registerGroup("rightBayGroup", 2, [1.3, 0.6, 0]);
+    // Lower layer: Manta M8P V2.0 (102.7 x 170 mm) + CB1
+    rightBayGroup.add(makeBox(1.03, 0.08, 1.70, matPCB, 2.12, 0.24, -0.15));
+    rightBayGroup.add(makeBox(0.55, 0.14, 0.42, matDark, 2.12, 0.35, 0.15)); // CB1 heatsink
+    // Safety relay block
+    rightBayGroup.add(makeBox(0.32, 0.24, 0.28, matOrange, 2.12, 0.26, 1.05));
+    // Right wall USB/Power debug breakout
+    rightBayGroup.add(makeBox(0.10, 0.24, 0.65, matBlue, 2.77, 0.36, -0.15));
+    // 04 Dual-layer isolation divider (115 x 240 mm) with 6mm drip lip
+    const dividerMesh = makeBox(1.15, 0.06, 2.40, matDivider, 2.12, 0.72, -0.10);
+    rightBayGroup.add(dividerMesh);
+    rightBayGroup.add(makeBox(1.15, 0.08, 0.04, matOrange, 2.12, 0.77, -1.28)); // front lip
+
+    // --- L300 Retraction Rails + 20 mm Dual-Block Bridge Spacer (Step 3) ---
+    const railGroup = registerGroup("railGroup", 3, [0, 0.7, 0]);
+    // Left & Right 300 mm MGN9 rails on top of 2040 base beams
+    railGroup.add(makeBox(0.09, 0.08, 3.00, matRail, -2.15, 0.56, 0.20));
+    railGroup.add(makeBox(0.09, 0.08, 3.00, matRail, 0.55, 0.56, 0.20));
+
+    // Retractable Pivot Carriage (slides forward -Z by 1.96 units when folded!)
+    const carriageRoot = new THREE.Group();
+    carriageRoot.position.set(0, 0.60, 1.15); // working rear position
+    machine.add(carriageRoot);
+
+    // 06 Dual-block 20mm bridge spacers + MGN9C + MGN9H blocks on carriageRoot
+    const bridgeLeft = makeBox(0.26, 0.08, 0.96, matBlue, -2.15, 0.06, 0);
+    const bridgeRight = makeBox(0.26, 0.08, 0.96, matBlue, 0.55, 0.06, 0);
+    carriageRoot.add(bridgeLeft, bridgeRight);
+    railGroup.userData.linkedCarriages = [bridgeLeft, bridgeRight];
+
+    // --- Dual 2020 Columns + Dual Z Motors + Fold-Lock Interlock (Step 4) ---
+    // Interlock mounts stay on the fixed 2040 base at working position
+    const interlockGroup = registerGroup("interlockGroup", 4, [0, 0.8, 0.5]);
+    const swLeft = makeBox(0.36, 0.22, 0.34, matOrange, -2.15, 0.62, 1.55);
+    const swRight = makeBox(0.36, 0.22, 0.34, matOrange, 0.55, 0.62, 1.55);
+    interlockGroup.add(swLeft, swRight);
+
+    // Hinged Gantry Pivot (rotates +90 deg around X to fold backward +Z!)
+    const gantryPivot = new THREE.Group();
+    gantryPivot.position.set(0, 0.14, 0);
+    carriageRoot.add(gantryPivot);
+
+    const gantryGroup = new THREE.Group();
+    gantryGroup.userData = { stepNum: 4, basePos: new THREE.Vector3(), explodeVec: new THREE.Vector3(0, 1.2, 0) };
+    gantryPivot.add(gantryGroup);
+    partGroups["gantryGroup"] = gantryGroup;
+
+    // Pivot shafts (Ø10 mm)
+    gantryGroup.add(makeCyl(0.06, 0.45, matRail, -2.15, 0, 0, 0, Math.PI / 2));
+    gantryGroup.add(makeCyl(0.06, 0.45, matRail, 0.55, 0, 0, 0, Math.PI / 2));
+    // Left & Right 2020 columns (L = 288 mm = 2.88 units, center-to-center = 270 mm = 2.70 units)
+    gantryGroup.add(makeBox(0.20, 2.88, 0.20, matAlum, -2.15, 1.44, 0));
+    gantryGroup.add(makeBox(0.20, 2.88, 0.20, matAlum, 0.55, 1.44, 0));
+    // Top crossbar 2020
+    gantryGroup.add(makeBox(2.90, 0.20, 0.20, matAlum, -0.80, 2.94, 0));
+    // Dual Independent Z Motors (02_DualZ_Motor_Mount + NEMA17)
+    gantryGroup.add(makeBox(0.42, 0.38, 0.42, matDark, -2.15, 0.28, -0.32));
+    gantryGroup.add(makeBox(0.42, 0.38, 0.42, matDark, 0.55, 0.28, -0.32));
+    gantryGroup.add(makeBox(0.46, 0.08, 0.46, matBlue, -2.15, 0.48, -0.32)); // 02 mount L
+    gantryGroup.add(makeBox(0.46, 0.08, 0.46, matBlue, 0.55, 0.48, -0.32));  // 02 mount R
+    // Dual Z leadscrews
+    gantryGroup.add(makeCyl(0.04, 2.55, matRail, -2.15, 1.60, -0.32));
+    gantryGroup.add(makeCyl(0.04, 2.55, matRail, 0.55, 1.60, -0.32));
+    // X-axis beam (moving along Z columns)
+    gantryGroup.add(makeBox(2.70, 0.20, 0.20, matAlum, -0.80, 1.85, -0.18));
+
+    // --- Step 5: X-Axis MGN12H + Backplate + XT30(2+2) + 4-Wire CAN Service Loop ---
+    const backplateGroup = new THREE.Group();
+    backplateGroup.userData = { stepNum: 5, basePos: new THREE.Vector3(), explodeVec: new THREE.Vector3(0, 0.5, -0.9) };
+    gantryPivot.add(backplateGroup);
+    partGroups["backplateGroup"] = backplateGroup;
+
+    // MGNR12 rail + MGN12H wide block
+    backplateGroup.add(makeBox(2.50, 0.12, 0.08, matRail, -0.80, 1.85, -0.31));
+    backplateGroup.add(makeBox(0.45, 0.27, 0.13, matBlue, -0.80, 1.85, -0.38));
+    // 01 Backplate (52x48x5 mm) + XT30(2+2) yellow hybrid connector
+    backplateGroup.add(makeBox(0.52, 0.48, 0.06, matAlum, -0.80, 1.92, -0.46));
+    backplateGroup.add(makeBox(0.18, 0.14, 0.12, matYellow, -0.80, 2.15, -0.49));
+
+    // 4-Wire Silicone CAN Umbilical with Hinge Service Loop
+    const cableGroup = new THREE.Group();
+    cableGroup.userData = { stepNum: 5, basePos: new THREE.Vector3(), explodeVec: new THREE.Vector3(0.5, 0.4, 0.5) };
+    gantryPivot.add(cableGroup);
+    partGroups["cableGroup"] = cableGroup;
+
+    const cableCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.80, 2.22, -0.49),
+      new THREE.Vector3(0.15, 2.25, -0.20),
+      new THREE.Vector3(0.68, 1.40, 0.10),
+      new THREE.Vector3(0.75, 0.35, 0.22),
+      new THREE.Vector3(0.85, 0.15, 0.42), // Service Loop around pivot!
+      new THREE.Vector3(0.75, -0.05, 0.18),
+      new THREE.Vector3(1.15, -0.15, -0.35)
+    ]);
+    const cableGeo = new THREE.TubeGeometry(cableCurve, 44, 0.035, 8, false);
+    const cableMesh = new THREE.Mesh(cableGeo, matDark.clone());
+    cableGroup.add(cableMesh);
+
+    // --- Step 6: Interchangeable Heads (Wax Piston Head vs PLA Head) + M08 + Rear Port ---
+    const headGroup = new THREE.Group();
+    headGroup.userData = { stepNum: 6, basePos: new THREE.Vector3(-0.80, 1.70, -0.68), explodeVec: new THREE.Vector3(0, 0.2, -1.2) };
+    headGroup.position.copy(headGroup.userData.basePos);
+    gantryPivot.add(headGroup);
+    partGroups["headGroup"] = headGroup;
+
+    // Wax Piston Head (default)
+    const waxHead = new THREE.Group();
+    waxHead.add(makeBox(0.42, 0.42, 0.36, matDark, 0, 0.62, 0.02));     // NEMA17
+    waxHead.add(makeBox(0.42, 0.42, 0.10, matPCB, 0, 0.62, 0.26));      // 08 mount + EBB42
+    waxHead.add(makeCyl(0.04, 0.90, matRail, -0.16, 0.05, 0));          // Guide rod L
+    waxHead.add(makeCyl(0.04, 0.90, matRail, 0.16, 0.05, 0));           // Guide rod R
+    waxHead.add(makeCyl(0.045, 0.85, matYellow, 0, 0.08, 0));           // TR8x2 leadscrew
+    waxHead.add(makeCyl(0.11, 0.62, matAlum, 0, -0.45, -0.06));         // Ø20 short barrel
+    waxHead.add(makeBox(0.28, 0.22, 0.24, matOrange, 0, -0.38, -0.06)); // Quick-release clamp
+    waxHead.add(makeCyl(0.04, 0.18, matYellow, 0, -0.84, -0.06));       // Short nozzle
+    headGroup.add(waxHead);
+
+    // PLA Verification Head (swappable!)
+    const plaHead = new THREE.Group();
+    plaHead.visible = false;
+    plaHead.add(makeBox(0.38, 0.44, 0.34, matPurple, 0, 0.18, 0.02));   // Compact FDM body
+    plaHead.add(makeBox(0.51, 0.37, 0.08, matPCB, 0, 0.22, 0.24));      // EBB36 CAN
+    plaHead.add(makeBox(0.26, 0.26, 0.10, matDark, 0, -0.10, -0.18));   // Cooling fan
+    plaHead.add(makeCyl(0.04, 0.22, matYellow, 0, -0.25, 0));           // FDM nozzle
+    headGroup.add(plaHead);
+
+    // Parked Cold Head in Right Bay Upper Layer (shown when folded!)
+    const parkedHead = waxHead.clone();
+    parkedHead.scale.set(0.95, 0.95, 0.95);
+    parkedHead.rotation.set(Math.PI / 2, 0, 0);
+    parkedHead.position.set(2.12, 1.06, -0.15);
+    parkedHead.visible = false;
+    machine.add(parkedHead);
+
+    // 07 M08 Slimmed Bed-Corner Purge/Wipe Box (pure engineering, zero wick jig!)
+    const m08Group = registerGroup("m08Group", 6, [0.4, 0.5, -0.7]);
+    m08Group.add(makeBox(0.30, 0.14, 0.32, matOrange, 0.22, 0.48, -1.18));
+
+    // Rear Wall 4-pin CAN/RS485 Expansion Port for Group 7 Prep Station
+    const rearPortGroup = registerGroup("rearPortGroup", 6, [0, 0.3, 0.8]);
+    rearPortGroup.add(makeBox(0.32, 0.22, 0.14, matPurple, 0.95, 0.42, 2.28));
+
+    // Translucent Stowed Top Lid (560 x 455 x 245 mm, fades in at fold > 85%)
+    const lidMesh = makeBox(5.62, 1.72, 4.57, matLid, 0, 1.59, 0);
+    lidMesh.visible = false;
+    machine.add(lidMesh);
+
+    // =========================================================================
+    // 3. Camera Orbit & Smooth Tween Engine
+    // =========================================================================
+    let camState = { theta: 0.72, phi: 1.05, radius: 9.2, tx: 0.4, ty: 1.3, tz: 0 };
+    let camTarget = { ...camState };
+    let userDragging = false;
+    let lastPtr = { x: 0, y: 0 };
+
+    function updateCameraPos() {
+      const sinPhi = Math.sin(camState.phi);
+      camera.position.set(
+        camState.tx + camState.radius * sinPhi * Math.sin(camState.theta),
+        camState.ty + camState.radius * Math.cos(camState.phi),
+        camState.tz + camState.radius * sinPhi * Math.cos(camState.theta)
+      );
+      camera.lookAt(camState.tx, camState.ty, camState.tz);
+    }
+
+    viewport.addEventListener("pointerdown", (e) => {
+      userDragging = true;
+      lastPtr = { x: e.clientX, y: e.clientY };
+      viewport.setPointerCapture(e.pointerId);
+    });
+    viewport.addEventListener("pointermove", (e) => {
+      if (!userDragging) return;
+      const dx = e.clientX - lastPtr.x;
+      const dy = e.clientY - lastPtr.y;
+      lastPtr = { x: e.clientX, y: e.clientY };
+      camTarget.theta -= dx * 0.008;
+      camTarget.phi = Math.max(0.18, Math.min(1.48, camTarget.phi - dy * 0.008));
+    });
+    viewport.addEventListener("pointerup", () => { userDragging = false; });
+    viewport.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      camTarget.radius = Math.max(4.0, Math.min(15.0, camTarget.radius + e.deltaY * 0.006));
+    }, { passive: false });
+
+    const CAM_PRESETS = {
+      iso: { theta: 0.72, phi: 1.05, radius: 9.2, target: [0.4, 1.3, 0] },
+      top: { theta: 0.01, phi: 0.16, radius: 9.5, target: [0.2, 0.5, 0] },
+      rightbay: { theta: 1.12, phi: 0.92, radius: 6.2, target: [2.1, 0.7, -0.1] },
+      rear: { theta: 2.65, phi: 1.05, radius: 7.2, target: [-0.4, 0.4, 1.2] }
+    };
+
+    document.querySelectorAll(".cam-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = CAM_PRESETS[btn.dataset.cam];
+        if (!p) return;
+        camTarget = { theta: p.theta, phi: p.phi, radius: p.radius, tx: p.target[0], ty: p.target[1], tz: p.target[2] };
+      });
+    });
+
+    // =========================================================================
+    // 4. UI State & Step Rendering
+    // =========================================================================
+    let currentStep = 0;
+    let explodeTarget = 0;
+    let explodeCur = 0;
+    let foldTarget = 0;
+    let foldCur = 0;
+    let isWaxHead = true;
+    let autoPlaying = false;
+    let autoTimer = null;
+
+    const stepNav = document.getElementById("stepNav");
+    const explodeSlider = document.getElementById("explodeSlider");
+    const foldSlider = document.getElementById("foldSlider");
+    const explodeVal = document.getElementById("explodeVal");
+    const foldVal = document.getElementById("foldVal");
+    const hudDimText = document.getElementById("hudDimText");
+    const interlockDot = document.getElementById("interlockDot");
+    const interlockText = document.getElementById("interlockText");
+    const hudInterlock = document.getElementById("hudInterlock");
+
+    function buildStepNav() {
+      stepNav.innerHTML = "";
+      STEPS.forEach((st, idx) => {
+        const btn = document.createElement("button");
+        btn.textContent = st.short;
+        btn.className = idx === currentStep
+          ? "px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white whitespace-nowrap transition"
+          : "px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition";
+        btn.addEventListener("click", () => goToStep(idx));
+        stepNav.appendChild(btn);
+      });
+    }
+
+    function goToStep(idx) {
+      currentStep = (idx + STEPS.length) % STEPS.length;
+      const st = STEPS[currentStep];
+      buildStepNav();
+
+      const grp = document.getElementById("stepGroup");
+      grp.textContent = st.group;
+      grp.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold border " + st.groupColor;
+      document.getElementById("stepCounter").textContent = `STEP ${currentStep + 1} / ${STEPS.length}`;
+      document.getElementById("stepTitle").textContent = st.title;
+      document.getElementById("stepSubtitle").textContent = st.subtitle;
+      document.getElementById("stepWhy").textContent = st.why;
+      document.getElementById("stepBenchmark").textContent = st.benchmark;
+      document.getElementById("stepPitfall").textContent = st.pitfall;
+
+      const listEl = document.getElementById("stepAssembly");
+      listEl.innerHTML = "";
+      st.assembly.forEach((line) => {
+        const li = document.createElement("li");
+        li.textContent = line;
+        listEl.appendChild(li);
+      });
+
+      camTarget = {
+        theta: st.cam.theta,
+        phi: st.cam.phi,
+        radius: st.cam.radius,
+        tx: st.cam.target[0],
+        ty: st.cam.target[1],
+        tz: st.cam.target[2]
+      };
+
+      foldTarget = st.foldTarget;
+      foldSlider.value = String(foldTarget);
+      foldVal.textContent = foldTarget + "%";
+    }
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      stopAutoPlay();
+      goToStep(currentStep - 1);
+    });
+    document.getElementById("btnNext").addEventListener("click", () => {
+      stopAutoPlay();
+      goToStep(currentStep + 1);
+    });
+    document.getElementById("btnResetCam").addEventListener("click", () => {
+      const p = STEPS[currentStep].cam;
+      camTarget = { theta: p.theta, phi: p.phi, radius: p.radius, tx: p.target[0], ty: p.target[1], tz: p.target[2] };
+    });
+
+    document.getElementById("btnSwapHead").addEventListener("click", () => {
+      isWaxHead = !isWaxHead;
+      waxHead.visible = isWaxHead;
+      plaHead.visible = !isWaxHead;
+      document.getElementById("btnSwapHead").textContent = isWaxHead
+        ? "当前：蜡材活塞头 (EBB42)"
+        : "当前：PLA 验证头 (EBB36)";
+    });
+
+    explodeSlider.addEventListener("input", () => {
+      explodeTarget = Number(explodeSlider.value);
+      explodeVal.textContent = explodeTarget + "%";
+    });
+
+    foldSlider.addEventListener("input", () => {
+      stopAutoPlay();
+      foldTarget = Number(foldSlider.value);
+      foldVal.textContent = foldTarget + "%";
+    });
+
+    function stopAutoPlay() {
+      autoPlaying = false;
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+      document.getElementById("playIcon").textContent = "▶";
+      document.getElementById("playLabel").textContent = "自动播放讲解";
+    }
+
+    function toggleAutoPlay() {
+      if (autoPlaying) {
+        stopAutoPlay();
+      } else {
+        autoPlaying = true;
+        document.getElementById("playIcon").textContent = "⏸";
+        document.getElementById("playLabel").textContent = "暂停播放";
+        autoTimer = setInterval(() => {
+          goToStep(currentStep + 1);
+        }, 5500);
+      }
+    }
+    document.getElementById("btnAutoPlay").addEventListener("click", toggleAutoPlay);
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "ArrowRight") { stopAutoPlay(); goToStep(currentStep + 1); }
+      else if (e.code === "ArrowLeft") { stopAutoPlay(); goToStep(currentStep - 1); }
+      else if (e.code === "Space" && e.target.tagName !== "INPUT" && e.target.tagName !== "BUTTON") {
+        e.preventDefault();
+        toggleAutoPlay();
+      }
+    });
+
+    // =========================================================================
+    // 5. Animation Loop (60 fps Tweening, Assembly Fly-In, Folding, Pulse)
+    // =========================================================================
+    function resize() {
+      const w = viewport.clientWidth || 600;
+      const h = viewport.clientHeight || 400;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    window.addEventListener("resize", resize);
+
+    let clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      // Smooth camera interpolation
+      const lerp = 0.09;
+      camState.theta += (camTarget.theta - camState.theta) * lerp;
+      camState.phi += (camTarget.phi - camState.phi) * lerp;
+      camState.radius += (camTarget.radius - camState.radius) * lerp;
+      camState.tx += (camTarget.tx - camState.tx) * lerp;
+      camState.ty += (camTarget.ty - camState.ty) * lerp;
+      camState.tz += (camTarget.tz - camState.tz) * lerp;
+      updateCameraPos();
+
+      // Smooth explode & fold values
+      explodeCur += (explodeTarget / 100 - explodeCur) * 0.1;
+      foldCur += (foldTarget / 100 - foldCur) * 0.06;
+
+      const st = STEPS[currentStep];
+      const pulse = 0.5 + 0.5 * Math.sin(t * 4.5);
+
+      // Update part visibility, explode offsets, and active-step highlight
+      Object.entries(partGroups).forEach(([key, g]) => {
+        const visible = g.userData.stepNum <= st.showUpTo;
+        g.visible = visible;
+        if (!visible) return;
+        const ev = g.userData.explodeVec;
+        const bp = g.userData.basePos;
+        g.position.set(bp.x + ev.x * explodeCur, bp.y + ev.y * explodeCur, bp.z + ev.z * explodeCur);
+
+        const isHi = st.highlight.includes(key);
+        g.traverse((obj) => {
+          if (obj.isMesh && obj.material && obj.material.emissive) {
+            obj.material.emissive.setHex(isHi ? 0x1d4ed8 : 0x000000);
+            obj.material.emissiveIntensity = isHi ? 0.25 + 0.28 * pulse : 0;
+          }
+        });
+      });
+
+      // Keep carriage bridge visibility synced with railGroup
+      const railsVisible = 3 <= st.showUpTo;
+      bridgeLeft.visible = railsVisible;
+      bridgeRight.visible = railsVisible;
+
+      // 4-Stage Folding Kinematics (foldCur in [0, 1])
+      // 0.00 - 0.25: Detach head & park in right bay upper layer
+      // 0.25 - 0.65: Fold gantry backward 90 deg (+PI/2 around X)
+      // 0.65 - 0.90: Retract gantry forward 196 mm (-1.96 along Z)
+      // 0.90 - 1.00: Close top lid (560 x 455 x 245 mm)
+      const headDetached = foldCur > 0.18 && st.showUpTo >= 6;
+      if (partGroups["headGroup"].visible) {
+        headGroup.visible = !headDetached;
+      }
+      parkedHead.visible = headDetached;
+
+      const foldPhase = Math.max(0, Math.min(1, (foldCur - 0.22) / 0.43));
+      const retractPhase = Math.max(0, Math.min(1, (foldCur - 0.65) / 0.25));
+      gantryPivot.rotation.x = foldPhase * (Math.PI / 2);
+      carriageRoot.position.z = 1.15 - retractPhase * 1.96;
+
+      lidMesh.visible = foldCur > 0.88;
+      if (lidMesh.visible) {
+        const lidPhase = Math.min(1, (foldCur - 0.88) / 0.12);
+        lidMesh.position.y = 2.6 - lidPhase * 1.01;
+      }
+
+      // Live HUD updates (Envelope + Hardware Interlock Status)
+      if (foldCur < 0.05) {
+        hudDimText.textContent = "560 × 455 × 417 mm（展开工作态）";
+        interlockDot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        interlockText.textContent = "互锁状态：双柱已锁紧 · 24V 动力/加热允许使能";
+        interlockText.className = "text-emerald-800 font-medium";
+        hudInterlock.className = "bg-emerald-50/95 backdrop-blur border border-emerald-200 rounded-lg px-2.5 py-1 text-xs shadow-sm flex items-center gap-1.5";
+      } else if (foldCur < 0.65) {
+        hudDimText.textContent = "560 × 593 × 204 mm（后倒 90°，后扫 138 mm）";
+        interlockDot.className = "w-2 h-2 rounded-full bg-rose-500";
+        interlockText.textContent = "互锁触发：微动开关断开 · 硬件物理切断 24V 加热与动力";
+        interlockText.className = "text-rose-800 font-medium";
+        hudInterlock.className = "bg-rose-50/95 backdrop-blur border border-rose-200 rounded-lg px-2.5 py-1 text-xs shadow-sm flex items-center gap-1.5";
+      } else if (foldCur < 0.90) {
+        hudDimText.textContent = "560 × 455 × 204 mm（沿 L300 导轨前移 196 mm）";
+        interlockDot.className = "w-2 h-2 rounded-full bg-rose-500";
+        interlockText.textContent = "互锁触发：动力/加热保持物理断开（仅逻辑轨在线）";
+        interlockText.className = "text-rose-800 font-medium";
+        hudInterlock.className = "bg-rose-50/95 backdrop-blur border border-rose-200 rounded-lg px-2.5 py-1 text-xs shadow-sm flex items-center gap-1.5";
+      } else {
+        hudDimText.textContent = "560 × 455 × 245 mm（合盖收纳态 · 降高 −41.2%）";
+        interlockDot.className = "w-2 h-2 rounded-full bg-slate-500";
+        interlockText.textContent = "收纳锁定：冷头入右舱上层 · 电源/主控干湿隔离";
+        interlockText.className = "text-slate-700 font-medium";
+        hudInterlock.className = "bg-slate-100/95 backdrop-blur border border-slate-300 rounded-lg px-2.5 py-1 text-xs shadow-sm flex items-center gap-1.5";
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    // Initialize
+    window.addEventListener("load", () => {
+      resize();
+      goToStep(0);
+      animate();
+    });
+  </script>
+</body>
+</html>
