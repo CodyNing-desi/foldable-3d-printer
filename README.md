@@ -9,6 +9,7 @@
 - **[Fold Mix 文件导航与验证边界](fold_mix_v2/00_项目导航.md)**
 - [参数基线与验证计划 v2](fold_mix_v2/02_Engineering/参数基线与验证计划_v2.md)
 - [模块化电控拓扑与 Klipper 配置逻辑](fold_mix_v2/02_Engineering/模块化电控拓扑与Klipper配置逻辑.md)
+- [首次装机与电控排查交接记录](fold_mix_v2/02_Engineering/FoldMix_AGY_首次装机接续.md)
 - [R2 A1 打印与试装包](fold_mix_v2/03_模型/01_折叠组_R2_A1打印与试装/)
 - [v2.1 CAD 包与预览](fold_mix_v2/03_模型/02_整机_v2.1_CAD包与预览/)
 - [课堂汇报与演示](fold_mix_v2/05_课堂汇报与演示/)
