@@ -8,10 +8,10 @@
 
 ## 1. 源文件与输出路径约定（严禁覆盖原文件）
 
-- **只读源文件**：`G:\我的云端硬盘\模块化3D打印机项目\融合方案进度\03_模型\Fold Mix.blend`
-- **改版脚本**：`G:\我的云端硬盘\模块化3D打印机项目\融合方案进度\03_模型\fold_mix_v2_cad_update.py`
-- **输出 v2.0 副本**：`G:\我的云端硬盘\模块化3D打印机项目\融合方案进度\03_模型\Fold Mix_v2.0_2026-11-27.blend`
-- **干涉筛查报告**：`G:\我的云端硬盘\模块化3D打印机项目\融合方案进度\01_Audit\v2_cad_interference_report.json`
+- **只读源文件**：`G:\我的云端硬盘\模块化3D打印机项目\20_Engineering\03_CAD_Models\Fold Mix.blend`
+- **改版脚本**：`G:\我的云端硬盘\模块化3D打印机项目\20_Engineering\03_CAD_Models\fold_mix_v2_cad_update.py`
+- **输出 v2.0 副本**：`G:\我的云端硬盘\模块化3D打印机项目\20_Engineering\03_CAD_Models\Fold Mix_v2.0_2026-11-27.blend`
+- **干涉筛查报告**：`G:\我的云端硬盘\模块化3D打印机项目\20_Engineering\01_Audit\v2_cad_interference_report.json`
 
 ---
 
@@ -20,11 +20,11 @@
 在 PowerShell 中直接执行以下命令（若 `blender` 未加入系统 `PATH`，将 `blender` 替换为 `"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"`）：
 
 ```powershell
-$BASE = "G:\我的云端硬盘\模块化3D打印机项目\融合方案进度"
+$BASE = "G:\我的云端硬盘\模块化3D打印机项目\20_Engineering"
 
-blender --background "$BASE\03_模型\Fold Mix.blend" `
-  --python "$BASE\03_模型\fold_mix_v2_cad_update.py" -- `
-  --output "$BASE\03_模型\Fold Mix_v2.0_2026-11-27.blend" `
+blender --background "$BASE\03_CAD_Models\Fold Mix.blend" `
+  --python "$BASE\03_CAD_Models\fold_mix_v2_cad_update.py" -- `
+  --output "$BASE\03_CAD_Models\Fold Mix_v2.0_2026-11-27.blend" `
   --report "$BASE\01_Audit\v2_cad_interference_report.json"
 ```
 
