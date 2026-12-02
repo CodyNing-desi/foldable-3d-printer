@@ -1,10 +1,10 @@
 # FoldMix 首次装机接续 · AGY
 
-更新于 2026-12-02 16:22（新加坡时间）。本记录已在 `CB1 V2.2`（V3.1.0 MicroSD）首次点亮及与 `Manta M8P V2.0` 只读分层验收完成后更新；完整命令行、API 输出与截图已归档于 [`CB1_V3.1.0_首次验收留证_20261202/acceptance_evidence.md`](CB1_V3.1.0_首次验收留证_20261202/acceptance_evidence.md)。
+更新于 2026-12-02 17:17（新加坡时间）。本记录已在 `CB1 V2.2`（V3.1.0 MicroSD）首次点亮验收及随后 `COM7` 纯离线深度验收完成后更新；两阶段完整命令行、API 输出与截图分别归档于 [`acceptance_evidence.md`](CB1_V3.1.0_首次验收留证_20261202/acceptance_evidence.md) 与 [`offline_verification_20261202.md`](CB1_V3.1.0_首次验收留证_20261202/offline_verification_20261202.md)。
 
 ## 任务
 
-已完成 `CB1 V2.2`（Debian 13 / Klipper V3.1.0 MicroSD）点亮、局域网/Web UI/SSH/SCP 分层验收、出厂配置备份、`Manta M8P V2.0` 只读 MCU 协议握手（`kinematics: none`）、软件急停恢复与干净重启复验。下一阶段：完成 `LRS-350-24` 市电安全接线与空载直流验证后，进入台架实测与正式 `printer.cfg` 联调。
+已完成 `CB1 V2.2`（Debian 13 / Klipper V3.1.0 MicroSD）点亮、局域网/Web UI/SSH/SCP 分层验收、出厂与 Phase-1 配置备份、安全模块化骨架部署（仍保持 `kinematics: none`）、`CB1_CPU`/`M8P_MCU` 实时温度与 `PF0` GPIO 读取、功能 ③ 完整 G-code 调度闭环、功能 ⑦ 软件互锁宏 `M112` 触发/恢复、M8P V2.0 USB-to-CAN 固件离线预编译（未刷写）、[`klipper_config_draft/`](klipper_config_draft/) 台架配置草案与 `foldmix-head-detect.sh` 四用例测试、以及二次干净重启持久化复验。下一阶段：完成 `LRS-350-24` 市电安全接线与空载直流验证（并可选插网线复测 `eth0`、确认是否停用占 ~230 MB 的 `KlipperScreen` 与 `crowsnest`）后，进入台架实测与正式 `printer.cfg` 联调。
 
 ## 目标文件
 
@@ -61,6 +61,16 @@
 - **干净重启与持久性复验**：
   - 执行 `POST /machine/reboot` 后重新上线 `10.117.16.1`；`uptime` 显示 `up 0 min`（`/proc/uptime` `45.22` s），`systemd-analyze` 为 `28.915s`，`klipper`/`klipper-mcu`/`moonraker`/`nginx`/`ssh` 全部 `active`，M8P USB/串口按原路径重新枚举，`HTTP 200 OK` 且 Klipper 直接处于 `state: "ready"`。
 
+## 2026-12-02 17:04 – 17:17 离线深度验收与配置草案准备（`COM7` 纯串口）
+
+- **基线与长时稳定性审计**：`uptime 44 min` 期间 `M8P`（`send_seq=receive_seq=2743`）与 `CB1`（`send_seq=receive_seq=2783`）`bytes_invalid: 0`；时区 `Asia/Shanghai (CST, +0800)`；内存 `969 MiB` 中可用 `667 MiB`（`KlipperScreen` + `Xorg` 约占 `230 MB` RSS，`crowsnest` 因未接 `/dev/video0` 报错退出）；`/etc/network/interfaces.d/can0` 已配置 `1000000` bps。
+- **安全模块化骨架、实时温度遥测与 GPIO 读取**：备份 Phase-1 配置至 `~/config_backup_20261202_phase1/printer.cfg`；部署 `toolheads/toolhead_none.cfg`（`toolhead_active.cfg` 软链指向）、`macros_foldmix_safe.cfg`、`[temperature_sensor CB1_CPU]`（`54.98 °C`）、`[temperature_sensor M8P_MCU]`（`36.8 °C`）及 `[gcode_button fold_interlock_readonly]`（`^PF0` 读出 `PRESSED`），`temperature_store` 连续曲线与 `FOLDMIX_STATUS`/`QUERY_BUTTON` 正常。
+- **功能 ③ 完整 G-code 调度链路**：上传 4 层零运动测试文件 `foldmix_offline_sched_test.gcode`（`653` B），依次验证元数据索引、`Start → printing → Pause → paused → Resume → printing → complete`（`11.1189 s`）、`SET_PAUSE_AT_LAYER=2` 自动暂停 → `Cancel`（`cancelled`）及 History DB 持久化（`job_id 000001`/`000002`）。
+- **功能 ⑦ 软件互锁触发与恢复**：运行 `FOLDMIX_INTERLOCK_SIM_TRIP` 触发 `M112` 转入 `shutdown`，`POST /printer/firmware_restart` 后恢复 `ready` 且传感器读取正常。
+- **M8P V2.0 USB-to-CAN 固件预编译（未刷写）**：以 `STM32H723`、`128KiB` Bootloader（`0x8020000`）、`25 MHz` 晶振、`CONFIG_STM32_USBCANBUS_PA11_PA12=y`、`CONFIG_STM32_CMENU_CANBUS_PD0_PD1=y`（`1 Mbps`）完成离线编译并归档至 CB1 `~/firmware_builds_20261202/`（`.bin` `45,724` B，SHA-256 `986fea0c278b845defa1537f7c54036b32ea52199bf21e39be3aed6737b45244`；`~/klipper` 源码干净）。
+- **配置草案与自动换头测试**：于 [`klipper_config_draft/`](klipper_config_draft/) 生成台架 `printer_bench_draft.cfg`、PLA/蜡材分头配置、标定/挤出宏及 `foldmix-head-detect.sh`/`.service`，并在 CB1 上完成 4 组模拟测试（PLA/WAX/空 CAN/未知 UUID 均准确切换软链）。
+- **二次冷重启复验**：`POST /machine/reboot` 后 `uptime 1 min`、`systemd-analyze` `26.828s`，5 项核心服务 `active`，Klipper `state: "ready"`，传感器、`toolhead_active.cfg` 软链与备份目录完好。详见 [`offline_verification_20261202.md`](CB1_V3.1.0_首次验收留证_20261202/offline_verification_20261202.md)。
+
 ## 下一步操作
 
 1. **电源安全准备**：保持 `LRS-350-24` 断开；待完成市电输入线、保护接地、端子防护、电压档位核对与空载直流 24 V/极性实测后，再按安全顺序接入 M8P `POWER + / -`（先仍不接电机与加热负载）。
@@ -73,13 +83,13 @@
 
 | 功能 | 当前状态 | 证据或待补项目 |
 | --- | --- | --- |
-| 网页控制 | 已验证 | `http://10.117.16.1` `HTTP/1.1 200 OK`，Moonraker `/server/info` 正常，PC/手机截图留证，干净重启后复验通过。 |
-| 手动控制与监控 | 部分通过（只读/握手层） | M8P `stm32h723xx` 与 `mcu CB1` 握手 `ready` 且系统状态可控；NTC 温度、风扇输出、电机使能及位移反馈仍待台架实测。 |
-| G-code 与流程调度 | 部分通过（配置重载与状态链） | `POST /printer/restart` / `firmware_restart` 生效、控制台可用；真实 G-code 上传与作业调度仍待实测。 |
-| 运动计算 | 待实测 | 台架行程量测与电机加载尚未进行。 |
+| 网页控制 | 已验证（Wi-Fi & 本地） | `http://10.117.16.1` 与本地 `http://127.0.0.1/` 均 `HTTP/1.1 200 OK`，PC/手机截图留证，两次冷重启后复验通过；**有线网口 `eth0`** 待插网线实测。 |
+| 手动控制与监控 | 部分通过（只读与遥测层） | M8P 与 `mcu CB1` 44 min 零丢包；`CB1_CPU`、`M8P_MCU` 实时温度曲线与 `PF0` GPIO 读取已实测；外接 NTC/PT1000、风扇输出、电机使能及位移反馈仍待台架实测。 |
+| G-code 与流程调度 | 已验证（纯逻辑调度层） | 上传/元数据、`Start/Pause/Resume/Complete`、`SET_PAUSE_AT_LAYER` 自动暂停、`Cancel` 与 History DB 持久化实测通过；`foldmix-head-detect.sh` 4 用例模拟通过；真实运动/加热与实机 CAN 仍待实测。 |
+| 运动计算 | 待实测 | 已备妥 [`printer_bench_draft.cfg`](klipper_config_draft/printer_bench_draft.cfg) 引脚映射草案，待 24V、电机与 R2.9 会签输入确认后实测。 |
 | 温度 PID | 待实测 | 尚无加热器与热敏接入及加热曲线。 |
-| 温度联动与宏 | 待实测 | 尚无阈值触发和风扇动作记录。 |
-| 异常与急停 | 部分通过（软件急停） | `POST /printer/emergency_stop` → `shutdown` → `POST /printer/firmware_restart` → `ready` 已验证；硬件断电、急停按钮及 K1 实物仍待盘点与实测。 |
+| 温度联动与宏 | 待实测 | 已备妥宏与换头脚本草案，尚无实机阈值触发和风扇动作记录。 |
+| 异常与急停 | 部分通过（软件急停 + 互锁宏） | `emergency_stop` 与 `FOLDMIX_INTERLOCK_SIM_TRIP` → `M112` → `shutdown` → `firmware_restart` → `ready` 已验证；硬件断电、急停按钮及 K1 实物仍待盘点与实测。 |
 
 ## 限制
 

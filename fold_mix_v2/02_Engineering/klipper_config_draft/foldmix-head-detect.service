@@ -1,0 +1,21 @@
+# Systemd unit template for Fold Mix CAN toolhead auto-detection
+# Install path on CB1 (when CAN toolheads are ready):
+#   sudo cp foldmix-head-detect.sh /usr/local/bin/foldmix-head-detect.sh
+#   sudo chmod +x /usr/local/bin/foldmix-head-detect.sh
+#   sudo cp foldmix-head-detect.service /etc/systemd/system/foldmix-head-detect.service
+#   sudo systemctl daemon-reload && sudo systemctl enable foldmix-head-detect.service
+
+[Unit]
+Description=Fold Mix Pre-Klipper CAN Toolhead Detection
+After=network.target sys-subsystem-net-devices-can0.device
+Before=klipper.service
+
+[Service]
+Type=oneshot
+User=biqu
+Group=biqu
+ExecStart=/usr/local/bin/foldmix-head-detect.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
