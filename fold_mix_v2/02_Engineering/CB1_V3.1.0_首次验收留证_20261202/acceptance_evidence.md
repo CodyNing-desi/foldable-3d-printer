@@ -17,6 +17,11 @@
 | 内核架构 | `Linux bigtreetech-cb1 7.0.2-vendor-sunxi64 #1 SMP PREEMPT Thu Apr 30 15:24:52 CST 2026 aarch64 GNU/Linux` | `uname -a` |
 | 块设备（`lsblk`） | `mmcblk0` (`29.7G`: `256M` `/boot` + `29.2G` `/`)，`zram0` `484.6M`，`zram1` `50M` | 无 `mmcblk1` eMMC |
 
+实拍硬件留证照片：
+- 正面丝印 `BIGTREETECH_CB1_V2.2`（H616 + 2x `GDP2BFLM` + `RTL8189FTV`）：[cb1_v22_front_h616_m8p.jpg](hardware_photos/cb1_v22_front_h616_m8p.jpg)
+- 核心板背面标签 `2632 V2.2 CB1`（无 eMMC 焊盘/颗粒）：[cb1_v22_rear_label_2632.jpg](hardware_photos/cb1_v22_rear_label_2632.jpg)
+- 底板 `Manta M8P V2.0` 标签与 `SOC-CARD` MicroSD 安装位：[m8p_v20_soc_card_label.jpg](hardware_photos/m8p_v20_soc_card_label.jpg)
+
 ---
 
 ## 2. 网络、Web UI 与 SSH/SCP 验收
