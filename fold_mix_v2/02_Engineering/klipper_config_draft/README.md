@@ -12,7 +12,8 @@ This directory holds the modular Klipper configuration skeleton, pin-verified Ma
 - `toolheads/toolhead_pla_draft.cfg` — PLA verification head (`EBB36 CAN V1.2`, single hotend, `ADXL345`, `Y_offset = -12 mm`).
 - `toolheads/toolhead_wax_draft.cfg` — Wax piston extruder head (`EBB42 CAN V1.2`, dual-zone `HE0` + `wax_nozzle` MAX31865 PT1000, `PA = 0`, `85 °C` hard cap, `Y_offset = -39 mm`).
 - `macros_fold_calib_draft.cfg` — `FOLD_UNFOLD_CALIBRATE` (`G28` → `Z_TILT_ADJUST` → `G28 Z` → `SKEW_PROFILE LOAD=hinge_yz_baseline`).
-- `macros_wax_extrusion_draft.cfg` — Wax piston preload, travel depressurize/recover, and stop-relief macros (`WAX_PRIME_PRELOAD`, `WAX_TRAVEL_DEPRESSURIZE`, `WAX_TRAVEL_RECOVER`, `WAX_STOP_RELIEF`).
+- `macros_wax_extrusion_draft.cfg` — Wax piston preload, travel depressurize/recover, stop-relief, and parameterized `PLUNGE_MM` plunge macro (`WAX_PRIME_PRELOAD`, `WAX_TRAVEL_DEPRESSURIZE`, `WAX_TRAVEL_RECOVER`, `WAX_STOP_RELIEF`, `PLUNGE_MM`).
+- `macros_temp_fan_linkage_draft.cfg` — Automated temperature-to-fan linkage (`> 56.0 °C` ON / `<= 54.0 °C` OFF with `2.0 °C` hysteresis watchdog + `[temperature_fan]` native option).
 - `foldmix-head-detect.sh` & `foldmix-head-detect.service` — Pre-Klipper systemd oneshot script that queries `can0` UUIDs and updates the `toolhead_active.cfg` symlink automatically (falling back to `toolhead_none.cfg`).
 
 ## Items Marked `# TBD_R2.9_SIGNOFF` (Must Verify Before 24V / Motion)

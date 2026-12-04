@@ -1,6 +1,6 @@
 # FoldMix 首次装机接续 · AGY
 
-更新于 2026-12-02 17:17（新加坡时间）。本记录已在 `CB1 V2.2`（V3.1.0 MicroSD）首次点亮验收及随后 `COM7` 纯离线深度验收完成后更新；两阶段完整命令行、API 输出与截图分别归档于 [`acceptance_evidence.md`](CB1_V3.1.0_首次验收留证_20261202/acceptance_evidence.md) 与 [`offline_verification_20261202.md`](CB1_V3.1.0_首次验收留证_20261202/offline_verification_20261202.md)。
+更新于 2026-12-02 18:37（新加坡时间）。本记录已在 `CB1 V2.2`（V3.1.0 MicroSD）首次点亮验收、`COM7` 纯离线深度验收及 7 项上位机核心逻辑/运动学仿真验收完成后更新；三份留证报告分别为 [`acceptance_evidence.md`](CB1_V3.1.0_首次验收留证_20261202/acceptance_evidence.md)、[`offline_verification_20261202.md`](CB1_V3.1.0_首次验收留证_20261202/offline_verification_20261202.md) 与 [`functional_verification_20261202.md`](CB1_V3.1.0_首次验收留证_20261202/functional_verification_20261202.md)，正式规格见 [`上位机功能规格与验收矩阵.md`](上位机功能规格与验收矩阵.md)。
 
 ## 任务
 
@@ -61,6 +61,12 @@
 - **干净重启与持久性复验**：
   - 执行 `POST /machine/reboot` 后重新上线 `10.117.16.1`；`uptime` 显示 `up 0 min`（`/proc/uptime` `45.22` s），`systemd-analyze` 为 `28.915s`，`klipper`/`klipper-mcu`/`moonraker`/`nginx`/`ssh` 全部 `active`，M8P USB/串口按原路径重新枚举，`HTTP 200 OK` 且 Klipper 直接处于 `state: "ready"`。
 
+## 2026-12-02 18:30 – 18:37 上位机 7 项需求落盘、`> 56 ℃` 联动与运动学脉冲仿真
+
+- **需求建档**：新建 [`上位机功能规格与验收矩阵.md`](上位机功能规格与验收矩阵.md)，并将 `> 56 ℃` 温控开风扇与 `PLUNGE_MM` 下压宏补入 [`klipper_config_draft/`](klipper_config_draft/)。
+- **需求 ⑥ 真机逻辑实测**：CB1 上线全 ASCII 版 `macros_foldmix_safe.cfg`（前序宏已备份至 `~/config_backup_20261202_phase2_before_macros/`），`[delayed_gcode TEMP_FAN_WATCHDOG]` 对实时 `CB1_CPU` 温度完成 `45.0 ℃` 自开 / `70.0 ℃` 自关验证，且通过 `55.5 → 56.1 (ON) → 55.0 (保持) → 53.9 (OFF)` 验证 `> 56.0 ℃` 开 / `<= 54.0 ℃` 关迟滞防抖逻辑。
+- **需求 ②/③/④ 交互宏与真实脉冲仿真**：验证 `PLUNGE_MM` 与 `RUN_DEMO_SEQUENCE`；基于 `STM32H723`（`520 MHz`）协议字典跑通 `klippy.py` 批处理仿真，实测 `TR8×2` 下压 `10 mm @ 2 mm/s` 精确输出 `16,000` 脉冲（巡航 `162,500 ticks` = `2.000 mm/s`，对称加减速 `5.0329 s`），双 Z 同步各输出 `4,000` 脉冲。详见 [`functional_verification_20261202.md`](CB1_V3.1.0_首次验收留证_20261202/functional_verification_20261202.md)。
+
 ## 2026-12-02 17:04 – 17:17 离线深度验收与配置草案准备（`COM7` 纯串口）
 
 - **基线与长时稳定性审计**：`uptime 44 min` 期间 `M8P`（`send_seq=receive_seq=2743`）与 `CB1`（`send_seq=receive_seq=2783`）`bytes_invalid: 0`；时区 `Asia/Shanghai (CST, +0800)`；内存 `969 MiB` 中可用 `667 MiB`（`KlipperScreen` + `Xorg` 约占 `230 MB` RSS，`crowsnest` 因未接 `/dev/video0` 报错退出）；`/etc/network/interfaces.d/can0` 已配置 `1000000` bps。
@@ -84,11 +90,11 @@
 | 功能 | 当前状态 | 证据或待补项目 |
 | --- | --- | --- |
 | 网页控制 | 已验证（Wi-Fi & 本地） | `http://10.117.16.1` 与本地 `http://127.0.0.1/` 均 `HTTP/1.1 200 OK`，PC/手机截图留证，两次冷重启后复验通过；**有线网口 `eth0`** 待插网线实测。 |
-| 手动控制与监控 | 部分通过（只读与遥测层） | M8P 与 `mcu CB1` 44 min 零丢包；`CB1_CPU`、`M8P_MCU` 实时温度曲线与 `PF0` GPIO 读取已实测；外接 NTC/PT1000、风扇输出、电机使能及位移反馈仍待台架实测。 |
-| G-code 与流程调度 | 已验证（纯逻辑调度层） | 上传/元数据、`Start/Pause/Resume/Complete`、`SET_PAUSE_AT_LAYER` 自动暂停、`Cancel` 与 History DB 持久化实测通过；`foldmix-head-detect.sh` 4 用例模拟通过；真实运动/加热与实机 CAN 仍待实测。 |
-| 运动计算 | 待实测 | 已备妥 [`printer_bench_draft.cfg`](klipper_config_draft/printer_bench_draft.cfg) 引脚映射草案，待 24V、电机与 R2.9 会签输入确认后实测。 |
+| 手动控制与监控 | 部分通过（交互宏与遥测层） | 已上线带参数输入框的 `PLUNGE_MM` / `SET_TEMP_FAN_RULE` 按钮；M8P 与 `mcu CB1` 44 min 零丢包；`CB1_CPU`、`M8P_MCU` 实时温度曲线与 `PF0` GPIO 读取已实测；外接 NTC/PT1000、风扇 PWM 及电机状态仍待台架实测。 |
+| G-code 与流程调度 | 已验证（纯逻辑调度层） | 上传/元数据、`Start/Pause/Resume/Complete`、`SET_PAUSE_AT_LAYER` 自动暂停、`Cancel` 与 History DB 持久化实测通过；`RUN_DEMO_SEQUENCE` 与 `foldmix-head-detect.sh` 4 用例通过；真实运动/加热作业仍待实测。 |
+| 运动计算 | 离线仿真已验证 | `klippy.py` + `STM32H723` 协议字典实跑 `TR8×2` 下压 `10 mm` 精确 `16,000` 脉冲与梯形加减速曲线，双 Z 同步各 `4,000` 脉冲；真机电机位移量具复核仍待 24V 后实测。 |
 | 温度 PID | 待实测 | 尚无加热器与热敏接入及加热曲线。 |
-| 温度联动与宏 | 待实测 | 已备妥宏与换头脚本草案，尚无实机阈值触发和风扇动作记录。 |
+| 温度联动与宏 | 真机逻辑闭环已实测 | `[delayed_gcode TEMP_FAN_WATCHDOG]` 对实时 `CB1_CPU` 自触发及 `56.0 ℃` 开 / `54.0 ℃` 关迟滞边界通过；真实 24V 风扇转动仍待实测。 |
 | 异常与急停 | 部分通过（软件急停 + 互锁宏） | `emergency_stop` 与 `FOLDMIX_INTERLOCK_SIM_TRIP` → `M112` → `shutdown` → `firmware_restart` → `ready` 已验证；硬件断电、急停按钮及 K1 实物仍待盘点与实测。 |
 
 ## 限制
