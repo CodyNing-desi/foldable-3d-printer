@@ -10,7 +10,7 @@ This directory holds the modular Klipper configuration skeleton, pin-verified Ma
 - `printer_bench_draft.cfg` — Host skeleton for **Manta M8P V2.0 + CB1 V2.2** (`X`, `Y`, independent dual `Z_L` / `Z_R`, `heater_bed`, `[z_tilt]`, `[skew_correction]`, `[gcode_button fold_interlock]`, and temperature sensors).
 - `toolheads/toolhead_none.cfg` — Safe unloaded / no-toolhead profile (also deployed in read-only form on CB1).
 - `toolheads/toolhead_pla_draft.cfg` — PLA verification head (`EBB36 CAN V1.2`, single hotend, `ADXL345`, `Y_offset = -12 mm`).
-- `toolheads/toolhead_wax_draft.cfg` — Wax piston extruder head (`EBB42 CAN V1.2`, dual-zone `HE0` + `wax_nozzle` MAX31865 PT1000, `PA = 0`, `85 °C` hard cap, `Y_offset = -39 mm`).
+- `toolheads/toolhead_wax_draft.cfg` — Wax piston extruder head (`EBB36 CAN V1.2`, single-zone `24V 30W` heater on `HE0` + Bambu A1 `Generic 3950` on `TH0`, `65 °C` operating / `75 °C` hard cap, `2 mm` T8 leadscrew, onboard `TMC2209`, plunger NC home switch on `^EBBCan:PB6`, `4010` fan on `FAN2` `EBBCan:PA1`, `PA = 0`, `Y_offset = -39 mm`).
 - `macros_fold_calib_draft.cfg` — `FOLD_UNFOLD_CALIBRATE` (`G28` → `Z_TILT_ADJUST` → `G28 Z` → `SKEW_PROFILE LOAD=hinge_yz_baseline`).
 - `macros_wax_extrusion_draft.cfg` — Wax piston preload, travel depressurize/recover, stop-relief, and parameterized `PLUNGE_MM` plunge macro (`WAX_PRIME_PRELOAD`, `WAX_TRAVEL_DEPRESSURIZE`, `WAX_TRAVEL_RECOVER`, `WAX_STOP_RELIEF`, `PLUNGE_MM`).
 - `macros_temp_fan_linkage_draft.cfg` — Automated temperature-to-fan linkage (`> 56.0 °C` ON / `<= 54.0 °C` OFF with `2.0 °C` hysteresis watchdog + `[temperature_fan]` native option).
@@ -27,5 +27,5 @@ This directory holds the modular Klipper configuration skeleton, pin-verified Ma
 4. **Bed origin & `[z_tilt]` coordinates**: confirm whether `[0, 0]` is front-left corner of `180 × 180` bed or bed center (current draft assumes `[0..180, 0..180]`, Z screws at `X ±103 mm` from bed center → `-13, 90` and `193, 90`).
 5. **Heated bed resistance / power & thermistor type** (`[heater_bed]` `sensor_type`).
 6. **Hardware interlock pin polarity** (`^!PF0` vs `^PF0`) matched to final K1 relay auxiliary contact wiring.
-7. **Toolhead CAN UUIDs** (`canbus_uuid` in `toolhead_pla_draft.cfg`, `toolhead_wax_draft.cfg`, and `foldmix-head-detect.sh`), plus M8P V2.0 firmware upgrade to Klipper `v0.13.0` USB-to-CAN bridge mode.
-8. **Wax dual-zone power routing** (Scheme A direct `FAN0` ≤ 18 W vs Scheme B external MOSFET on `EBBCan:PA0`).
+7. **Toolhead CAN UUIDs** (`canbus_uuid` in `toolhead_pla_draft.cfg`, `toolhead_wax_draft.cfg`, and `foldmix-head-detect.sh`, CAN `1 Mbps`, Klipper `v0.13.0-636`), plus M8P V2.0 firmware upgrade to Klipper `v0.13.0` USB-to-CAN bridge mode.
+8. **Wax plunger home switch & fan pins (locked, pending bench verification)** — `^EBBCan:PB6` (NC micro-switch across `GND` + `PB6`) and `4010` fan on `FAN2` (`EBBCan:PA1`); verify physical switch polarity and fan control policy during bench bring-up.

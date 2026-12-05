@@ -1,0 +1,274 @@
+EBB36 CAN V1.2 USB DFU 刷写证据日志
+========================================
+记录时间：2026-12-04T22:48:59+08:00
+执行环境：Microsoft Windows 11 专业版，10.0.26100，Build 26100，64-bit
+工作目录：D:\ebb36_flash_work
+目标板：BIGTREETECH EBB36 CAN V1.2 系列；用户后来确认实物丝印为 EBB36 CAN V1.2.1
+初始状态（2026-12-04T22:48:59+08:00）：固件与工具核验完成；当时尚无 DFU 设备，未读取、未写入、未复位。最终结果见 [17]。
+
+[1] 官方镜像来源与下载
+仓库：https://github.com/bigtreetech/EBB
+仓库路径：EBB CAN V1.1 and V1.2 (STM32G0B1)/firmware_canbus.bin
+GitHub Contents API：https://api.github.com/repos/bigtreetech/EBB/contents/EBB%20CAN%20V1.1%20and%20V1.2%20(STM32G0B1)
+API 元数据：size=33596；Git blob SHA=b56f848f1b82ccba4e8c9a1464bd310663b501e8；ref=master。
+本地文件：D:\ebb36_flash_work\ebb36_flash_evidence\firmware\firmware_canbus.bin
+实际命令：
+mkdir -p ebb36_flash_evidence/firmware && curl --fail --location --connect-timeout 20 --max-time 120 --output ebb36_flash_evidence/firmware/firmware_canbus.bin.part --write-out 'curl_http_code=%{http_code}\ncurl_url_effective=%{url_effective}\ncurl_size_download=%{size_download}\n' 'https://raw.githubusercontent.com/bigtreetech/EBB/master/EBB%20CAN%20V1.1%20and%20V1.2%20%28STM32G0B1%29/firmware_canbus.bin'
+成功后仅将 .part 改名为 firmware_canbus.bin。
+关键输出：
+curl_http_code=200
+curl_size_download=33596
+curl_exit_code=0
+size_bytes=33596
+SHA-256=8d61b9479fb56560bde1b3434a332e3a1d4339477e0f8a8a183643c2ef024711
+结果：大小与 SHA-256 均匹配基准。
+
+[2] Klipper 内嵌字典解析与身份核验
+方法：按 Klipper commit bb4711c5d31e8159945f945c662e6668059a174f 的 scripts/buildcommands.py 所定义的 zlib.compress(JSON, 9) 格式，在 bin 中定位并完整解压唯一 JSON 字典；使用 Python 标准库 zlib/json 解析。
+源码：https://raw.githubusercontent.com/Klipper3d/klipper/bb4711c5d31e8159945f945c662e6668059a174f/scripts/buildcommands.py
+字典偏移：0x7014
+压缩大小：2934 bytes
+解压大小：8267 bytes
+完整字典：D:\ebb36_flash_work\ebb36_flash_evidence\firmware\firmware_dictionary.json
+实测字段：
+MCU=stm32g0b1xx（匹配）
+CLOCK_FREQ=64000000（匹配）
+RESERVE_PINS_crystal=PF0,PF1（对应 8 MHz 晶振配置；与官方 README/手册交叉核对）
+CANBUS_FREQUENCY=1000000（匹配 1 Mbps）
+RESERVE_PINS_CAN=PB0,PB1（匹配）
+version=v0.12.0-9-gbb4711c5d（匹配）
+向量表：initial_sp=0x20024000；reset_handler=0x0800585d。
+布局：No bootloader；依据官方 README/用户手册配置说明及应用基址方案，目标写入地址固定为 0x08000000。
+核验脚本判定：ALL_FIRMWARE_DICTIONARY_CHECKS=PASS。
+
+[3] 官方硬件与 DFU 资料
+官方 README：https://raw.githubusercontent.com/bigtreetech/EBB/master/README.md
+官方板图：https://github.com/bigtreetech/EBB/blob/master/EBB%20CAN%20V1.1%20and%20V1.2%20(STM32G0B1)/EBB36%20CAN%20V1.1%20and%20V1.2/Hardware/EBB36%20CAN%20V1.1%26V1.2-PIN.png
+本地板图：D:\ebb36_flash_work\ebb36_flash_evidence\reference\EBB36_CAN_V1.1_V1.2_PIN.png
+官方用户手册：https://github.com/bigtreetech/EBB/blob/master/EBB%20CAN%20V1.1%20and%20V1.2%20(STM32G0B1)/EBB36%20CAN%20V1.1%20and%20V1.2/BIGTREETECH%20EBB36%20CAN%20V1.1%20User%20Manual.pdf
+手册第 3.1 节：VUSB 是 USB 供电选择端；仅 USB 供电时短接 VUSB。
+手册第 4.2 节：按住 Boot，点按 RST 进入 DFU。
+官方 README：V1.1/V1.2 MCU 为 STM32G0B1CBT6；CAN on PB0/PB1；1000000 bps；8 MHz crystal；No bootloader；V1.2 hotend IO 为 PB13。
+本轮安全边界：无 24 V、无 CAN 线、无电机/风扇/加热器；禁止整片擦除、解除读保护或修改 option bytes。
+
+[4] STM32 工具检查
+初始状态：PATH 和 C 盘默认安装目录均未找到 STM32_Programmer_CLI.exe；D:\ST 与 D:\Program Files\STMicroelectronics\STM32Cube 初始为空。
+本地安装包：D:\STM32\st-stm32cubeclt_1.18.0_24403_20250225_1636_x86_64.exe
+安装包大小：565556640 bytes；FileVersion=1.18.0；Authenticode Status=0（签名已通过验证）；Signer=STMicroelectronics International N.V.
+用户将 CubeCLT 安装至：D:\ST\STM32CubeCLT_1.18.0
+实际 CLI：D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe
+实际命令：
+"D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" --version
+关键输出：
+STM32CubeProgrammer v2.19.0
+STM32CubeProgrammer version: 2.19.0
+version_exit_code=0
+
+[5] Windows USB/DFU 初始枚举
+PowerShell：Get-PnpDevice -PresentOnly，并筛选 USB*、DFU、STM32、BOOTLOADER、VID_0483。
+结果：无 STM32、DFU、BOOTLOADER 或 VID_0483 设备；现有 USB 设备为 webcam、USB hubs、USB 输入设备与 Bluetooth。
+实际命令：
+"D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -l usb
+关键输出：
+=====  DFU Interface   =====
+No STM32 device in DFU mode connected
+list_usb_exit_code=0
+
+[6] 待执行
+等待用户确认 EBB36 CAN V1.2 丝印、纯 USB/VUSB 接线及 DFU 操作。随后重新枚举、只读识别芯片与现有 Flash；在核验通过前严禁写入。
+
+
+[7] 用户实物确认与 DFU 枚举
+用户确认实际板上丝印：EBB36 CAN V1.2.1（按实物记录；不是字面上的 V1.2）。
+实际命令：
+"D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -l usb
+关键输出：
+Total number of available STM32 device in DFU mode: 1
+Device Index: USB1
+USB Bus Number: 001
+USB Address Number: 003
+Product ID: DFU in FS Mode
+Serial number: 205335A05830
+Firmware version: 0x011a
+Device ID: 0x0467
+list_usb_exit_code=0
+Windows PnP：USB\VID_0483&PID_DF11\205335A05830，FriendlyName=DFU in FS Mode，Status=OK。
+同序列号旧记录：USB\VID_0483&PID_5740\205335A05830，FriendlyName=USB 串行设备 (COM9)，Status=Unknown；不是第二个 DFU。
+原始输出：D:\ebb36_flash_work\ebb36_flash_evidence\dfu-list-after-connect.txt
+
+[8] DFU 只读连接与芯片识别
+实际命令：
+"D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -c port=USB1
+关键输出：
+SN=205335A05830
+Device ID=0x0467
+Device name=STM32G0B0xx/B1xx/C1xx
+Flash size=512 KBytes (default)
+Device CPU=Cortex-M0+
+identify_exit_code=0
+说明：512 KBytes 为工具对 Device ID 0x0467 的默认显示，不能作为实物容量。
+原始输出：D:\ebb36_flash_work\ebb36_flash_evidence\device-identify.txt
+
+[9] 实际 Flash 容量只读核验
+实际命令：
+"D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -c port=USB1 -r32 0x1FFF75E0 1
+关键输出：
+0x1FFF75E0 : FFFF0080
+flash_size_read_exit_code=0
+解析：低 16 位为 0x0080，即 128 KB。CLI 数据库 STM32_Prog_DB_0x467.xml 将 mask=0x0000FFFF/value=80 对应为 128 KB configuration 4，Embedded Flash size=0x020000。
+结论：Device ID 0x0467 属于 STM32G0B0/B1/C1 系列；结合 EBB36 V1.2.1 丝印、官方板系 MCU 信息与实测 128 KB，和预期 STM32G0B1CBT6 配置一致。
+原始输出：D:\ebb36_flash_work\ebb36_flash_evidence\read-flash-size-register.txt
+附加只读尝试：
+"D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -c port=USB1 -r32 0xE0042000 1
+结果：Error: failed to read the requested memory content；dbgmcu_id_read_exit_code=1。未因此重试写操作或修改 option bytes。
+原始输出：D:\ebb36_flash_work\ebb36_flash_evidence\read-dbgmcu-id.txt
+
+[10] 写入前只读：与目标镜像等长区域
+实际命令：
+"D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -c port=USB1 -u 0x08000000 0x833C "D:\ebb36_flash_work\ebb36_flash_evidence\pre_write_0x08000000_33596.bin"
+关键输出：
+Size=33596 Bytes
+Address=0x8000000
+Data read successfully
+pre_write_read_exit_code=0
+原始输出：D:\ebb36_flash_work\ebb36_flash_evidence\pre-write-read.txt
+读回文件 SHA-256=b68d9c63735fa6b289ccd933492c391bf18ca0889e62431dca083d5f249db761
+目标文件 SHA-256=8d61b9479fb56560bde1b3434a332e3a1d4339477e0f8a8a183643c2ef024711
+exact_target_match=False
+all_ff=False
+diff_count=32895；first_diff=0x4；last_diff=0x833b。
+old_initial_sp=0x20024000；old_reset_handler=0x08002c21。
+此 33596-byte 区间内 Klipper JSON 字典数量=0；无明文 Katapult/CanBoot/klipper。
+
+[11] 旧固件来源识别：官方 USB 镜像仅用于比对
+仅为识别旧内容而下载；该 USB 镜像从未用于写入。
+来源：https://raw.githubusercontent.com/bigtreetech/EBB/master/EBB%20CAN%20V1.1%20and%20V1.2%20%28STM32G0B1%29/firmware_USB.bin
+本地参考：D:\ebb36_flash_work\ebb36_flash_evidence\reference\firmware_USB.reference.bin
+reference_download_exit_code=0
+reference_size=34444
+reference_SHA-256=cf15b81a2eab90b41b1567ce51ba1fe9d1a29ecaa5251727d601bd1747ce282d
+old_matches_official_usb_prefix=False；prefix_diff_count=32910。
+结论：不是当前 BTT 官方 firmware_USB.bin 的前缀，来源仍未确认。
+
+[12] 全 128 KB 只读与未知内容安全暂停
+实际命令：
+"D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -c port=USB1 -u 0x08000000 0x20000 "D:\ebb36_flash_work\ebb36_flash_evidence\pre_write_full_0x08000000_128K.bin"
+关键输出：
+Size=131072 Bytes
+Address=0x8000000
+Data read successfully
+pre_write_full_read_exit_code=0
+原始输出：D:\ebb36_flash_work\ebb36_flash_evidence\pre-write-full-read.txt
+完整读回 SHA-256=76a2af98ef4111ce159f8a21a88d06bf0dea18d7dbaf454beb273aa5cf67caec
+non_ff_count=65188；last_non_ff=0x1042b。
+first_8k_SHA-256=771d845a35209d39f33355e38fe4af02a8b3932d5e619afa771148cf5c814cda
+first_8k_all_ff=False。
+base_reset=0x08002c21；reset_within_8k=False。
+0x08002000 处的两个 32-bit 字不构成有效 Cortex-M 向量表（0x681a4b0b、0x21804b0a）。
+完整 128 KB 内 Klipper JSON 字典数量=0；无明文 Katapult/CanBoot/klipper/stm32g0b1xx。
+前 256 bytes SHA-256=4af8d774ea2f773e284866bc3bc255bc9cf2abbe1bfc166fa4669a9da810e2c1
+前 256 bytes 完整十六进制：
+00400220212c0008152b00081d2b000800000000000000000000000000000000000000000000000000000000252b000800000000000000002f2b0008392b0008712c0008712c0008712c0008712c0008712c0008712c0008712c0008712c0008552d0008712c0008712c0008712c0008712c0008712c0008712c0008712c0008712c0008712c0008712c0008712c0008712c0008712c0008712c0008712c0008712c0008002243088b4274d303098b425fd3030a8b4244d3030b8b4228d3030c8b420dd3ff22090212ba030c8b4202d31212090265d0030b8b4219d300e0090ac30b8b4201d3cb03
+判定：非目标镜像、非空白、非当前官方 USB 镜像，且无法确认来源；不能排除全部非预期固件可能。按预设规则暂停，等待用户明确是否允许覆盖 0x08000000。
+截至目前：未执行任何写入、擦除、Verify、复位、读保护解除或 option bytes 修改。
+
+
+[13] 用户覆盖授权与写入前最终关卡
+用户明确回复：“允许覆盖 0x08000000”。
+写入前重新计算本地目标镜像：size=33596；SHA-256=8d61b9479fb56560bde1b3434a332e3a1d4339477e0f8a8a183643c2ef024711；版本及 MCU/CLOCK_FREQ/CANBUS_FREQUENCY/RESERVE_PINS_CAN/RESERVE_PINS_crystal 全部断言通过。
+PRE_WRITE_FIRMWARE_GUARD=PASS
+pre_write_firmware_guard_exit_code=0
+再次执行 -l usb：仅 1 个 DFU，SN=205335A05830，Device ID=0x0467。
+pre_write_list_usb_exit_code=0
+PRE_WRITE_DEVICE_GUARD=PASS
+
+[14] 实际写入与 CLI Verify
+完整命令：
+"D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -c port=USB1 -w "D:\ebb36_flash_work\ebb36_flash_evidence\firmware\firmware_canbus.bin" 0x08000000 -v
+关键输出（按实际顺序）：
+USB speed   : Full Speed (12MBit/s)
+Manuf. ID   : STMicroelectronics
+Product ID  : DFU in FS Mode
+SN          : 205335A05830
+DFU protocol: 1.1
+Device ID   : 0x0467
+Device name : STM32G0B0xx/B1xx/C1xx
+Device CPU  : Cortex-M0+
+Opening and parsing file: firmware_canbus.bin
+Memory Programming ...
+File          : firmware_canbus.bin
+Size          : 32.81 KB
+Address       : 0x08000000
+Erasing memory corresponding to sector 0:
+Erasing internal memory sectors [0 16]
+Download in Progress: 0% ... 100%
+File download complete
+Time elapsed during download operation: 00:00:00.874
+Verifying ...
+Read progress: 0% ... 100%
+Download verified successfully
+write_verify_exit_code=0
+完整原始输出（含原始终端进度字符）：D:\ebb36_flash_work\ebb36_flash_evidence\write-verify.txt
+说明：未使用 -e all 或其他整片擦除命令；工具报告仅擦除 sectors [0 16]；未修改 option bytes/RDP。
+
+[15] 写后独立读回与逐字节比对
+完整命令：
+"D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -c port=USB1 -u 0x08000000 0x833C "D:\ebb36_flash_work\ebb36_flash_evidence\post_write_0x08000000_33596.bin"
+关键输出：
+SN          : 205335A05830
+Device ID   : 0x0467
+UPLOADING ...
+File          : D:/ebb36_flash_work/ebb36_flash_evidence/post_write_0x08000000_33596.bin
+Size          : 33596 Bytes
+Address:      : 0x8000000
+Read progress: 0% ... 100%
+Data read successfully
+Time elapsed during read operation is: 00:00:00.093
+post_write_read_exit_code=0
+Python 标准库比较：
+target_size=33596 readback_size=33596
+target_sha256=8d61b9479fb56560bde1b3434a332e3a1d4339477e0f8a8a183643c2ef024711
+readback_sha256=8d61b9479fb56560bde1b3434a332e3a1d4339477e0f8a8a183643c2ef024711
+exact_byte_match=True
+POST_WRITE_BYTE_COMPARE=PASS
+post_write_compare_exit_code=0
+完整原始输出：D:\ebb36_flash_work\ebb36_flash_evidence\post-write-read.txt
+
+[16] 复位接口限制与 DFU 启动收尾
+首次尝试命令：
+"D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -c port=USB1 -rst
+实际输出：
+Error: Reset command is only available with JTAG/SWD debug interface
+reset_exit_code=1
+说明：此命令未写入或修改 Flash；没有重试刷写。
+原始输出：D:\ebb36_flash_work\ebb36_flash_evidence\reset.txt
+随后使用 CLI 帮助所列 -g/--go（Run the code at the specified address）：
+完整命令：
+"D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -c port=USB1 -g 0x08000000
+关键输出：
+RUNNING Program ...
+Address:      : 0x8000000
+Start operation achieved successfully
+dfu_go_exit_code=0
+原始输出：D:\ebb36_flash_work\ebb36_flash_evidence\dfu-go.txt
+启动后等待 3 秒，再次执行：
+"D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -l usb
+关键输出：
+No STM32 device in DFU mode connected
+post_go_list_usb_exit_code=0
+Windows PnP 中 DFU/COM9 同序列号记录均为 Status=Unknown（非活动设备）。CAN 节点固件无需出现 COM 口；未以 COM 口作为成功条件。
+冷启动/断电重启：未测试。
+
+[17] 最终独立复核
+复核时间：2026-12-04T23:09:08+08:00
+命令：
+sha256sum ebb36_flash_evidence/firmware/firmware_canbus.bin ebb36_flash_evidence/post_write_0x08000000_33596.bin
+cmp -s ebb36_flash_evidence/firmware/firmware_canbus.bin ebb36_flash_evidence/post_write_0x08000000_33596.bin
+输出：
+两个文件 SHA-256 均为 8d61b9479fb56560bde1b3434a332e3a1d4339477e0f8a8a183643c2ef024711
+final_cmp_exit_code=0
+最终结果：官方 CAN 固件新写入成功；CLI Verify 通过；独立读回逐字节一致；DFU 启动应用成功。
+M8P ↔ EBB36 CAN 通信：未测试。M8P USB-to-CAN bridge 尚未配好，两板未接 CAN 线。
+
+[18] 必须执行的断电收尾
+拔掉 USB 线后，在后续接入 24 V 电源 / CAN 脐带线前，必须拔掉 EBB36 上的 VUSB 跳线帽，防止反灌烧口。

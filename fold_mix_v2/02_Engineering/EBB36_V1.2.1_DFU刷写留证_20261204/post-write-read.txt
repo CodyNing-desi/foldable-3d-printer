@@ -1,0 +1,35 @@
+Command: "D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -c port=USB1 -u 0x08000000 0x833C "D:\ebb36_flash_work\ebb36_flash_evidence\post_write_0x08000000_33596.bin"
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.19.0                  
+      -------------------------------------------------------------------
+
+
+
+USB speed   : Full Speed (12MBit/s)
+Manuf. ID   : STMicroelectronics
+Product ID  : DFU in FS Mode
+SN          : 205335A05830
+DFU protocol: 1.1
+Board       : --
+Device ID   : 0x0467
+Device name : STM32G0B0xx/B1xx/C1xx
+Flash size  : 512 KBytes (default)
+Device type : MCU
+Revision ID : --  
+Device CPU  : Cortex-M0+
+
+UPLOADING ...
+  File          : D:/ebb36_flash_work/ebb36_flash_evidence/post_write_0x08000000_33596.bin
+  Size          : 33596 Bytes
+  Address:      : 0x8000000
+Read progress:
+±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±± 0%€  3%€€  6%€  9%€€ 12%€ 15%€€ 18%€ 21%€€ 24%€ 27%€€ 30%€ 33%€€ 36%€ 39%€€ 42%€ 45%€€ 48%€ 51%€€ 54%€ 57%€€ 60%€€ 64%€ 67%€€ 70%€ 73%€€ 76%€ 79%€€ 82%€ 85%€€ 88%€ 91%€€ 94%€ 97%€€ 100%
+Data read successfully
+Time elapsed during read operation is: 00:00:00.093
+post_write_read_exit_code=0
+target_size=33596 readback_size=33596
+target_sha256=8d61b9479fb56560bde1b3434a332e3a1d4339477e0f8a8a183643c2ef024711
+readback_sha256=8d61b9479fb56560bde1b3434a332e3a1d4339477e0f8a8a183643c2ef024711
+exact_byte_match=True
+POST_WRITE_BYTE_COMPARE=PASS
+post_write_compare_exit_code=0
