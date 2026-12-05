@@ -1,0 +1,26 @@
+Command: "D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -c port=USB1 -r32 0xE0042000 1
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.19.0                  
+      -------------------------------------------------------------------
+
+
+
+USB speed   : Full Speed (12MBit/s)
+Manuf. ID   : STMicroelectronics
+Product ID  : DFU in FS Mode
+SN          : 205335A05830
+DFU protocol: 1.1
+Board       : --
+Device ID   : 0x0467
+Device name : STM32G0B0xx/B1xx/C1xx
+Flash size  : 512 KBytes (default)
+Device type : MCU
+Revision ID : --  
+Device CPU  : Cortex-M0+
+
+Reading 32-bit memory content
+  Size          : 4 Bytes
+  Address:      : 0xE0042000
+
+Error: failed to read the requested memory content
+dbgmcu_id_read_exit_code=1
