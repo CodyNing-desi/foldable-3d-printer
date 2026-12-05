@@ -1,0 +1,71 @@
+Pre-write local firmware and device guards
+PRE_WRITE_FIRMWARE_GUARD=PASS
+sha256=8d61b9479fb56560bde1b3434a332e3a1d4339477e0f8a8a183643c2ef024711
+pre_write_firmware_guard_exit_code=0
+Command: "D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -l usb
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.19.0                  
+      -------------------------------------------------------------------
+
+=====  DFU Interface   =====
+
+Total number of available STM32 device in DFU mode: 1
+
+  Device Index           : USB1
+  USB Bus Number         : 001
+  USB Address Number     : 003
+  Product ID             : DFU in FS Mode
+  Serial number          : 205335A05830
+  Firmware version       : 0x011a
+  Device ID              : 0x0467
+pre_write_list_usb_exit_code=0
+PRE_WRITE_DEVICE_GUARD=PASS
+Command: "D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -c port=USB1 -w "D:\ebb36_flash_work\ebb36_flash_evidence\firmware\firmware_canbus.bin" 0x08000000 -v
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.19.0                  
+      -------------------------------------------------------------------
+
+
+
+USB speed   : Full Speed (12MBit/s)
+Manuf. ID   : STMicroelectronics
+Product ID  : DFU in FS Mode
+SN          : 205335A05830
+DFU protocol: 1.1
+Board       : --
+Device ID   : 0x0467
+Device name : STM32G0B0xx/B1xx/C1xx
+Flash size  : 512 KBytes (default)
+Device type : MCU
+Revision ID : --  
+Device CPU  : Cortex-M0+
+Opening and parsing file: firmware_canbus.bin
+
+
+Memory Programming ...
+  File          : firmware_canbus.bin
+  Size          : 32.81 KB 
+  Address       : 0x08000000 
+
+
+
+Erasing memory corresponding to sector 0:
+Erasing internal memory sectors [0 16]
+Download in Progress:
+±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±± 0%€  3%€€  6%€  9%€€ 12%€ 15%€€ 18%€ 21%€€ 24%€ 27%€€ 30%€ 33%€€ 36%€ 39%€€ 42%€ 45%€€ 48%€ 51%€€ 54%€ 57%€€ 60%€ 63%€€ 66%€ 69%€€ 72%€ 75%€€ 78%€ 81%€€ 84%€ 87%€€ 90%€ 93%€€ 96%€€ 100%
+
+File download complete
+Time elapsed during download operation: 00:00:00.874
+
+
+
+Verifying ...
+
+
+Read progress:
+±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±± 50%€  3%€€  6%€  9%€€ 12%€ 15%€€ 18%€ 21%€€ 24%€ 27%€€ 30%€ 33%€€ 36%€ 39%€€ 42%€ 45%€€ 48%€ 51%€€ 54%€ 57%€€ 60%€€ 64%€ 67%€€ 70%€ 73%€€ 76%€ 79%€€ 82%€ 85%€€ 88%€ 91%€€ 94%€ 97%€€ 100%
+
+Download verified successfully 
+
+
+write_verify_exit_code=0

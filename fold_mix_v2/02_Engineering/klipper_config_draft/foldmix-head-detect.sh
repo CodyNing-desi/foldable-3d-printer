@@ -10,9 +10,9 @@ CAN_IFACE="${FOLDMIX_CAN_IFACE:-can0}"
 PYTHON_BIN="${FOLDMIX_PYTHON_BIN:-/home/biqu/klippy-env/bin/python}"
 QUERY_SCRIPT="${FOLDMIX_QUERY_SCRIPT:-/home/biqu/klipper/scripts/canbus_query.py}"
 
-# Replace placeholders with actual 12-hex CAN UUIDs after flashing EBB36 / EBB42
+# Replace placeholders with actual 12-hex CAN UUIDs after flashing EBB36 toolhead boards
 UUID_PLA="${FOLDMIX_UUID_PLA:-__TBD_PLA_EBB36_UUID__}"
-UUID_WAX="${FOLDMIX_UUID_WAX:-__TBD_WAX_EBB42_UUID__}"
+UUID_WAX="${FOLDMIX_UUID_WAX:-__TBD_WAX_EBB36_UUID__}"
 
 PLA_CFG="toolheads/toolhead_pla.cfg"
 WAX_CFG="toolheads/toolhead_wax.cfg"
