@@ -1,0 +1,29 @@
+Command: "D:\ST\STM32CubeCLT_1.18.0\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe" -c port=USB1 -u 0x08000000 0x20000 "D:\ebb36_flash_work\ebb36_flash_evidence\pre_write_full_0x08000000_128K.bin"
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.19.0                  
+      -------------------------------------------------------------------
+
+
+
+USB speed   : Full Speed (12MBit/s)
+Manuf. ID   : STMicroelectronics
+Product ID  : DFU in FS Mode
+SN          : 205335A05830
+DFU protocol: 1.1
+Board       : --
+Device ID   : 0x0467
+Device name : STM32G0B0xx/B1xx/C1xx
+Flash size  : 512 KBytes (default)
+Device type : MCU
+Revision ID : --  
+Device CPU  : Cortex-M0+
+
+UPLOADING ...
+  File          : D:/ebb36_flash_work/ebb36_flash_evidence/pre_write_full_0x08000000_128K.bin
+  Size          : 131072 Bytes
+  Address:      : 0x8000000
+Read progress:
+±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±± 0%Û  2%Û  4%Û  6%Û  8%Û 10%Û 12%Û 14%Û 16%Û 18%Û 20%Û 22%Û 24%Û 26%Û 28%Û 30%Û 32%Û 34%Û 36%Û 38%Û 40%Û 42%Û 44%Û 46%Û 48%Û 50%Û 52%Û 54%Û 56%Û 58%Û 60%Û 62%Û 64%Û 66%Û 68%Û 70%Û 72%Û 74%Û 76%Û 78%Û 80%Û 82%Û 84%Û 86%Û 88%Û 90%Û 92%Û 94%Û 96%Û 98%Û 100%
+Data read successfully
+Time elapsed during read operation is: 00:00:00.348
+pre_write_full_read_exit_code=0
