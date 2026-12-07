@@ -1,24 +1,27 @@
 # Fold Mix｜模块化可折叠 3D 打印机
 
-第 11 组折叠主机、第 8 组挤出头与第 7 组备料仓的共同设计与研究仓库。当前主线为 **Fold Mix v2.1 / R2**；早期仿真、R1 缩比 CAD 和课程研究保留为可追溯档案。
+第 11 组折叠主机、第 8 组挤出头与第 7 组备料仓的共同设计与研究仓库。当前主线已升级为 **Fold Mix R4.0 + 电控盒 v3**；早期仿真、R1 缩比 CAD、R2/v2.1 和课程研究保留为可追溯档案。
 
-## 当前主线：Fold Mix v2.1 / R2
+## 当前主线：Fold Mix R4.0 + 电控盒 v3
 
-最新工程文档、R2 A1 打印与试装包、课堂汇报、图集和三组采购清单位于 `fold_mix_v2/`。
+最新 R4.0 源 STL/工程复核、三节点 CAN 实测基线、第 8 组错峰加热测试包、图集和三组采购清单位于 `fold_mix_v2/`。
 
+- **[第 8 组蜡头加热台架测试 · Agent 交接单（零 SSH / HTTP 即用）](fold_mix_v2/02_Engineering/klipper_config_draft/wax_heater_bench_test/HANDOFF_第8组蜡头加热台架测试_Agent交接单.md)**
+- **[R4.0 电控参数基线与五阶段联调路线 v3.0（现行口径 · CB1+M8P+EBB36 CAN 已通）](fold_mix_v2/02_Engineering/参数基线与电控联调路线_R4.0_v3.0.md)**
+- **[Klipper R4.0 整机草案与电机/加热台架包](fold_mix_v2/02_Engineering/klipper_config_draft/README.md)**
+- **[R4.0 主机 23 件源 STL、试配件与工程复核](fold_mix_v2/03_模型/README.md)** · **[R4.0 16 张工程图集](fold_mix_v2/04_图集/R4.0_2026-12-05/)**
 - **[Fold Mix 文件导航与验证边界](fold_mix_v2/00_项目导航.md)**
-- **[参数基线与验证计划 v2.1 · R2.9 统一版（现行口径）](fold_mix_v2/02_Engineering/参数基线与验证计划_v2.1_R2.9统一版.md)**
-- [参数基线与验证计划 v2](fold_mix_v2/02_Engineering/参数基线与验证计划_v2.md)
+- [EBB36 V1.2.1 DFU 刷写与官方参考留证包 (2026-12-04)](fold_mix_v2/02_Engineering/EBB36_V1.2.1_DFU刷写留证_20261204/result.md)
+- [参数基线与验证计划 v2.1 · R2.9 统一版（历史基线）](fold_mix_v2/02_Engineering/参数基线与验证计划_v2.1_R2.9统一版.md) · [v2 早期基线](fold_mix_v2/02_Engineering/参数基线与验证计划_v2.md)
 - [模块化电控拓扑与 Klipper 配置逻辑](fold_mix_v2/02_Engineering/模块化电控拓扑与Klipper配置逻辑.md)
 - [首次装机与电控排查交接记录](fold_mix_v2/02_Engineering/FoldMix_AGY_首次装机接续.md)
 - [CB1 V3.1.0 首次点亮与只读分层验收留证 (2026-12-02)](fold_mix_v2/02_Engineering/CB1_V3.1.0_首次验收留证_20261202/acceptance_evidence.md)
-- [R2 A1 打印与试装包](fold_mix_v2/03_模型/01_折叠组_R2_A1打印与试装/)
-- [v2.1 CAD 包与预览](fold_mix_v2/03_模型/02_整机_v2.1_CAD包与预览/)
+- [R2 A1 打印与试装包（历史保留）](fold_mix_v2/03_模型/01_折叠组_R2_A1打印与试装/) · [v2.1 CAD 包与预览（历史保留）](fold_mix_v2/03_模型/02_整机_v2.1_CAD包与预览/)
 - [课堂汇报与演示](fold_mix_v2/05_课堂汇报与演示/)
 - [三组采购清单](fold_mix_v2/07_分组采购清单/)
 - [大体积 CAD 源件云盘索引](fold_mix_v2/LARGE_FILES_INDEX.md)
 
-**当前证据边界**：R2 已做冷态几何检查；实际切片、打印公差和承载仍待验证。数字几何、动画和缩比模型不等同于整机实机认证。
+**当前证据边界（2026-12-07）**：R4.0 已完成名义 CAD 与切片预检，实物孔径公差与承载待试装；电控已在纯 5V 下跑通 `CB1 ↔ M8P (5813e9584280) ↔ EBB36 (2ddc550f83f9)` `1 Mbps` CAN `ready`（`0` 错帧），但 24V 上板、步进电机/驱动、蜡头加热 PID 与热床仍全部`待实测`（接 24V 前必须拔掉双板 USB-C 线与双板 `VUSB` 跳线帽）。
 
 ## 交付导航
 
