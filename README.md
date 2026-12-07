@@ -9,7 +9,7 @@
 - **[第 8 组蜡头加热台架测试 · Agent 交接单（零 SSH / HTTP 即用）](fold_mix_v2/02_Engineering/klipper_config_draft/wax_heater_bench_test/HANDOFF_第8组蜡头加热台架测试_Agent交接单.md)**
 - **[R4.0 电控参数基线与五阶段联调路线 v3.0（现行口径 · CB1+M8P+EBB36 CAN 已通）](fold_mix_v2/02_Engineering/参数基线与电控联调路线_R4.0_v3.0.md)**
 - **[Klipper R4.0 整机草案与电机/加热台架包](fold_mix_v2/02_Engineering/klipper_config_draft/README.md)**
-- **[R4.0 主机 23 件源 STL、试配件与工程复核](fold_mix_v2/03_模型/README.md)** · **[R4.0 16 张工程图集](fold_mix_v2/04_图集/R4.0_2026-12-05/)**
+- **[R4.0 主机 23 件源 STL、试配件与工程复核](fold_mix_v2/03_模型/README.md)** · **[工程图集归档入口](fold_mix_v2/04_图集/)**（R4.0 16 张高清大图暂存云盘 `30_Deliverables/03_工程图集/R4.0_2026-12-05/`）
 - **[Fold Mix 文件导航与验证边界](fold_mix_v2/00_项目导航.md)**
 - [EBB36 V1.2.1 DFU 刷写与官方参考留证包 (2026-12-04)](fold_mix_v2/02_Engineering/EBB36_V1.2.1_DFU刷写留证_20261204/result.md)
 - [参数基线与验证计划 v2.1 · R2.9 统一版（历史基线）](fold_mix_v2/02_Engineering/参数基线与验证计划_v2.1_R2.9统一版.md) · [v2 早期基线](fold_mix_v2/02_Engineering/参数基线与验证计划_v2.md)
