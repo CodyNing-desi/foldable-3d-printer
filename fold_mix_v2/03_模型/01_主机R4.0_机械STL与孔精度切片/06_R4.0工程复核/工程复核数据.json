@@ -1,0 +1,1737 @@
+{
+  "版本": "Fold Mix R3.11 轨端双角码与插拔挡片",
+  "工程 SHA-256": "3e5dbef1b394f50ed6f9d1ed34fae336febebd884bf611e11c9756739d5070ae",
+  "R3.10 基线 SHA-256": "4438d069264261e2fec903840cb02f7a78f6e09b597ba25d1363ff373e14367c",
+  "范围": "名义 CAD 和切片预检，实物拔插、振动和承力待试装。",
+  "CAD": {
+    "end_angles_and_filled_bores": {
+      "L": {
+        "inside": {
+          "angle": "20A_轨端短角码_左内",
+          "seat_contact": {
+            "y_mm": 90.0,
+            "grid_pitch_mm": 0.25,
+            "contact_samples": 544,
+            "sampled_area_mm2": 34.0,
+            "sampled_x_limits_mm": [
+              -159.875,
+              -152.125
+            ],
+            "sampled_z_limits_mm": [
+              52.42499923706055,
+              57.92499923706055
+            ]
+          },
+          "profile_contact_mm2": 228.0,
+          "virtual_forward_push_mm3": 1.692635,
+          "fixed_angle_to_rail_aabb_gap_mm": 0.5,
+          "filled_clip_bore_top_z_mm": 58.0,
+          "filled_foot_tap_floor_z_mm": 36.0
+        },
+        "outside": {
+          "angle": "20A_轨端短角码_左外",
+          "seat_contact": {
+            "y_mm": 90.0,
+            "grid_pitch_mm": 0.25,
+            "contact_samples": 544,
+            "sampled_area_mm2": 34.0,
+            "sampled_x_limits_mm": [
+              -177.875,
+              -170.125
+            ],
+            "sampled_z_limits_mm": [
+              52.42499923706055,
+              57.92499923706055
+            ]
+          },
+          "profile_contact_mm2": 228.0,
+          "virtual_forward_push_mm3": 1.692635,
+          "fixed_angle_to_rail_aabb_gap_mm": 0.5,
+          "filled_clip_bore_top_z_mm": 58.0,
+          "filled_foot_tap_floor_z_mm": 36.0
+        }
+      },
+      "R": {
+        "inside": {
+          "angle": "20A_轨端短角码_右内",
+          "seat_contact": {
+            "y_mm": 90.0,
+            "grid_pitch_mm": 0.25,
+            "contact_samples": 544,
+            "sampled_area_mm2": 34.0,
+            "sampled_x_limits_mm": [
+              152.125,
+              159.875
+            ],
+            "sampled_z_limits_mm": [
+              52.42499923706055,
+              57.92499923706055
+            ]
+          },
+          "profile_contact_mm2": 228.0,
+          "virtual_forward_push_mm3": 1.692635,
+          "fixed_angle_to_rail_aabb_gap_mm": 0.5,
+          "filled_clip_bore_top_z_mm": 58.0,
+          "filled_foot_tap_floor_z_mm": 36.0
+        },
+        "outside": {
+          "angle": "20A_轨端短角码_右外",
+          "seat_contact": {
+            "y_mm": 90.0,
+            "grid_pitch_mm": 0.25,
+            "contact_samples": 544,
+            "sampled_area_mm2": 34.0,
+            "sampled_x_limits_mm": [
+              170.125,
+              177.875
+            ],
+            "sampled_z_limits_mm": [
+              52.42499923706055,
+              57.92499923706055
+            ]
+          },
+          "profile_contact_mm2": 228.0,
+          "virtual_forward_push_mm3": 1.692635,
+          "fixed_angle_to_rail_aabb_gap_mm": 0.5,
+          "filled_clip_bore_top_z_mm": 58.0,
+          "filled_foot_tap_floor_z_mm": 36.0
+        }
+      }
+    },
+    "locked_43": {
+      "legacy_objects": [],
+      "contacts": {
+        "R": {
+          "fixed_stop": {
+            "y_mm": 90,
+            "grid_pitch_mm": 0.25,
+            "contact_samples": 1088,
+            "sampled_area_mm2": 68.0,
+            "sampled_x_limits_mm": [
+              152.125,
+              177.875
+            ],
+            "sampled_z_limits_mm": [
+              52.42499923706055,
+              57.92499923706055
+            ]
+          },
+          "removable_stop": {
+            "y_mm": 6,
+            "grid_pitch_mm": 0.25,
+            "contact_samples": 1280,
+            "sampled_area_mm2": 80.0,
+            "sampled_x_limits_mm": [
+              157.22500610351562,
+              172.97500610351562
+            ],
+            "sampled_z_limits_mm": [
+              53.17499923706055,
+              57.92499923706055
+            ]
+          },
+          "forward_push_mm": 0.05,
+          "forward_hits_fixed_mm3": 3.38527,
+          "backward_push_mm": -0.05,
+          "backward_hits_clip_mm3": 4.000015,
+          "backward_load_clip_to_base_mm3": {
+            "inside": 1.860007,
+            "outside": 1.860007
+          },
+          "rear_shoulders": {
+            "outside": {
+              "y_mm": -7.45,
+              "grid_pitch_mm": 0.25,
+              "contact_samples": 600,
+              "sampled_area_mm2": 37.5,
+              "sampled_x_limits_mm": [
+                175.375,
+                181.125
+              ],
+              "sampled_z_limits_mm": [
+                36.125,
+                42.125
+              ]
+            },
+            "inside": {
+              "y_mm": -7.45,
+              "grid_pitch_mm": 0.25,
+              "contact_samples": 600,
+              "sampled_area_mm2": 37.5,
+              "sampled_x_limits_mm": [
+                148.97500610351562,
+                154.72500610351562
+              ],
+              "sampled_z_limits_mm": [
+                36.125,
+                42.125
+              ]
+            }
+          }
+        },
+        "L": {
+          "fixed_stop": {
+            "y_mm": 90,
+            "grid_pitch_mm": 0.25,
+            "contact_samples": 1088,
+            "sampled_area_mm2": 68.0,
+            "sampled_x_limits_mm": [
+              -177.875,
+              -152.125
+            ],
+            "sampled_z_limits_mm": [
+              52.42499923706055,
+              57.92499923706055
+            ]
+          },
+          "removable_stop": {
+            "y_mm": 6,
+            "grid_pitch_mm": 0.25,
+            "contact_samples": 1280,
+            "sampled_area_mm2": 80.0,
+            "sampled_x_limits_mm": [
+              -172.77499389648438,
+              -157.02499389648438
+            ],
+            "sampled_z_limits_mm": [
+              53.17499923706055,
+              57.92499923706055
+            ]
+          },
+          "forward_push_mm": 0.05,
+          "forward_hits_fixed_mm3": 3.38527,
+          "backward_push_mm": -0.05,
+          "backward_hits_clip_mm3": 4.000015,
+          "backward_load_clip_to_base_mm3": {
+            "inside": 1.860007,
+            "outside": 1.860007
+          },
+          "rear_shoulders": {
+            "outside": {
+              "y_mm": -7.45,
+              "grid_pitch_mm": 0.25,
+              "contact_samples": 600,
+              "sampled_area_mm2": 37.5,
+              "sampled_x_limits_mm": [
+                -181.02499389648438,
+                -175.27499389648438
+              ],
+              "sampled_z_limits_mm": [
+                36.125,
+                42.125
+              ]
+            },
+            "inside": {
+              "y_mm": -7.45,
+              "grid_pitch_mm": 0.25,
+              "contact_samples": 600,
+              "sampled_area_mm2": 37.5,
+              "sampled_x_limits_mm": [
+                -154.625,
+                -148.875
+              ],
+              "sampled_z_limits_mm": [
+                36.125,
+                42.125
+              ]
+            }
+          }
+        }
+      },
+      "lift": {
+        "R": {
+          "clip_lift_mm": 16.0,
+          "lift_before_horizontal_park_mm": 22.0,
+          "sample_step_mm": 0.25,
+          "clip_samples": 89,
+          "clashes": [],
+          "base_disengaged_at_top": true,
+          "retainers": {},
+          "installed_retainers": 0,
+          "horizontal_park_mm": 64.0,
+          "horizontal_park_samples": 257
+        },
+        "L": {
+          "clip_lift_mm": 16.0,
+          "lift_before_horizontal_park_mm": 22.0,
+          "sample_step_mm": 0.25,
+          "clip_samples": 89,
+          "clashes": [],
+          "base_disengaged_at_top": true,
+          "retainers": {},
+          "installed_retainers": 0,
+          "horizontal_park_mm": 64.0,
+          "horizontal_park_samples": 257
+        }
+      },
+      "clashes": [],
+      "fasteners_02": {
+        "R": {
+          "M3x16": 8,
+          "washers": 8,
+          "nominal_thread_mm": [
+            2.45,
+            2.45,
+            2.45,
+            2.45,
+            2.45,
+            2.45,
+            2.45,
+            2.45
+          ]
+        },
+        "L": {
+          "M3x16": 8,
+          "washers": 8,
+          "nominal_thread_mm": [
+            2.45,
+            2.45,
+            2.45,
+            2.45,
+            2.45,
+            2.45,
+            2.45,
+            2.45
+          ]
+        }
+      },
+      "column_M6_locks": [
+        "运动｜右柱脚外锁手拧_M6",
+        "运动｜左柱脚外锁手拧_M6"
+      ],
+      "dual_side_rail_anchors": {
+        "R": {
+          "front": {
+            "inside": {
+              "anchor_bolts": 2,
+              "rail_t_nuts": 2,
+              "bolts_crossing_profile_side_face": 2,
+              "bolt_centres_yz_mm": [
+                [
+                  96.5,
+                  29.0
+                ],
+                [
+                  107.5,
+                  29.0
+                ]
+              ]
+            },
+            "outside": {
+              "anchor_bolts": 2,
+              "rail_t_nuts": 2,
+              "bolts_crossing_profile_side_face": 2,
+              "bolt_centres_yz_mm": [
+                [
+                  96.5,
+                  29.0
+                ],
+                [
+                  107.5,
+                  29.0
+                ]
+              ]
+            }
+          },
+          "rear": {
+            "inside": {
+              "anchor_bolts": 2,
+              "rail_t_nuts": 2,
+              "bolts_crossing_profile_side_face": 2,
+              "bolt_centres_yz_mm": [
+                [
+                  -10.5,
+                  29.0
+                ],
+                [
+                  1.0,
+                  29.0
+                ]
+              ]
+            },
+            "outside": {
+              "anchor_bolts": 2,
+              "rail_t_nuts": 2,
+              "bolts_crossing_profile_side_face": 2,
+              "bolt_centres_yz_mm": [
+                [
+                  -10.5,
+                  29.0
+                ],
+                [
+                  1.0,
+                  29.0
+                ]
+              ]
+            }
+          }
+        },
+        "L": {
+          "front": {
+            "inside": {
+              "anchor_bolts": 2,
+              "rail_t_nuts": 2,
+              "bolts_crossing_profile_side_face": 2,
+              "bolt_centres_yz_mm": [
+                [
+                  96.5,
+                  29.0
+                ],
+                [
+                  107.5,
+                  29.0
+                ]
+              ]
+            },
+            "outside": {
+              "anchor_bolts": 2,
+              "rail_t_nuts": 2,
+              "bolts_crossing_profile_side_face": 2,
+              "bolt_centres_yz_mm": [
+                [
+                  96.5,
+                  29.0
+                ],
+                [
+                  107.5,
+                  29.0
+                ]
+              ]
+            }
+          },
+          "rear": {
+            "inside": {
+              "anchor_bolts": 2,
+              "rail_t_nuts": 2,
+              "bolts_crossing_profile_side_face": 2,
+              "bolt_centres_yz_mm": [
+                [
+                  -10.5,
+                  29.0
+                ],
+                [
+                  1.0,
+                  29.0
+                ]
+              ]
+            },
+            "outside": {
+              "anchor_bolts": 2,
+              "rail_t_nuts": 2,
+              "bolts_crossing_profile_side_face": 2,
+              "bolt_centres_yz_mm": [
+                [
+                  -10.5,
+                  29.0
+                ],
+                [
+                  1.0,
+                  29.0
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "profile_shims": {
+        "R": {},
+        "L": {}
+      },
+      "fdm_face_analysis": {
+        "20A_轨端短角码_右外": [
+          {
+            "world_build_axis": [
+              -1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 754.5,
+            "downfacing_above_plate_mm2": 0.0
+          },
+          {
+            "world_build_axis": [
+              0,
+              1,
+              0
+            ],
+            "bed_contact_mm2": 197.5,
+            "downfacing_above_plate_mm2": 29.546
+          },
+          {
+            "world_build_axis": [
+              0,
+              -1,
+              0
+            ],
+            "bed_contact_mm2": 197.5,
+            "downfacing_above_plate_mm2": 33.469
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              -1
+            ],
+            "bed_contact_mm2": 240.0,
+            "downfacing_above_plate_mm2": 47.895
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              1
+            ],
+            "bed_contact_mm2": 120.0,
+            "downfacing_above_plate_mm2": 165.0
+          },
+          {
+            "world_build_axis": [
+              1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 120.0,
+            "downfacing_above_plate_mm2": 634.5
+          }
+        ],
+        "20B_榫槽低侧座_右外": [
+          {
+            "world_build_axis": [
+              1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 276.37,
+            "downfacing_above_plate_mm2": 33.48
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              1
+            ],
+            "bed_contact_mm2": 102.5,
+            "downfacing_above_plate_mm2": 45.0
+          },
+          {
+            "world_build_axis": [
+              0,
+              1,
+              0
+            ],
+            "bed_contact_mm2": 113.6,
+            "downfacing_above_plate_mm2": 65.3
+          },
+          {
+            "world_build_axis": [
+              0,
+              -1,
+              0
+            ],
+            "bed_contact_mm2": 113.6,
+            "downfacing_above_plate_mm2": 65.3
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              -1
+            ],
+            "bed_contact_mm2": 128.9,
+            "downfacing_above_plate_mm2": 80.1
+          },
+          {
+            "world_build_axis": [
+              -1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 106.6,
+            "downfacing_above_plate_mm2": 141.75
+          }
+        ],
+        "20C_橙色插拔挡片_右": [
+          {
+            "world_build_axis": [
+              0,
+              0,
+              -1
+            ],
+            "bed_contact_mm2": 414.28,
+            "downfacing_above_plate_mm2": 0.0
+          },
+          {
+            "world_build_axis": [
+              0,
+              1,
+              0
+            ],
+            "bed_contact_mm2": 368.0,
+            "downfacing_above_plate_mm2": 0.0
+          },
+          {
+            "world_build_axis": [
+              1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 59.25,
+            "downfacing_above_plate_mm2": 178.0
+          },
+          {
+            "world_build_axis": [
+              -1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 59.25,
+            "downfacing_above_plate_mm2": 178.0
+          },
+          {
+            "world_build_axis": [
+              0,
+              -1,
+              0
+            ],
+            "bed_contact_mm2": 80.0,
+            "downfacing_above_plate_mm2": 288.0
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              1
+            ],
+            "bed_contact_mm2": 60.0,
+            "downfacing_above_plate_mm2": 354.28
+          }
+        ],
+        "20A_轨端短角码_右内": [
+          {
+            "world_build_axis": [
+              1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 754.5,
+            "downfacing_above_plate_mm2": 0.0
+          },
+          {
+            "world_build_axis": [
+              0,
+              -1,
+              0
+            ],
+            "bed_contact_mm2": 197.5,
+            "downfacing_above_plate_mm2": 29.546
+          },
+          {
+            "world_build_axis": [
+              0,
+              1,
+              0
+            ],
+            "bed_contact_mm2": 197.5,
+            "downfacing_above_plate_mm2": 33.469
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              -1
+            ],
+            "bed_contact_mm2": 240.0,
+            "downfacing_above_plate_mm2": 47.895
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              1
+            ],
+            "bed_contact_mm2": 120.0,
+            "downfacing_above_plate_mm2": 165.0
+          },
+          {
+            "world_build_axis": [
+              -1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 120.0,
+            "downfacing_above_plate_mm2": 634.5
+          }
+        ],
+        "20A_轨端短角码_左外": [
+          {
+            "world_build_axis": [
+              1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 754.5,
+            "downfacing_above_plate_mm2": 0.0
+          },
+          {
+            "world_build_axis": [
+              0,
+              -1,
+              0
+            ],
+            "bed_contact_mm2": 197.5,
+            "downfacing_above_plate_mm2": 29.546
+          },
+          {
+            "world_build_axis": [
+              0,
+              1,
+              0
+            ],
+            "bed_contact_mm2": 197.5,
+            "downfacing_above_plate_mm2": 33.469
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              -1
+            ],
+            "bed_contact_mm2": 240.0,
+            "downfacing_above_plate_mm2": 47.895
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              1
+            ],
+            "bed_contact_mm2": 120.0,
+            "downfacing_above_plate_mm2": 165.0
+          },
+          {
+            "world_build_axis": [
+              -1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 120.0,
+            "downfacing_above_plate_mm2": 634.5
+          }
+        ],
+        "20A_轨端短角码_左内": [
+          {
+            "world_build_axis": [
+              -1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 754.5,
+            "downfacing_above_plate_mm2": 0.0
+          },
+          {
+            "world_build_axis": [
+              0,
+              1,
+              0
+            ],
+            "bed_contact_mm2": 197.5,
+            "downfacing_above_plate_mm2": 29.546
+          },
+          {
+            "world_build_axis": [
+              0,
+              -1,
+              0
+            ],
+            "bed_contact_mm2": 197.5,
+            "downfacing_above_plate_mm2": 33.469
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              -1
+            ],
+            "bed_contact_mm2": 240.0,
+            "downfacing_above_plate_mm2": 47.895
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              1
+            ],
+            "bed_contact_mm2": 120.0,
+            "downfacing_above_plate_mm2": 165.0
+          },
+          {
+            "world_build_axis": [
+              1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 120.0,
+            "downfacing_above_plate_mm2": 634.5
+          }
+        ],
+        "20B_榫槽低侧座_右内": [
+          {
+            "world_build_axis": [
+              -1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 276.37,
+            "downfacing_above_plate_mm2": 33.48
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              1
+            ],
+            "bed_contact_mm2": 102.5,
+            "downfacing_above_plate_mm2": 45.0
+          },
+          {
+            "world_build_axis": [
+              0,
+              1,
+              0
+            ],
+            "bed_contact_mm2": 113.6,
+            "downfacing_above_plate_mm2": 65.3
+          },
+          {
+            "world_build_axis": [
+              0,
+              -1,
+              0
+            ],
+            "bed_contact_mm2": 113.6,
+            "downfacing_above_plate_mm2": 65.3
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              -1
+            ],
+            "bed_contact_mm2": 128.9,
+            "downfacing_above_plate_mm2": 80.1
+          },
+          {
+            "world_build_axis": [
+              1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 106.6,
+            "downfacing_above_plate_mm2": 141.75
+          }
+        ],
+        "20B_榫槽低侧座_左外": [
+          {
+            "world_build_axis": [
+              -1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 276.37,
+            "downfacing_above_plate_mm2": 33.48
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              1
+            ],
+            "bed_contact_mm2": 102.5,
+            "downfacing_above_plate_mm2": 45.0
+          },
+          {
+            "world_build_axis": [
+              0,
+              1,
+              0
+            ],
+            "bed_contact_mm2": 113.6,
+            "downfacing_above_plate_mm2": 65.3
+          },
+          {
+            "world_build_axis": [
+              0,
+              -1,
+              0
+            ],
+            "bed_contact_mm2": 113.6,
+            "downfacing_above_plate_mm2": 65.3
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              -1
+            ],
+            "bed_contact_mm2": 128.9,
+            "downfacing_above_plate_mm2": 80.1
+          },
+          {
+            "world_build_axis": [
+              1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 106.6,
+            "downfacing_above_plate_mm2": 141.75
+          }
+        ],
+        "20B_榫槽低侧座_左内": [
+          {
+            "world_build_axis": [
+              1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 276.37,
+            "downfacing_above_plate_mm2": 33.48
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              1
+            ],
+            "bed_contact_mm2": 102.5,
+            "downfacing_above_plate_mm2": 45.0
+          },
+          {
+            "world_build_axis": [
+              0,
+              1,
+              0
+            ],
+            "bed_contact_mm2": 113.6,
+            "downfacing_above_plate_mm2": 65.3
+          },
+          {
+            "world_build_axis": [
+              0,
+              -1,
+              0
+            ],
+            "bed_contact_mm2": 113.6,
+            "downfacing_above_plate_mm2": 65.3
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              -1
+            ],
+            "bed_contact_mm2": 128.9,
+            "downfacing_above_plate_mm2": 80.1
+          },
+          {
+            "world_build_axis": [
+              -1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 106.6,
+            "downfacing_above_plate_mm2": 141.75
+          }
+        ],
+        "20C_橙色插拔挡片_左": [
+          {
+            "world_build_axis": [
+              0,
+              0,
+              -1
+            ],
+            "bed_contact_mm2": 414.28,
+            "downfacing_above_plate_mm2": 0.0
+          },
+          {
+            "world_build_axis": [
+              0,
+              1,
+              0
+            ],
+            "bed_contact_mm2": 368.0,
+            "downfacing_above_plate_mm2": 0.0
+          },
+          {
+            "world_build_axis": [
+              1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 59.25,
+            "downfacing_above_plate_mm2": 178.0
+          },
+          {
+            "world_build_axis": [
+              -1,
+              0,
+              0
+            ],
+            "bed_contact_mm2": 59.25,
+            "downfacing_above_plate_mm2": 178.0
+          },
+          {
+            "world_build_axis": [
+              0,
+              -1,
+              0
+            ],
+            "bed_contact_mm2": 80.0,
+            "downfacing_above_plate_mm2": 288.0
+          },
+          {
+            "world_build_axis": [
+              0,
+              0,
+              1
+            ],
+            "bed_contact_mm2": 60.0,
+            "downfacing_above_plate_mm2": 354.28
+          }
+        ]
+      }
+    },
+    "fold_39": {
+      "frames": 361,
+      "first": 1,
+      "last": 361,
+      "stroke_mm": [
+        196.0,
+        196.0
+      ],
+      "stroke_frame_limits": [
+        110,
+        252
+      ],
+      "moving_meshes": 108,
+      "original_static_meshes_checked_against_clip_and_retainer": 63,
+      "fixture_counts": {
+        "fixed_stop": 4,
+        "low_base": 4,
+        "removable_stop": 2
+      },
+      "visible_fixture_frames": {
+        "39｜20A_轨端短角码_右内": 361,
+        "39｜20A_轨端短角码_右外": 361,
+        "39｜20A_轨端短角码_左内": 361,
+        "39｜20A_轨端短角码_左外": 361,
+        "39｜20B_榫槽低侧座_右内": 361,
+        "39｜20B_榫槽低侧座_右外": 361,
+        "39｜20B_榫槽低侧座_左内": 361,
+        "39｜20B_榫槽低侧座_左外": 361,
+        "39｜20C_橙色插拔挡片_右": 361,
+        "39｜20C_橙色插拔挡片_左": 361,
+        "39｜20紧固｜右内到位_M5 T槽螺母_1": 361,
+        "39｜20紧固｜右内到位_M5 T槽螺母_2": 361,
+        "39｜20紧固｜右内到位_M5×8锁座螺钉_1": 361,
+        "39｜20紧固｜右内到位_M5×8锁座螺钉_2": 361,
+        "39｜20紧固｜右内回抽_M5 T槽螺母_1": 361,
+        "39｜20紧固｜右内回抽_M5 T槽螺母_2": 361,
+        "39｜20紧固｜右内回抽_M5×8锁座螺钉_1": 361,
+        "39｜20紧固｜右内回抽_M5×8锁座螺钉_2": 361,
+        "39｜20紧固｜右外到位_M5 T槽螺母_1": 361,
+        "39｜20紧固｜右外到位_M5 T槽螺母_2": 361,
+        "39｜20紧固｜右外到位_M5×8锁座螺钉_1": 361,
+        "39｜20紧固｜右外到位_M5×8锁座螺钉_2": 361,
+        "39｜20紧固｜右外回抽_M5 T槽螺母_1": 361,
+        "39｜20紧固｜右外回抽_M5 T槽螺母_2": 361,
+        "39｜20紧固｜右外回抽_M5×8锁座螺钉_1": 361,
+        "39｜20紧固｜右外回抽_M5×8锁座螺钉_2": 361,
+        "39｜20紧固｜左内到位_M5 T槽螺母_1": 361,
+        "39｜20紧固｜左内到位_M5 T槽螺母_2": 361,
+        "39｜20紧固｜左内到位_M5×8锁座螺钉_1": 361,
+        "39｜20紧固｜左内到位_M5×8锁座螺钉_2": 361,
+        "39｜20紧固｜左内回抽_M5 T槽螺母_1": 361,
+        "39｜20紧固｜左内回抽_M5 T槽螺母_2": 361,
+        "39｜20紧固｜左内回抽_M5×8锁座螺钉_1": 361,
+        "39｜20紧固｜左内回抽_M5×8锁座螺钉_2": 361,
+        "39｜20紧固｜左外到位_M5 T槽螺母_1": 361,
+        "39｜20紧固｜左外到位_M5 T槽螺母_2": 361,
+        "39｜20紧固｜左外到位_M5×8锁座螺钉_1": 361,
+        "39｜20紧固｜左外到位_M5×8锁座螺钉_2": 361,
+        "39｜20紧固｜左外回抽_M5 T槽螺母_1": 361,
+        "39｜20紧固｜左外回抽_M5 T槽螺母_2": 361,
+        "39｜20紧固｜左外回抽_M5×8锁座螺钉_1": 361,
+        "39｜20紧固｜左外回抽_M5×8锁座螺钉_2": 361
+      },
+      "stowed_clip_still_in_working_position": [],
+      "low_base_minimum_aabb_lower_bound_mm": {
+        "39｜20B_榫槽低侧座_右外": [
+          2.100002,
+          110,
+          "39｜运动｜右Y后主滑块_MGN9H"
+        ],
+        "39｜20B_榫槽低侧座_右内": [
+          2.100002,
+          110,
+          "39｜运动｜右Y后主滑块_MGN9H"
+        ],
+        "39｜20B_榫槽低侧座_左外": [
+          2.100002,
+          110,
+          "39｜运动｜左Y后主滑块_MGN9H"
+        ],
+        "39｜20B_榫槽低侧座_左内": [
+          2.100002,
+          110,
+          "39｜运动｜左Y后主滑块_MGN9H"
+        ]
+      },
+      "collisions": []
+    },
+    "storage_38": {
+      "fixtures": 40,
+      "existing_parts": 171,
+      "collisions": []
+    },
+    "scene_counts": {
+      "38 R3.11｜折叠收纳态": {
+        "fixed_stop": 4,
+        "low_base": 4,
+        "removable_stop": 0,
+        "fixture_hardware": 32,
+        "retainer": 0,
+        "fixture_shim": 0
+      },
+      "39 R3.11｜折叠与复展动画": {
+        "fixed_stop": 4,
+        "low_base": 4,
+        "removable_stop": 2,
+        "fixture_hardware": 32,
+        "retainer": 0,
+        "fixture_shim": 0
+      },
+      "40 R3.11｜底座特写": {
+        "fixed_stop": 4,
+        "low_base": 4,
+        "removable_stop": 2,
+        "fixture_hardware": 32,
+        "retainer": 0,
+        "fixture_shim": 0
+      },
+      "41 R3.11｜双Z与顶座特写": {
+        "fixed_stop": 4,
+        "low_base": 4,
+        "removable_stop": 2,
+        "fixture_hardware": 32,
+        "retainer": 0,
+        "fixture_shim": 0
+      },
+      "42 R3.11｜床轨与四臂滑台特写": {
+        "fixed_stop": 4,
+        "low_base": 4,
+        "removable_stop": 2,
+        "fixture_hardware": 32,
+        "retainer": 0,
+        "fixture_shim": 0
+      },
+      "43 R3.11｜打印位总装与轨端双角码": {
+        "fixed_stop": 4,
+        "low_base": 4,
+        "removable_stop": 2,
+        "fixture_hardware": 32,
+        "retainer": 0,
+        "fixture_shim": 0
+      }
+    },
+    "issues": []
+  },
+  "STL": {
+    "STL": {
+      "20A_轨端短角码_冷态试配.stl": {
+        "triangles": 100,
+        "closed_oriented_shells": 1,
+        "volume_mm3": 4372.5,
+        "size_mm": [
+          24.0,
+          34.5,
+          10.0
+        ],
+        "fdm_bed_contact_area_mm2": 754.5,
+        "fdm_geometric_overhang_area_above_bed_mm2": 0.0,
+        "install_matches_by_proper_rotation": {
+          "20A_轨端短角码_右外": {
+            "test": "same_facets"
+          },
+          "20A_轨端短角码_右内": {
+            "test": "same_facets"
+          },
+          "20A_轨端短角码_左外": {
+            "test": "same_facets"
+          },
+          "20A_轨端短角码_左内": {
+            "test": "same_facets"
+          }
+        }
+      },
+      "20B_榫槽低侧座_冷态试配.stl": {
+        "triangles": 108,
+        "closed_oriented_shells": 1,
+        "volume_mm3": 1743.68,
+        "size_mm": [
+          8.0,
+          20.5,
+          18.7
+        ],
+        "fdm_bed_contact_area_mm2": 102.5,
+        "fdm_geometric_overhang_area_above_bed_mm2": 45.0,
+        "install_matches_by_proper_rotation": {
+          "20B_榫槽低侧座_右外": {
+            "test": "same_facets"
+          },
+          "20B_榫槽低侧座_右内": {
+            "test": "same_facets"
+          },
+          "20B_榫槽低侧座_左外": {
+            "test": "same_facets"
+          },
+          "20B_榫槽低侧座_左内": {
+            "test": "same_facets"
+          }
+        }
+      },
+      "20C_橙色插拔挡片_冷态试配.stl": {
+        "triangles": 80,
+        "closed_oriented_shells": 1,
+        "volume_mm3": 3091.399,
+        "size_mm": [
+          32.8,
+          22.0,
+          13.45
+        ],
+        "fdm_bed_contact_area_mm2": 368.0,
+        "fdm_geometric_overhang_area_above_bed_mm2": 0.0,
+        "install_matches_by_proper_rotation": {
+          "20C_橙色插拔挡片_右": {
+            "test": "same_facets"
+          },
+          "20C_橙色插拔挡片_左": {
+            "test": "same_facets"
+          }
+        }
+      }
+    },
+    "unrepresented_installed_bodies": []
+  },
+  "切片": {
+    "设备预设": "A1 mini",
+    "喷嘴 mm": 0.4,
+    "层高 mm": 0.2,
+    "材料": "Bambu PLA Basic",
+    "排板 SHA-256": "99d51738388da09d29e71c92f15c0a7b817785d7be14599ad4d1b096ccc322a6",
+    "支撑": false,
+    "切片原始记录": {
+      "error_string": "Success.",
+      "layer_height": 0.20000000298023224,
+      "peak_rss_mb": 189.13671875,
+      "plate_index": 1,
+      "return_code": 0,
+      "sliced_plates": [
+        {
+          "feature_type_times": {
+            "Bottom surface": 391.340576171875,
+            "Bridge": 650.8457641601562,
+            "Custom": 1.644423007965088,
+            "Inner wall": 1835.8399658203125,
+            "Internal solid infill": 1735.60693359375,
+            "Outer wall": 2124.949951171875,
+            "Overhang wall": 5.631993770599365,
+            "Skirt": 11.422911643981934,
+            "Sparse infill": 2271.839111328125,
+            "Top surface": 477.0348815917969,
+            "Travel": 1595.632568359375,
+            "Undefined": 1594.9364013671875
+          },
+          "filament_change_times": 0,
+          "filaments": [
+            {
+              "filament_id": "",
+              "id": 1,
+              "main_used_g": 0.0,
+              "total_used_g": 0.0
+            }
+          ],
+          "id": 1,
+          "layer_filament_change": 0,
+          "main_predication": 11099.88671875,
+          "obj_cached_cnt": 0,
+          "objects": [
+            {
+              "bbox": {
+                "depth": 34.5,
+                "height": 10.0,
+                "width": 23.999998092651367,
+                "x": 107.99996185302734,
+                "y": 95.99996948242188,
+                "z": 0.0
+              },
+              "id": 198,
+              "name": "20A-1.stl",
+              "triangle_count": 100
+            },
+            {
+              "bbox": {
+                "depth": 34.5,
+                "height": 10.0,
+                "width": 24.000003814697266,
+                "x": 81.9999771118164,
+                "y": 95.99996948242188,
+                "z": 0.0
+              },
+              "id": 209,
+              "name": "20A-2.stl",
+              "triangle_count": 100
+            },
+            {
+              "bbox": {
+                "depth": 34.5,
+                "height": 10.0,
+                "width": 23.999998092651367,
+                "x": 107.99996185302734,
+                "y": 59.5000114440918,
+                "z": 0.0
+              },
+              "id": 220,
+              "name": "20A-3.stl",
+              "triangle_count": 100
+            },
+            {
+              "bbox": {
+                "depth": 34.5,
+                "height": 10.0,
+                "width": 24.000003814697266,
+                "x": 81.9999771118164,
+                "y": 59.5000114440918,
+                "z": 0.0
+              },
+              "id": 231,
+              "name": "20A-4.stl",
+              "triangle_count": 100
+            },
+            {
+              "bbox": {
+                "depth": 32.799991607666016,
+                "height": 13.449999809265137,
+                "width": 22.000001907348633,
+                "x": 57.9999885559082,
+                "y": 97.69995880126953,
+                "z": 0.0
+              },
+              "id": 286,
+              "name": "20C-1.stl",
+              "triangle_count": 80
+            },
+            {
+              "bbox": {
+                "depth": 32.79998779296875,
+                "height": 13.449999809265137,
+                "width": 22.000001907348633,
+                "x": 57.9999885559082,
+                "y": 62.900001525878906,
+                "z": 0.0
+              },
+              "id": 297,
+              "name": "20C-2.stl",
+              "triangle_count": 80
+            },
+            {
+              "bbox": {
+                "depth": 7.999999523162842,
+                "height": 18.700000762939453,
+                "width": 20.5,
+                "x": 88.95819091796875,
+                "y": 49.500030517578125,
+                "z": 0.0
+              },
+              "id": 242,
+              "name": "20B-1.stl",
+              "triangle_count": 108
+            },
+            {
+              "bbox": {
+                "depth": 20.5,
+                "height": 18.700000762939453,
+                "width": 7.999999523162842,
+                "x": 48.000030517578125,
+                "y": 88.76107025146484,
+                "z": 0.0
+              },
+              "id": 253,
+              "name": "20B-2.stl",
+              "triangle_count": 108
+            },
+            {
+              "bbox": {
+                "depth": 8.000000953674316,
+                "height": 18.700000762939453,
+                "width": 20.499998092651367,
+                "x": 111.4581527709961,
+                "y": 49.50001907348633,
+                "z": 0.0
+              },
+              "id": 264,
+              "name": "20B-3.stl",
+              "triangle_count": 108
+            },
+            {
+              "bbox": {
+                "depth": 8.000000953674316,
+                "height": 18.700000762939453,
+                "width": 20.5,
+                "x": 66.4582290649414,
+                "y": 49.50001907348633,
+                "z": 0.0
+              },
+              "id": 275,
+              "name": "20B-4.stl",
+              "triangle_count": 108
+            }
+          ],
+          "times": {
+            "conflict_check_time": 22,
+            "detect_overhangs_time": 1,
+            "export_gcode_time": 506,
+            "flush_plan_time": 0,
+            "generate_support_material_time": 7,
+            "infill_generate_time": 55,
+            "infill_time": 101,
+            "ironing_time": 0,
+            "make_perimeters_time": 171,
+            "multifilament_segment_2d_time": 0,
+            "other_slice_time": 1,
+            "prepare_infill_time": 46,
+            "region_split_time": 1,
+            "skirt_brim_time": 1,
+            "slice_layers_time": 15,
+            "sliced_time": 833,
+            "sliced_time_with_cache": 507,
+            "support_detect_time": 0,
+            "support_interface_time": 0,
+            "support_normal_generate_time": 0,
+            "support_toolpath_time": 0,
+            "support_tree_generate_time": 0,
+            "toolpath_time": 15,
+            "wall_time": 155,
+            "wipe_tower_time": 5
+          },
+          "total_predication": 11100.8349609375,
+          "triangle_count": 992,
+          "warning_message": ""
+        }
+      ],
+      "sparse_infill_density": 20.0,
+      "times": {
+        "export_3mf_time": 93,
+        "export_slicedata_time": 0,
+        "export_time": 405,
+        "import_time": 12,
+        "load_slicedata_time": 0,
+        "prepare_time": 69
+      },
+      "wall_loops": 2
+    }
+  },
+  "R4.0 独立 STL 复核": {
+    "范围": "基于 R4.0 总装与单件 STL 的数字复核",
+    "文件数": 26,
+    "三角面总数": 37480,
+    "按件明细": {
+      "STL_整机打印件/01_立柱根部平直电机座_右.stl": {
+        "三角面数": 2458,
+        "外形尺寸 mm": [
+          72.0,
+          57.5,
+          56.0
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "6b552d31c3f8ce9b331d661cd83d0fe79007c8fb89bb129937deaea97ed26a15"
+      },
+      "STL_整机打印件/01_立柱根部平直电机座_左.stl": {
+        "三角面数": 2460,
+        "外形尺寸 mm": [
+          72.0,
+          57.5,
+          56.0
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "6b5e6a04b24adbbb6ca40bde9267fa9dfdfbd58b3420b7f44030e8d25ae97f3b"
+      },
+      "STL_整机打印件/02_回抽滑块一体短铰座_右.stl": {
+        "三角面数": 2358,
+        "外形尺寸 mm": [
+          72.0,
+          84.0,
+          55.750003814697266
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "4b7e5e2a4931953fea213fc8751c64b3fa2ef99a1356053a210b80e86d8323ee"
+      },
+      "STL_整机打印件/02_回抽滑块一体短铰座_左.stl": {
+        "三角面数": 2358,
+        "外形尺寸 mm": [
+          72.0,
+          84.0,
+          55.750003814697266
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "0ecce4e7f4c72e1d27431da1ba5d7e63830fc2995185804cb2d11652943aa52b"
+      },
+      "STL_整机打印件/03_柱顶轴承与2020顶撑角座_右.stl": {
+        "三角面数": 1524,
+        "外形尺寸 mm": [
+          58.0,
+          51.500003814697266,
+          29.5
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "3953b1aedd9b7f8383bd7172a7a0cdac4f625770ac6e3fa99f094b66cf63e87f"
+      },
+      "STL_整机打印件/03_柱顶轴承与2020顶撑角座_左.stl": {
+        "三角面数": 1524,
+        "外形尺寸 mm": [
+          58.0,
+          51.500003814697266,
+          29.5
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "bf3241c65e5853d7d62380385c75c32f0e6001298b8ee418f1d351c63cb1866d"
+      },
+      "STL_整机打印件/04_X桥左一体升降电机端块.stl": {
+        "三角面数": 5306,
+        "外形尺寸 mm": [
+          84.5,
+          49.5,
+          66.69999389648433
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 3.814697265625e-06,
+        "SHA-256": "c0d5770a6d375777550d2765829083ee3a846c4b99f07ce03fbdc3e139eba08d"
+      },
+      "STL_整机打印件/05_X桥右一体升降惰轮端块.stl": {
+        "三角面数": 4428,
+        "外形尺寸 mm": [
+          79.5,
+          58.29999923706055,
+          56.19999694824219
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "3979b0e07d601e021d240e064d3965ab9bceb86daa08f433c97f1d6558cddfce"
+      },
+      "STL_整机打印件/06_X滑车一体快换背板.stl": {
+        "三角面数": 2896,
+        "外形尺寸 mm": [
+          63.79999923706055,
+          58.0,
+          35.23999786376953
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "9333506a77cd0573ae395ac566467da0e31713b34676d6e5744cc8888f401aa5"
+      },
+      "STL_整机打印件/07_Y热床四臂一体滑台与带夹.stl": {
+        "三角面数": 3316,
+        "外形尺寸 mm": [
+          175.0,
+          175.0,
+          12.139999389648438
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "eb6cf0248948f839c0640c220a8dfe3bedc16bfcaed6b9047c7786fe0e0ad58f"
+      },
+      "STL_整机打印件/08_Y前惰轮双耳张紧座_2020版.stl": {
+        "三角面数": 1220,
+        "外形尺寸 mm": [
+          49.91999816894531,
+          36.0,
+          24.5
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "840d176b46e9488bcdd95cff97d9cf7ddc12092833b22adfed71a515e646408e"
+      },
+      "STL_整机打印件/09_Y后横置电机一体桥座_2020版.stl": {
+        "三角面数": 1772,
+        "外形尺寸 mm": [
+          49.170000076293945,
+          105.0,
+          97.0
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "0b59df90095bf4dffeeefb1a39fbb4acc8c9a96cddf172a9d9b298bc0ba977e9"
+      },
+      "STL_整机打印件/10a_Y导轨对中半片_125mm.stl": {
+        "三角面数": 20,
+        "外形尺寸 mm": [
+          4.880000114440918,
+          124.80000305175781,
+          4.0
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "80a4f8dda58986df91ab23e9dc3c294ee636382cdccb7cce7f3af41eeae16b0e"
+      },
+      "STL_整机打印件/10b_回抽轨对中半片_150mm.stl": {
+        "三角面数": 20,
+        "外形尺寸 mm": [
+          4.880000114440918,
+          149.79998779296875,
+          4.0
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "93c4f1c42d2cd62fe13d4db1fb8deaad332a5305f6f6b62cd9642de06e0765f0"
+      },
+      "STL_整机打印件/11_回抽滑台槽口定位卡扣.stl": {
+        "三角面数": 232,
+        "外形尺寸 mm": [
+          35.0,
+          18.0,
+          9.29998779296875
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "c62eff9253ece9bfa2988294ca58be15cf131ad1c38c0b934ee0d49624049e97"
+      },
+      "STL_整机打印件/12X_SS-5GL2限位座.stl": {
+        "三角面数": 878,
+        "外形尺寸 mm": [
+          42.099998474121094,
+          29.100000381469727,
+          28.260009765625
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "b26dbed8d70fe95ffd84d366da05519511aa507861e8b51604349f024a67cb8b"
+      },
+      "STL_整机打印件/12Y_SS-5GL2限位座.stl": {
+        "三角面数": 656,
+        "外形尺寸 mm": [
+          29.0,
+          28.400001525878906,
+          11.759998321533203
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "298c38ba2225d75dd9c9d2e099f40fd35600a7361a30060072e82d21e550dc7e"
+      },
+      "STL_整机打印件/12Z右_SS-5GL2限位座.stl": {
+        "三角面数": 602,
+        "外形尺寸 mm": [
+          29.350000381469727,
+          29.199981689453125,
+          5.9499969482421875
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "1ab3cd11bd033ecb510671f7a20db7bb0e6c730e42d26e1cea2de83b947eaa9b"
+      },
+      "STL_整机打印件/12Z左_SS-5GL2限位座.stl": {
+        "三角面数": 602,
+        "外形尺寸 mm": [
+          29.350000381469727,
+          29.199981689453125,
+          5.9499969482421875
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "161094e5baacb08e632c057ce75709dfe71057042b5d36cf9989bbbdb6b1ecb2",
+        "来源": "R4.0 场景 43 左 Z 限位座实装面向"
+      },
+      "STL_整机打印件/13_EBB36工具板与XT30快插支架.stl": {
+        "三角面数": 504,
+        "外形尺寸 mm": [
+          65.29998779296875,
+          46.5,
+          58.5
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "1687dfd76a3f50da84f26e624cf37d1ad7f8ed1b38727c2547f232f5b0cae4f8"
+      },
+      "STL_整机打印件/14_30mL金属注射器前夹座.stl": {
+        "三角面数": 276,
+        "外形尺寸 mm": [
+          52.0,
+          14.75,
+          26.0
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "fb0dfdcf3b7866dc938657f6dd4f9e845bb010f3e2b1635bcb0846c16a5e7b41"
+      },
+      "STL_整机打印件/15_LRS350电源220V端子防触电护盖.stl": {
+        "三角面数": 820,
+        "外形尺寸 mm": [
+          128.59999084472656,
+          58.5,
+          33.0
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 2.6973983046972182e-06,
+        "SHA-256": "e38ba5484e68d21b45a08eb0362d56f010a47f030b74d51e98002378b4d50db0"
+      },
+      "STL_整机打印件/16_XY开口带压齿片_各一件.stl": {
+        "三角面数": 962,
+        "外形尺寸 mm": [
+          27.700000762939453,
+          22.059999465942383,
+          4.360000133514404
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "a0bb30e635f8ebabefe9717f99b18eebafc836fb5a27868dd05a8667fd0ad026"
+      },
+      "STL_冷态试配_已摆正/20A_轨端短角码_冷态试配.stl": {
+        "三角面数": 100,
+        "外形尺寸 mm": [
+          24.0,
+          34.5,
+          10.0
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "b7c5874260dd192ba7570cb9c1442c4b178fd49c6907274cb6cc48800cd7906a"
+      },
+      "STL_冷态试配_已摆正/20B_榫槽低侧座_冷态试配.stl": {
+        "三角面数": 108,
+        "外形尺寸 mm": [
+          8.0,
+          20.5,
+          18.700000762939453
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "4a512428f4580b82d9910f5b7a146b8b3eb716913e9569256a1173a61bef6141"
+      },
+      "STL_冷态试配_已摆正/20C_橙色插拔挡片_冷态试配.stl": {
+        "三角面数": 80,
+        "外形尺寸 mm": [
+          32.79998779296875,
+          22.0,
+          13.449999809265137
+        ],
+        "闭合网格数": 1,
+        "最大顶点缝合位移 mm": 0.0,
+        "SHA-256": "cbd10923e783d3c09b55629f55c9846fe6edc41ee4e4b4b3e71e6a90a7db6e34"
+      }
+    }
+  }
+}

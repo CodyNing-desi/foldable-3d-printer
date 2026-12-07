@@ -1,31 +1,46 @@
-# Fold Mix v2.1 / R2 Klipper Bench Configuration Drafts (`klipper_config_draft`)
+# Fold Mix R4.0 + Electrics Box v3 Klipper Configuration Drafts (`klipper_config_draft`)
 
-> Created: 2026-12-02  
-> Status: **OFFLINE DRAFT — NOT ACTIVE ON CB1** (CB1 currently remains on safe read-only `kinematics: none` until 24V power & mechanical signoff)
+> Updated: 2026-12-07  
+> Status: **OFFLINE DRAFT — NOT ACTIVE ON CB1** (CB1 completed `deploySafe → status → backup` on `2026-12-06 21:18` and remains `ready` on safe `kinematics: none` until Phase 1–3 bench verification passes)
 
-This directory holds the modular Klipper configuration skeleton, pin-verified Manta M8P V2.0 bench draft, toolhead profiles, macros, and `foldmix-head-detect` CAN UUID auto-switching service prototype.
+This directory holds the modular Klipper configuration skeleton, pin-verified Manta M8P V2.0 R4.0 draft, toolhead profiles, macros, and `foldmix-head-detect` CAN UUID auto-switching service prototype.
 
 ## File Structure
 
-- `printer_bench_draft.cfg` — Host skeleton for **Manta M8P V2.0 + CB1 V2.2** (`X`, `Y`, independent dual `Z_L` / `Z_R`, `heater_bed`, `[z_tilt]`, `[skew_correction]`, `[gcode_button fold_interlock]`, and temperature sensors).
+- `printer_r4_draft.cfg` — **Primary R4.0 host skeleton** for **Manta M8P V2.0 + CB1 V2.2** (`cartesian`, no Z probe, `Y_max` right-front endstop, dual-Z independent upper-column endstops `PF2`/`PF1` with `Tr8×8` `rotation_distance: 8`, `[skew_correction]`, `[heater_bed]`, and temperature sensors; external 220V NC E-stop replaces K1/interlock).
+- `printer_bench_draft.cfg` — Legacy R2.9 host skeleton kept for reference (`[z_tilt]` / `K1` interlock template; superseded by `printer_r4_draft.cfg`).
 - `toolheads/toolhead_none.cfg` — Safe unloaded / no-toolhead profile (also deployed in read-only form on CB1).
 - `toolheads/toolhead_pla_draft.cfg` — PLA verification head (`EBB36 CAN V1.2`, single hotend, `ADXL345`, `Y_offset = -12 mm`).
-- `toolheads/toolhead_wax_draft.cfg` — Wax piston extruder head (`EBB36 CAN V1.2`, single-zone `24V 30W` heater on `HE0` + Bambu A1 `Generic 3950` on `TH0`, `65 °C` operating / `75 °C` hard cap, `2 mm` T8 leadscrew, onboard `TMC2209`, plunger NC home switch on `^EBBCan:PB6`, `4010` fan on `FAN2` `EBBCan:PA1`, `PA = 0`, `Y_offset = -39 mm`).
-- `macros_fold_calib_draft.cfg` — `FOLD_UNFOLD_CALIBRATE` (`G28` → `Z_TILT_ADJUST` → `G28 Z` → `SKEW_PROFILE LOAD=hinge_yz_baseline`).
+- `toolheads/toolhead_wax_draft.cfg` — Wax piston extruder head (`EBB36 CAN V1.2`, single-zone `24V 30W` heater on `HE0` + Bambu A1 `Generic 3950` on `TH0`, `65 °C` operating / `75 °C` hard cap, `2 mm` T8 leadscrew, onboard `TMC2209`, plunger NC home switch on `^EBBCan:PB6`, `4010` fan on `FAN2` `EBBCan:PA1`, `PA = 0`, legacy `Y_offset = -39 mm` pending R4.0 `H-14` measurement).
+- `macros_fold_calib_draft.cfg` — R4.0 `FOLD_UNFOLD_CALIBRATE` (`G28` dual-Z upper-endstop homing → `SKEW_PROFILE LOAD=hinge_yz_baseline`; `Z_TILT_ADJUST` retired).
 - `macros_wax_extrusion_draft.cfg` — Wax piston preload, travel depressurize/recover, stop-relief, and parameterized `PLUNGE_MM` plunge macro (`WAX_PRIME_PRELOAD`, `WAX_TRAVEL_DEPRESSURIZE`, `WAX_TRAVEL_RECOVER`, `WAX_STOP_RELIEF`, `PLUNGE_MM`).
 - `macros_temp_fan_linkage_draft.cfg` — Automated temperature-to-fan linkage (`> 56.0 °C` ON / `<= 54.0 °C` OFF with `2.0 °C` hysteresis watchdog + `[temperature_fan]` native option).
 - `foldmix-head-detect.sh` & `foldmix-head-detect.service` — Pre-Klipper systemd oneshot script that queries `can0` UUIDs and updates the `toolhead_active.cfg` symlink automatically (falling back to `toolhead_none.cfg`).
+- `motor_bench_test/` — Unloaded desktop motor & TMC2209 bring-up pack (2026-12-05, no heaters / no `G28` homing):
+  - `2026-12-05_今晚电机测试分工与接线指南.md` — Two-person collaboration workflow, power-off safety gates, and step-by-step wiring guide (with `m8p_v20_wiring_ref/` official diagrams).
+  - `m8p_v20_wiring_ref/` — Official BTT Manta M8P V2.0 interface, pinout, VBB/UART/DIAG jumper reference diagrams (5 `.webp` files).
+  - `printer_safe_kinematics_none.cfg` — Minimal safe `kinematics: none` baseline config (`deploySafe` target and `rollback` fallback).
+  - `printer_bench_stageA_single_x.cfg` — Stage A single-motor check (`kinematics: none` + `[manual_stepper test_m1]` on Motor1).
+  - `printer_bench_stageB_4axis.cfg` — Stage B four-axis & endstop check (`Motor1~Motor4`, `G28` forbidden on desk).
+  - `macros_motor_bench_test.cfg` — ASCII-only clamped test macros (`BENCH_A_*`, `BENCH_B_*`, `BENCH_ENDSTOPS`, `BENCH_OFF`).
+  - `deploy_motor_bench_cb1.ps1` — PowerShell 5.1 `deploySafe` / `backup` / `stageA` / `stageB` / `rollback` / `status` helper for CB1.
+  - `tonight_motor_test_checklist.md` — Bench test recording sheet (24V PSU, 6×TMC2209, steppers, endstops, R4.0 alignment, optional CAN).
+- `wax_heater_bench_test/` — Group 8 time-sliced zero-SSH HTTP wax heater bench pack (2026-12-07, `kinematics: none`, zero steppers):
+  - `HANDOFF_第8组蜡头加热台架测试_Agent交接单.md` — Step-by-step operational handoff & 24V safety gates for Group 8's laptop/agent.
+  - `deploy_wax_heater_http.ps1` — Zero-SSH Moonraker HTTP (`--noproxy '*'`) `status` / `deployWaxHeater` / `off` / `rollback` helper.
+  - `printer_bench_wax_heater_only.cfg` — Self-contained `wax_heater` (`HE0=PB13`, `TH0=PA3`), `wax_cooling_fan` (`FAN2=PA1`), `PB6` NC switch & `>56 °C` watchdog config.
+  - `printer_safe_3node_can_none.cfg` — Deterministic 3-node read-only `kinematics: none` rollback target (`5813e9584280` + `2ddc550f83f9`).
+  - `wax_heater_test_record.md` — Cold resistance, `60 °C` `PID_CALIBRATE`, hold ripple, and rollback signoff sheet.
 
-## Items Marked `# TBD_R2.9_SIGNOFF` (Must Verify Before 24V / Motion)
+## Items Marked `# TBD_R4_BENCH` (Must Verify Before Full-Frame Motion)
 
-1. **Dual-Z leadscrew pitch** (`rotation_distance` in `[stepper_z]` / `[stepper_z1]`, currently placeholder `8`).
-2. **X / Y motor direction & pulley teeth** (`dir_pin` polarity, `rotation_distance` assuming 20T GT2 = `40`).
-3. **R2.9 soft limits & endstop coordinates**:
-   - Y homing trigger at `-90.5 mm`, switch body collision at `-94.1 mm` (only `3.6 mm` overtravel margin) and wax-tray flange interference at `-76.6 mm`.
-   - Z `position_max` vs `+177 mm` drag-chain bracket lip check.
-   - X effective soft limit vs `160.3 mm` inner column clearance at Z motor height.
-4. **Bed origin & `[z_tilt]` coordinates**: confirm whether `[0, 0]` is front-left corner of `180 × 180` bed or bed center (current draft assumes `[0..180, 0..180]`, Z screws at `X ±103 mm` from bed center → `-13, 90` and `193, 90`).
-5. **Heated bed resistance / power & thermistor type** (`[heater_bed]` `sensor_type`).
-6. **Hardware interlock pin polarity** (`^!PF0` vs `^PF0`) matched to final K1 relay auxiliary contact wiring.
-7. **Toolhead CAN UUIDs** (`canbus_uuid` in `toolhead_pla_draft.cfg`, `toolhead_wax_draft.cfg`, and `foldmix-head-detect.sh`, CAN `1 Mbps`, Klipper `v0.13.0-636`), plus M8P V2.0 firmware upgrade to Klipper `v0.13.0` USB-to-CAN bridge mode.
-8. **Wax plunger home switch & fan pins (locked, pending bench verification)** — `^EBBCan:PB6` (NC micro-switch across `GND` + `PB6`) and `4010` fan on `FAN2` (`EBBCan:PA1`); verify physical switch polarity and fan control policy during bench bring-up.
+1. **Leadscrew pitches (measure 1-revolution travel on site)**:
+   - Dual-Z (`[stepper_z]` / `[stepper_z1]`): Group 11 BOM ordered `Tr8×8` (`300 mm`, `rotation_distance: 8`).
+   - Wax plunger (`toolhead_wax_draft.cfg`): Group 8 BOM lacked lead spec; verify physical 1-rev travel (`rotation_distance: 2.0`).
+2. **X / Y motor count, direction & pulley teeth**: verify actual motor count (`4` vs legacy BOM `3`), 20T GT2 pulleys (`rotation_distance: 40`), and `dir_pin` polarity during Phase 1 (`stageA`/`stageB`) and Phase 4.
+3. **R4.0 homing directions, `position_endstop` & soft limits**:
+   - `Y-12` sits at right-front (`homing_positive_dir: true` pending live direction check); `Z-12L/R` sit on middle-upper columns (`homing_positive_dir: true`, measure nozzle-to-bed height at `Z_max` to set `[stepper_z] position_endstop`).
+   - Re-measure R4.0 `H-14` (`30 mL` syringe) wax nozzle XY offset and safe Y travel window (replacing legacy `-39 mm` / `-76.6 mm` R2.9 values in `toolhead_wax_draft.cfg`).
+4. **Heated bed resistance / power & thermistor type**: measure cold resistance $R$ (`P = 576 / R`), clamp `[heater_bed] max_power` to `≤ 125 W` if $R < 4.61\ \Omega$, and verify `[heater_bed] sensor_type`.
+5. **Phase 2 CAN bring-up & firmware alignment**: keep M8P on USB serial during Phase 1; after motor screening passes, flash M8P V2.0 (`v0.13.0-636`) to USB-to-CAN bridge (`1 Mbps`), switch `[mcu]` to `canbus_uuid`, query `M8P` + `EBB36` UUIDs via `canbus_query.py can0`, and confirm whether `EBB36` (`v0.12.0-9-gbb4711c5d`) needs a `v0.13.0-636` rebuild/DFU flash for protocol compatibility.
+6. **Wax plunger home switch & fan pins (pending Phase 3 bench verification)** — `^EBBCan:PB6` (NC micro-switch across `GND` + `PB6`) and `4010` fan on `FAN2` (`EBBCan:PA1`); verify physical switch polarity and `TEMP_FAN_WATCHDOG` linkage during bench bring-up.
