@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fold Mix R4.0改 · 乐高式分步拼装说明书</title>
+  <script src="renders/manifest_data.js"></script>
+  <style>
+    :root {
+      --bg-paper: #F5F4F0;
+      --bg-panel: #ECEAE4;
+      --bg-card: #FFFFFF;
+      --ink: #191919;
+      --ink-2: #5C5C5C;
+      --ink-3: #8A8780;
+      --line: #D4D1C8;
+      --line-strong: #191919;
+      --accent: #E96A26;
+      --accent-soft: #FCEEE6;
+      --spec-blue: #1D4ED8;
+      --spec-blue-bg: #EFF6FF;
+      --teal: #0F766E;
+      --teal-bg: #F0FDFA;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --warn-line: #F59E0B;
+      --ok: #15803D;
+      --ok-bg: #ECFDF5;
+      --font-sans: "Bahnschrift", "DIN Alternate", "Segoe UI Variable Display", "Microsoft YaHei UI", sans-serif;
+      --font-mono: "Cascadia Mono", "Consolas", "Microsoft YaHei UI", monospace;
+      --radius: 3px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-card);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 90ms linear, color 90ms linear, border-color 90ms linear;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--ink);
+      color: var(--bg-card);
+    }
+
+    button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    button.btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    button.btn-accent:hover:not(:disabled) {
+      background: #CF5717;
+      border-color: #CF5717;
+      color: #FFFFFF;
+    }
+
+    button.btn-active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-paper);
+      border-bottom: 2px solid var(--ink);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: var(--bg-panel);
+      color: var(--ink-2);
+      padding: 7px 14px;
+      font-size: 13px;
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-family: var(--font-mono);
+    }
+
+    .progress-track {
+      width: 72px;
+      height: 6px;
+      background: var(--bg-panel);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 120ms linear;
+    }
+
+    /* Views */
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* ================= ASSEMBLY WORKSPACE (LEGO MODE) ================= */
+    .asm-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: calc(100vh - 60px);
+    }
+
+    .sidebar {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--line);
+      height: calc(100vh - 60px);
+      position: sticky;
+      top: 60px;
+      overflow-y: auto;
+      padding: 12px 10px 28px;
+    }
+
+    .booklet-group {
+      margin-bottom: 14px;
+    }
+
+    .booklet-hdr {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-2);
+      padding: 6px 8px 4px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 4px;
+    }
+
+    .step-nav-item {
+      display: grid;
+      grid-template-columns: 26px 1fr 20px;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+
+    .step-nav-item:hover {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .step-nav-item.active {
+      background: var(--bg-card);
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+
+    .step-nav-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+    }
+
+    .step-nav-item.active .step-nav-num {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .step-nav-chk {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .asm-main {
+      padding: 18px 24px 40px;
+      max-width: 1480px;
+    }
+
+    .asm-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step-spread {
+      display: grid;
+      grid-template-columns: minmax(340px, 410px) 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .step-left {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-head-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .step-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-2);
+      margin-bottom: 6px;
+    }
+
+    .step-big-num {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .step-big-num span {
+      font-size: 13px;
+      color: var(--ink-3);
+      font-weight: 400;
+    }
+
+    .step-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 4px 0 0;
+      text-wrap: pretty;
+    }
+
+    /* Parts Tray (LEGO Box) */
+    .parts-tray {
+      background: var(--bg-card);
+      border: 1.5px solid var(--spec-blue);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .parts-tray-hdr {
+      background: var(--spec-blue-bg);
+      border-bottom: 1px solid #BFDBFE;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--spec-blue);
+      letter-spacing: 0.03em;
+    }
+
+    .parts-tray-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .tray-item {
+      position: relative;
+      background: var(--bg-paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 6px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: zoom-in;
+    }
+
+    .tray-item:hover {
+      border-color: var(--ink);
+    }
+
+    .tray-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tray-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-2);
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      padding: 1px 4px;
+      border-radius: 2px;
+    }
+
+    .tray-qty {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--ink);
+      padding: 1px 6px;
+      border-radius: 2px;
+    }
+
+    .tray-thumb {
+      width: 100%;
+      height: 74px;
+      object-fit: contain;
+      background: #FFFFFF;
+      border-radius: 2px;
+      padding: 3px;
+    }
+
+    .tray-name {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .tray-dims {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--spec-blue);
+    }
+
+    .tray-mat {
+      font-size: 10.5px;
+      color: var(--ink-2);
+    }
+
+    .fastener-strip {
+      border-top: 1px dashed #BFDBFE;
+      background: #FAFCFF;
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .fastener-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-right: 4px;
+    }
+
+    .fastener-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--spec-blue-bg);
+      color: var(--spec-blue);
+      border: 1px solid #BFDBFE;
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+
+    /* Actions & Warning */
+    .actions-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .actions-hdr {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .action-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+    }
+
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-left: 4px solid var(--warn);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #78350F;
+    }
+
+    .warn-title {
+      font-weight: 700;
+      margin-bottom: 2px;
+      display: block;
+    }
+
+    /* Main Visual Canvas with SVG Callouts */
+    .step-visual-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .visual-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-paper);
+      font-size: 12px;
+      color: var(--ink-2);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      background: var(--bg-paper);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .canvas-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .callout-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .step-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-top: 1px solid var(--line);
+      background: var(--bg-paper);
+      gap: 10px;
+    }
+
+    /* All-steps print / overview mode */
+    .all-steps-container {
+      display: none;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .all-steps-container.active {
+      display: flex;
+    }
+
+    .step-spread.hidden {
+      display: none;
+    }
+
+    .print-page-block {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      padding: 16px;
+      border-radius: var(--radius);
+    }
+
+    /* ================= BOM VIEW ================= */
+    .bom-wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 22px 24px 48px;
+    }
+
+    .section-block {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin: 0 0 14px;
+    }
+
+    .ruler-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 18px;
+    }
+
+    .ruler-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 78px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .ruler-track {
+      background: var(--bg-paper);
+      height: 18px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      padding: 2px;
+    }
+
+    .ruler-bar {
+      height: 100%;
+      border-radius: 1px;
+    }
+
+    .bom-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .search-input {
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #FFFFFF;
+      min-width: 220px;
+    }
+
+    .bom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 12px;
+    }
+
+    .bom-card {
+      border: 1px solid var(--line);
+      background: var(--bg-paper);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 90ms linear;
+    }
+
+    .bom-card.checked {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+    }
+
+    .bom-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bom-img-wrap {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      height: 135px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      padding: 6px;
+    }
+
+    .bom-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .bom-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .bom-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .badge-mat {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+    }
+
+    .badge-mat.must-petg {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #9A3412;
+      font-weight: 600;
+    }
+
+    .badge-mat.rec-petg {
+      background: var(--spec-blue-bg);
+      border-color: #93C5FD;
+      color: var(--spec-blue);
+    }
+
+    .badge-mat.rec-pla {
+      background: var(--teal-bg);
+      border-color: #99F6E4;
+      color: var(--teal);
+    }
+
+    .bom-notes {
+      font-size: 12px;
+      color: var(--ink-2);
+      line-height: 1.4;
+      margin-top: auto;
+    }
+
+    .bom-stl {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      word-break: break-all;
+    }
+
+    /* Fastener Table */
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table.spec-table th, table.spec-table td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.spec-table th {
+      background: var(--bg-panel);
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .tag-src {
+      display: inline-block;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      padding: 1px 6px;
+      border-radius: 2px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+    }
+
+    .tag-src.real {
+      background: var(--ok-bg);
+      border-color: #86EFAC;
+      color: var(--ok);
+    }
+
+    .tag-src.derived {
+      background: var(--spec-blue-bg);
+      border-color: #BFDBFE;
+      color: var(--spec-blue);
+    }
+
+    /* ================= FOLD VIEW ================= */
+    .fold-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 16px;
+    }
+
+    .fold-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fold-card-hdr {
+      padding: 10px 14px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .fold-card img {
+      width: 100%;
+      aspect-ratio: 1400 / 960;
+      object-fit: contain;
+      background: var(--bg-paper);
+      cursor: zoom-in;
+      display: block;
+    }
+
+    .fold-card-body {
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    /* ================= LIGHTBOX ================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(25, 25, 25, 0.88);
+      display: none;
+      flex-direction: column;
+      padding: 18px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lb-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #FFFFFF;
+      padding-bottom: 10px;
+      gap: 12px;
+    }
+
+    .lb-stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-paper);
+      border-radius: var(--radius);
+      position: relative;
+    }
+
+    .lb-content {
+      position: relative;
+      transform-origin: center center;
+      transition: transform 90ms linear;
+      max-width: 96%;
+      max-height: 94%;
+    }
+
+    .lb-content img {
+      display: block;
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+    }
+
+    /* ================= RESPONSIVE & PRINT ================= */
+    @media (max-width: 1020px) {
+      .asm-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); }
+      .step-spread { grid-template-columns: 1fr; }
+      .fold-grid { grid-template-columns: 1fr; }
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+
+    @media print {
+      body { background: #FFFFFF; font-size: 11px; }
+      .topbar, .sidebar, .asm-toolbar, .step-footer-nav, .visual-bar, .no-print {
+        display: none !important;
+      }
+      .asm-layout { display: block; }
+      .asm-main { padding: 0; max-width: none; }
+      .view-panel { display: block !important; }
+      #view-bom, #view-fold { page-break-before: always; }
+      .step-spread { display: none !important; }
+      .all-steps-container { display: flex !important; gap: 0; }
+      .print-page-block {
+        border: none;
+        padding: 0;
+        page-break-after: always;
+        break-after: page;
+        height: 188mm;
+        display: grid;
+        grid-template-columns: 98mm 1fr;
+        gap: 6mm;
+        align-items: start;
+      }
+      .tray-thumb { height: 42px; }
+      .parts-tray-grid { gap: 4px; padding: 6px; }
+      .tray-item { padding: 4px; }
+      .canvas-wrap { border: 1px solid #999; }
+      .bom-grid { grid-template-columns: repeat(4, 1fr); }
+      .bom-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot" aria-hidden="true"></div>
+      <div>
+        <div class="brand-title">FOLD MIX R4.0改 · 乐高式分步拼装说明书</div>
+        <div class="brand-sub" id="hdr-sub">215 个场景实体（含 2 只对中治具）· 30 个拼装步 · 路线 1 免烙铁 V3 同步版</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="主导航">
+      <button class="tab-btn active" data-tab="asm">分步拼装（乐高模式）</button>
+      <button class="tab-btn" data-tab="bom">总零件图鉴 & 五金清单</button>
+      <button class="tab-btn" data-tab="fold">折叠收纳与展开复位</button>
+    </nav>
+
+    <div class="top-actions">
+      <div class="progress-pill" title="已标记完成的拼装步骤">
+        <span id="prog-text">进度 0 / 30</span>
+        <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+      </div>
+      <button id="btn-print" class="btn-accent" type="button">打印 / 导出 PDF</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: LEGO STEP-BY-STEP ASSEMBLY -->
+  <section id="view-asm" class="view-panel active">
+    <div class="asm-layout">
+      <aside class="sidebar" id="step-sidebar" aria-label="步骤目录"></aside>
+
+      <main class="asm-main">
+        <div class="asm-toolbar">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button id="btn-prev" type="button">← 上一步</button>
+            <button id="btn-next" class="btn-accent" type="button">下一步 →</button>
+            <button id="btn-toggle-done" type="button">标记本步已完成</button>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button id="btn-toggle-labels" class="btn-active" type="button">引线标注：开</button>
+            <button id="btn-toggle-all" type="button">切换全步骤连续总览</button>
+          </div>
+        </div>
+
+        <!-- Single-step LEGO Spread -->
+        <div id="single-spread" class="step-spread"></div>
+
+        <!-- Continuous All-Steps View (also used for A4 Print) -->
+        <div id="all-steps-list" class="all-steps-container"></div>
+      </main>
+    </div>
+  </section>
+
+  <!-- VIEW 2: BOM & FASTENER MASTER TABLE -->
+  <section id="view-bom" class="view-panel">
+    <div class="bom-wrap">
+      <div class="section-block">
+        <h2 class="section-title">易混长度零件 · 比例比对尺（防拿错对照）</h2>
+        <p class="section-sub">本机共有 5 种长度铝型材（共 11 根）与 3 种规格直线导轨（共 7 根），特别是 300 mm 与 310 mm、左 300 mm 与右 400 mm 床轨纵梁容易拿混；本版已彻底省去外侧 10b，内侧使用 10a_V2 一体托槽（×4，124.8 mm）配 10a_V3 欧标宽松定位卡榫（×12），装机前建议先按长短分类摆开。</p>
+        <div class="ruler-grid" id="ruler-grid"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="bom-controls">
+          <div>
+            <h2 class="section-title" style="margin-bottom:2px;">整机零件图鉴（点击图片可放大）</h2>
+            <p class="section-sub" style="margin:0;">涵盖全部 27 款 3D 打印件（共 51 件，含 2 只装完即拆对中治具）、排蜡杯、铝型材、直线导轨、传动、热床蜡头及电控模块；支持备料勾选持久化。</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input id="bom-search" class="search-input" type="search" placeholder="按名称 / 编号 / 尺寸筛选..." />
+            <button id="btn-clear-bom" type="button">清空备料勾选</button>
+          </div>
+        </div>
+        <div class="filter-pills" id="bom-filters" style="margin-bottom:14px;"></div>
+        <div class="bom-grid" id="bom-grid"></div>
+      </div>
+
+      <div class="section-block">
+        <h2 class="section-title">标准紧固件 / 螺丝五金总表（模型实建 vs 按孔径推算）</h2>
+        <p class="section-sub">说明：三维总装（.blend 场景 44）中已实建 02_V3 侧插 M6 六角螺母 + M6×30 手拧、02 滑块螺钉、20A_V2/20B_V3 锁座螺钉、16 压齿片螺钉、短铰轴及电机/惰轮自带螺丝；路线 1 外侧裸轨改用 M3×6~8、内侧 10a_V2 仍用 M3×10~12，其余常规连接螺丝均由模型实测孔径与槽深为您配齐。</p>
+        <div style="overflow-x:auto;">
+          <table class="spec-table" id="fastener-table"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: FOLDING & UNFOLDING APPENDIX -->
+  <section id="view-fold" class="view-panel">
+    <div class="bom-wrap">
+      <div class="section-block">
+        <h2 class="section-title">Fold Mix R4.0改 折叠收纳与复展操作指南（基于场景 39 运动机构）</h2>
+        <p class="section-sub">R4.0改 核心亮点：回抽端升级为 20B_V3 深榫防蹭低侧座（15.5 mm 插深 + 2.0×3.2 mm 防蹭倒角留 1.26 mm 净空）+ 20C_V3 加长双榫挡片，到位端为 20A_V2 短角码（Y=90 mm），02_V3 采用免烙铁侧插标准 M6 六角螺母。折叠前先断电拆下快换蜡头与磁吸冷床，按 ①→⑥ 收纳；复展时按 ⑥→① 逆序归位并锁紧 M6×30 与 20C_V3（配图为原版场景 39 折叠运动过程示意）。</p>
+        <div class="fold-grid" id="fold-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX ZOOM MODAL -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大检视">
+    <div class="lb-bar">
+      <div id="lb-title" style="font-weight:600; font-size:14px;"></div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button id="lb-zoom-out" type="button">缩小 -</button>
+        <button id="lb-zoom-reset" type="button">100%</button>
+        <button id="lb-zoom-in" type="button">放大 +</button>
+        <button id="lb-close" class="btn-accent" type="button">关闭 (ESC)</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lb-stage">
+      <div class="lb-content" id="lb-content"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DATA = window.MANUAL_MANIFEST;
+      if (!DATA) {
+        document.body.innerHTML = "<div style='padding:32px;font-family:sans-serif;'><h2>无法加载 renders/manifest_data.js</h2><p>请确认 HTML 文件与 renders 文件夹位于同一目录。</p></div>";
+        return;
+      }
+
+      const partMap = Object.fromEntries(DATA.parts.map(p => [p.id, p]));
+      const STORAGE_DONE = "foldmix_r40v3_done_steps_v1";
+      const STORAGE_CUR = "foldmix_r40v3_cur_step_v1";
+      const STORAGE_BOM = "foldmix_r40v3_bom_chk_v1";
+
+      let doneSteps = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || "[]"));
+      let bomChecked = new Set(JSON.parse(localStorage.getItem(STORAGE_BOM) || "[]"));
+      let curStepIdx = Math.max(0, Math.min(DATA.steps.length - 1, Number(localStorage.getItem(STORAGE_CUR) || 0)));
+      let showLabels = true;
+      let showAllMode = false;
+      let activeBomCat = "全部";
+      let bomQuery = "";
+      let lbScale = 1.0;
+
+      function saveState() {
+        localStorage.setItem(STORAGE_DONE, JSON.stringify([...doneSteps]));
+        localStorage.setItem(STORAGE_CUR, String(curStepIdx));
+        localStorage.setItem(STORAGE_BOM, JSON.stringify([...bomChecked]));
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function matBadgeClass(mat) {
+        if (mat.includes("必须")) return "badge-mat must-petg";
+        if (mat.includes("PETG")) return "badge-mat rec-petg";
+        if (mat.includes("PLA")) return "badge-mat rec-pla";
+        return "badge-mat";
+      }
+
+      // Compute clean non-overlapping SVG callouts in 1600x1100 viewBox
+      function buildCalloutSvg(callouts) {
+        if (!showLabels || !callouts || !callouts.length) return "";
+        const W = 1600, H = 1100;
+        const leftItems = [];
+        const rightItems = [];
+        callouts.forEach(c => {
+          const ax = (c.u / 100) * W;
+          const ay = (c.v / 100) * H;
+          const item = { ...c, ax, ay };
+          if (ax < W * 0.5) leftItems.push(item);
+          else rightItems.push(item);
+        });
+
+        function layoutSide(items, isLeft) {
+          items.sort((a, b) => a.ay - b.ay);
+          const minGap = 92;
+          let prevY = 38;
+          items.forEach(it => {
+            let ty = Math.max(prevY, Math.min(H - 84, it.ay - 28));
+            it.ty = ty;
+            prevY = ty + minGap;
+          });
+          // Back-pass if pushed past bottom
+          for (let i = items.length - 2; i >= 0; i--) {
+            if (items[i].ty > items[i + 1].ty - minGap) {
+              items[i].ty = Math.max(24, items[i + 1].ty - minGap);
+            }
+          }
+          items.forEach(it => {
+            it.boxW = 310;
+            it.boxH = 56;
+            it.bx = isLeft ? 20 : W - it.boxW - 20;
+            it.anchorX = isLeft ? it.bx + it.boxW : it.bx;
+            it.anchorY = it.ty + it.boxH / 2;
+            it.elbowX = isLeft ? Math.min(it.ax, it.anchorX + 44) : Math.max(it.ax, it.anchorX - 44);
+          });
+        }
+
+        layoutSide(leftItems, true);
+        layoutSide(rightItems, false);
+        const all = [...leftItems, ...rightItems];
+
+        let svg = `<svg class="callout-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
+        all.forEach(it => {
+          const pts = `${it.ax.toFixed(1)},${it.ay.toFixed(1)} ${it.elbowX.toFixed(1)},${it.anchorY.toFixed(1)} ${it.anchorX.toFixed(1)},${it.anchorY.toFixed(1)}`;
+          // White halo polyline + dark ink polyline
+          svg += `<polyline points="${pts}" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" opacity="0.9"/>`;
+          svg += `<polyline points="${pts}" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/>`;
+          // Target circle
+          svg += `<circle cx="${it.ax.toFixed(1)}" cy="${it.ay.toFixed(1)}" r="8" fill="#E96A26" stroke="#FFFFFF" stroke-width="3"/>`;
+          // Label Card
+          svg += `<g>`;
+          svg += `<rect x="${it.bx}" y="${it.ty}" width="${it.boxW}" height="${it.boxH}" rx="3" fill="#FFFFFF" fill-opacity="0.95" stroke="#191919" stroke-width="2"/>`;
+          svg += `<circle cx="${it.bx + 22}" cy="${it.ty + 28}" r="13" fill="#E96A26"/>`;
+          svg += `<text x="${it.bx + 22}" y="${it.ty + 33}" text-anchor="middle" fill="#FFFFFF" font-family="Cascadia Mono, Consolas, monospace" font-size="16" font-weight="700">${it.n}</text>`;
+          svg += `<text x="${it.bx + 44}" y="${it.ty + 24}" fill="#191919" font-family="Bahnschrift, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="600">${esc(it.label)}</text>`;
+          svg += `<text x="${it.bx + 44}" y="${it.ty + 44}" fill="#1D4ED8" font-family="Cascadia Mono, Consolas, Microsoft YaHei UI, monospace" font-size="13">${esc(it.dim)}</text>`;
+          svg += `</g>`;
+        });
+        svg += `</svg>`;
+        return svg;
+      }
+
+      function renderStepMarkup(st, isPrintBlock) {
+        const isDone = doneSteps.has(st.id);
+        const partsHtml = st.parts.map(ref => {
+          const p = partMap[ref.part_id];
+          if (!p) return "";
+          return `
+            <div class="tray-item" data-zoom-img="${esc(p.img)}" data-zoom-title="${esc(p.name + ' · ' + p.dims)}">
+              <div class="tray-item-top">
+                <span class="tray-code">${esc(p.code)}</span>
+                <span class="tray-qty">×${ref.qty}</span>
+              </div>
+              <img class="tray-thumb" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" />
+              <div class="tray-name">${esc(p.name)}</div>
+              <div class="tray-dims">${esc(p.dims)}</div>
+              <div class="tray-mat">${esc(p.mat)}</div>
+            </div>
+          `;
+        }).join("");
+
+        const fastenersHtml = st.fasteners && st.fasteners.length
+          ? `<div class="fastener-strip">
+               <span class="fastener-lbl">本步紧固件：</span>
+               ${st.fasteners.map(f => `<span class="fastener-chip">${esc(f)}</span>`).join("")}
+             </div>`
+          : "";
+
+        const actionsHtml = st.actions.map(a => `<li>${esc(a)}</li>`).join("");
+
+        const leftHtml = `
+          <div class="step-left">
+            <div class="step-head-card">
+              <div class="step-kicker">
+                <span>${esc(st.booklet)}</span>
+                <span class="mono" style="color:${isDone ? 'var(--ok)' : 'var(--ink-3)'}">${isDone ? '已完成' : '待拼装'}</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:10px;">
+                <div class="step-big-num">${String(st.num).padStart(2, "0")} <span>/ ${DATA.steps.length}</span></div>
+              </div>
+              <h2 class="step-title">${esc(st.title)}</h2>
+            </div>
+
+            <div class="parts-tray">
+              <div class="parts-tray-hdr">
+                <span>本步所需零件盒 · PARTS REQUIRED</span>
+                <span class="mono">${st.parts.length} 类件</span>
+              </div>
+              <div class="parts-tray-grid">${partsHtml}</div>
+              ${fastenersHtml}
+            </div>
+
+            <div class="actions-card">
+              <div class="actions-hdr">拼装顺序与配合要领</div>
+              <ol class="action-list">${actionsHtml}</ol>
+            </div>
+
+            <div class="warn-box">
+              <span class="warn-title">[!] 防呆与工艺核对</span>
+              ${esc(st.warning)}
+            </div>
+          </div>
+        `;
+
+        const rightHtml = `
+          <div class="step-visual-card">
+            <div class="visual-bar">
+              <span>已装部分呈浅灰退后 · <strong>彩色高亮为本步新装零件</strong>（点击大图可放大）</span>
+              <span class="mono">STEP ${String(st.num).padStart(2, "0")}</span>
+            </div>
+            <div class="canvas-wrap" data-zoom-step="${st.num - 1}">
+              <img src="${esc(st.img)}" alt="${esc(st.title)}" />
+              ${buildCalloutSvg(st.callouts)}
+            </div>
+            ${isPrintBlock ? "" : `
+            <div class="step-footer-nav">
+              <span class="mono" style="font-size:12px; color:var(--ink-2);">快捷键：← / → 翻页 · 空格 标记完成</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" data-action="prev" ${st.num === 1 ? "disabled" : ""}>← 上一步</button>
+                <button type="button" class="btn-accent" data-action="next" ${st.num === DATA.steps.length ? "disabled" : ""}>下一步 →</button>
+              </div>
+            </div>`}
+          </div>
+        `;
+
+        return leftHtml + rightHtml;
+      }
+
+      function renderSidebar() {
+        const sb = document.getElementById("step-sidebar");
+        const groups = [];
+        const byBooklet = new Map();
+        DATA.steps.forEach((st, idx) => {
+          if (!byBooklet.has(st.booklet)) byBooklet.set(st.booklet, []);
+          byBooklet.get(st.booklet).push({ st, idx });
+        });
+
+        let html = "";
+        for (const [bname, items] of byBooklet.entries()) {
+          html += `<div class="booklet-group"><div class="booklet-hdr">${esc(bname)}</div>`;
+          items.forEach(({ st, idx }) => {
+            const activeCls = idx === curStepIdx ? "active" : "";
+            const checked = doneSteps.has(st.id) ? "checked" : "";
+            html += `
+              <div class="step-nav-item ${activeCls}" data-step-idx="${idx}">
+                <span class="step-nav-num">${String(st.num).padStart(2, "0")}</span>
+                <span>${esc(st.title)}</span>
+                <input class="step-nav-chk" type="checkbox" ${checked} data-chk-id="${st.id}" title="标记已完成" />
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+        sb.innerHTML = html;
+
+        // Keep active sidebar row visible using container scrollTop
+        const activeEl = sb.querySelector(".step-nav-item.active");
+        if (activeEl) {
+          const top = activeEl.offsetTop;
+          const bottom = top + activeEl.offsetHeight;
+          if (top < sb.scrollTop + 40) {
+            sb.scrollTop = Math.max(0, top - 40);
+          } else if (bottom > sb.scrollTop + sb.clientHeight - 40) {
+            sb.scrollTop = bottom - sb.clientHeight + 40;
+          }
+        }
+      }
+
+      function updateProgress() {
+        const done = doneSteps.size;
+        const tot = DATA.steps.length;
+        document.getElementById("prog-text").textContent = `进度 ${done} / ${tot}`;
+        document.getElementById("prog-fill").style.width = `${Math.round((done / tot) * 100)}%`;
+      }
+
+      function renderCurrentStep() {
+        const st = DATA.steps[curStepIdx];
+        const spread = document.getElementById("single-spread");
+        spread.innerHTML = renderStepMarkup(st, false);
+
+        document.getElementById("btn-prev").disabled = curStepIdx === 0;
+        document.getElementById("btn-next").disabled = curStepIdx === DATA.steps.length - 1;
+        const doneBtn = document.getElementById("btn-toggle-done");
+        const isDone = doneSteps.has(st.id);
+        doneBtn.textContent = isDone ? "已标记完成（点击取消）" : "标记本步已完成";
+        doneBtn.classList.toggle("btn-active", isDone);
+
+        renderSidebar();
+        updateProgress();
+      }
+
+      function renderAllStepsList() {
+        const container = document.getElementById("all-steps-list");
+        container.innerHTML = DATA.steps.map(st =>
+          `<div class="print-page-block">${renderStepMarkup(st, true)}</div>`
+        ).join("");
+      }
+
+      function renderRulers() {
+        const extrusions = [
+          { label: "2040 底座纵梁 (×2)", len: 450, color: "#64748B", note: "450 mm · 20×40" },
+          { label: "Y 右床轨纵梁 (×1)", len: 400, color: "#D99020", note: "400 mm · 右长" },
+          { label: "X 横梁 / Z 顶撑 (×2)", len: 350, color: "#2563C8", note: "350 mm" },
+          { label: "底座前/中/后横梁 (×3)", len: 310, color: "#E96A26", note: "310 mm" },
+          { label: "Y 左床轨 / Z 立柱 (×3)", len: 300, color: "#0F766E", note: "300 mm · 左短" },
+        ];
+        const rails = [
+          { label: "MGNR9 外侧回抽轨 (×2)", len: 300, color: "#0F766E", note: "300 × 9 mm（直贴）" },
+          { label: "MGN9 床轨 / Z 立柱轨 (×4)", len: 250, color: "#2563C8", note: "250 × 9 mm" },
+          { label: "MGNR12 X 轴主轨 (×1)", len: 250, color: "#E96A26", note: "250 × 12 mm" },
+          { label: "10a_V2 内侧一体托槽 (×4)", len: 124.8, color: "#D99020", note: "124.8 × 14 mm" },
+          { label: "10a_V3 欧标槽卡榫 (×12)", len: 7.3, color: "#64748B", note: "7.3 × 4.7 mm（5.4mm舌）" },
+        ];
+
+        function mkGroup(title, rows) {
+          return `<div>
+            <div style="font-weight:600; font-size:13px; margin-bottom:10px; color:var(--ink);">${title}</div>
+            ${rows.map(r => `
+              <div class="ruler-row">
+                <span>${esc(r.label)}</span>
+                <div class="ruler-track">
+                  <div class="ruler-bar" style="width:${(r.len / 450 * 100).toFixed(1)}%; background:${r.color};"></div>
+                </div>
+                <span class="mono" style="font-size:11.5px; text-align:right;">${esc(r.note)}</span>
+              </div>
+            `).join("")}
+          </div>`;
+        }
+
+        document.getElementById("ruler-grid").innerHTML =
+          mkGroup("铝型材长度比例尺（基准 450 mm = 100%）", extrusions) +
+          mkGroup("直线导轨与对中卡条比例尺", rails);
+      }
+
+      function renderBom() {
+        const cats = ["全部", ...new Set(DATA.parts.map(p => p.cat))];
+        const filtersEl = document.getElementById("bom-filters");
+        filtersEl.innerHTML = cats.map(c => {
+          const cnt = c === "全部" ? DATA.parts.length : DATA.parts.filter(p => p.cat === c).length;
+          return `<button type="button" class="tab-btn ${activeBomCat === c ? "active" : ""}" data-bom-cat="${esc(c)}">${esc(c)} (${cnt})</button>`;
+        }).join("");
+
+        const q = bomQuery.trim().toLowerCase();
+        const filtered = DATA.parts.filter(p => {
+          if (activeBomCat !== "全部" && p.cat !== activeBomCat) return false;
+          if (!q) return true;
+          return (p.name + p.code + p.dims + p.mat + p.notes + p.stl).toLowerCase().includes(q);
+        });
+
+        document.getElementById("bom-grid").innerHTML = filtered.map(p => {
+          const isChk = bomChecked.has(p.id);
+          return `
+            <div class="bom-card ${isChk ? "checked" : ""}">
+              <div class="bom-card-top">
+                <span class="tray-code">${esc(p.code)}</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="tray-qty">×${p.qty}</span>
+                  <label style="display:flex; align-items:center; gap:4px; font-size:11.5px; cursor:pointer;">
+                    <input type="checkbox" ${isChk ? "checked" : ""} data-bom-chk="${p.id}" style="accent-color:var(--ok); margin:0;" />
+                    已备齐
+                  </label>
+                </div>
+              </div>
+              <div class="bom-img-wrap" data-zoom-img="${esc(p.img)}" data-zoom-title="${esc(p.name + ' · ' + p.dims)}">
+                <img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" />
+              </div>
+              <div class="bom-name">${esc(p.name)}</div>
+              <div class="bom-meta">
+                <span class="fastener-chip">${esc(p.dims)}</span>
+                <span class="${matBadgeClass(p.mat)}">${esc(p.mat)}</span>
+              </div>
+              <div class="bom-notes">${esc(p.notes)}</div>
+              ${p.stl ? `<div class="bom-stl">STL: ${esc(p.stl)}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderFastenerTable() {
+        const tbl = document.getElementById("fastener-table");
+        tbl.innerHTML = `
+          <thead>
+            <tr>
+              <th style="width:26%">规格名称</th>
+              <th style="width:10%">建议备料量</th>
+              <th style="width:26%">对应安装部位</th>
+              <th style="width:14%">依据来源</th>
+              <th style="width:24%">装机注意事项</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${DATA.fasteners_master.map(f => {
+              const isReal = f.source.includes("实建") && !f.source.includes("推算");
+              return `
+                <tr>
+                  <td class="mono" style="font-weight:600;">${esc(f.spec)}</td>
+                  <td class="mono">${esc(f.qty)}</td>
+                  <td>${esc(f.where)}</td>
+                  <td><span class="tag-src ${isReal ? "real" : "derived"}">${esc(f.source)}</span></td>
+                  <td style="color:var(--ink-2);">${esc(f.note)}</td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        `;
+      }
+
+      function renderFoldView() {
+        document.getElementById("fold-grid").innerHTML = DATA.fold_steps.map(f => `
+          <article class="fold-card">
+            <div class="fold-card-hdr">
+              <span>${esc(f.title)}</span>
+              <span class="mono" style="font-size:12px; color:var(--ink-2);">场景39 · 第 ${f.frame} 帧</span>
+            </div>
+            <img src="${esc(f.img)}" alt="${esc(f.title)}" data-zoom-img="${esc(f.img)}" data-zoom-title="${esc(f.title)}" />
+            <div class="fold-card-body">${esc(f.desc)}</div>
+          </article>
+        `).join("");
+      }
+
+      // Lightbox controls
+      const lbEl = document.getElementById("lightbox");
+      const lbContent = document.getElementById("lb-content");
+      const lbTitle = document.getElementById("lb-title");
+
+      function openLightbox(title, html) {
+        lbScale = 1.0;
+        lbTitle.textContent = title;
+        lbContent.innerHTML = html;
+        lbContent.style.transform = "scale(1)";
+        lbEl.classList.add("open");
+      }
+
+      function closeLightbox() {
+        lbEl.classList.remove("open");
+        lbContent.innerHTML = "";
+      }
+
+      document.getElementById("lb-close").addEventListener("click", closeLightbox);
+      document.getElementById("lb-zoom-in").addEventListener("click", () => {
+        lbScale = Math.min(2.6, lbScale + 0.25);
+        lbContent.style.transform = `scale(${lbScale})`;
+      });
+      document.getElementById("lb-zoom-out").addEventListener("click", () => {
+        lbScale = Math.max(0.6, lbScale - 0.25);
+        lbContent.style.transform = `scale(${lbScale})`;
+      });
+      document.getElementById("lb-zoom-reset").addEventListener("click", () => {
+        lbScale = 1.0;
+        lbContent.style.transform = "scale(1)";
+      });
+      lbEl.addEventListener("click", (e) => {
+        if (e.target === lbEl) closeLightbox();
+      });
+
+      // Global click delegation
+      document.addEventListener("click", (e) => {
+        // Tab switch
+        const tabBtn = e.target.closest("[data-tab]");
+        if (tabBtn) {
+          const target = tabBtn.getAttribute("data-tab");
+          document.querySelectorAll(".nav-tabs .tab-btn").forEach(b => b.classList.toggle("active", b === tabBtn));
+          document.querySelectorAll(".view-panel").forEach(v => v.classList.remove("active"));
+          document.getElementById("view-" + target).classList.add("active");
+          window.scrollTo({ top: 0 });
+          return;
+        }
+
+        // Sidebar step jump
+        const chk = e.target.closest("[data-chk-id]");
+        if (chk) {
+          e.stopPropagation();
+          const sid = chk.getAttribute("data-chk-id");
+          if (chk.checked) doneSteps.add(sid);
+          else doneSteps.delete(sid);
+          saveState();
+          renderCurrentStep();
+          return;
+        }
+
+        const navItem = e.target.closest("[data-step-idx]");
+        if (navItem) {
+          curStepIdx = Number(navItem.getAttribute("data-step-idx"));
+          if (showAllMode) {
+            showAllMode = false;
+            document.getElementById("single-spread").classList.remove("hidden");
+            document.getElementById("all-steps-list").classList.remove("active");
+            document.getElementById("btn-toggle-all").classList.remove("btn-active");
+          }
+          saveState();
+          renderCurrentStep();
+          return;
+        }
+
+        // Prev / Next footer buttons
+        const actBtn = e.target.closest("[data-action]");
+        if (actBtn) {
+          const act = actBtn.getAttribute("data-action");
+          if (act === "prev" && curStepIdx > 0) curStepIdx--;
+          if (act === "next" && curStepIdx < DATA.steps.length - 1) curStepIdx++;
+          saveState();
+          renderCurrentStep();
+          window.scrollTo({ top: 0 });
+          return;
+        }
+
+        // Zoom step image (with SVG callouts)
+        const zoomStep = e.target.closest("[data-zoom-step]");
+        if (zoomStep) {
+          const idx = Number(zoomStep.getAttribute("data-zoom-step"));
+          const st = DATA.steps[idx];
+          openLightbox(`步骤 ${st.num}：${st.title}`, `<img src="${esc(st.img)}" alt="${esc(st.title)}" />${buildCalloutSvg(st.callouts)}`);
+          return;
+        }
+
+        // Zoom standalone image
+        const zoomImg = e.target.closest("[data-zoom-img]");
+        if (zoomImg) {
+          openLightbox(zoomImg.getAttribute("data-zoom-title") || "", `<img src="${esc(zoomImg.getAttribute("data-zoom-img"))}" alt="" />`);
+          return;
+        }
+
+        // BOM filter
+        const bomCatBtn = e.target.closest("[data-bom-cat]");
+        if (bomCatBtn) {
+          activeBomCat = bomCatBtn.getAttribute("data-bom-cat");
+          renderBom();
+          return;
+        }
+      });
+
+      document.addEventListener("change", (e) => {
+        const bchk = e.target.closest("[data-bom-chk]");
+        if (bchk) {
+          const pid = bchk.getAttribute("data-bom-chk");
+          if (bchk.checked) bomChecked.add(pid);
+          else bomChecked.delete(pid);
+          saveState();
+          renderBom();
+        }
+      });
+
+      document.getElementById("btn-prev").addEventListener("click", () => {
+        if (curStepIdx > 0) { curStepIdx--; saveState(); renderCurrentStep(); }
+      });
+
+      document.getElementById("btn-next").addEventListener("click", () => {
+        if (curStepIdx < DATA.steps.length - 1) { curStepIdx++; saveState(); renderCurrentStep(); }
+      });
+
+      document.getElementById("btn-toggle-done").addEventListener("click", () => {
+        const sid = DATA.steps[curStepIdx].id;
+        if (doneSteps.has(sid)) doneSteps.delete(sid);
+        else doneSteps.add(sid);
+        saveState();
+        renderCurrentStep();
+      });
+
+      document.getElementById("btn-toggle-labels").addEventListener("click", (e) => {
+        showLabels = !showLabels;
+        e.currentTarget.textContent = showLabels ? "引线标注：开" : "引线标注：关";
+        e.currentTarget.classList.toggle("btn-active", showLabels);
+        renderCurrentStep();
+        if (showAllMode) renderAllStepsList();
+      });
+
+      document.getElementById("btn-toggle-all").addEventListener("click", (e) => {
+        showAllMode = !showAllMode;
+        e.currentTarget.classList.toggle("btn-active", showAllMode);
+        document.getElementById("single-spread").classList.toggle("hidden", showAllMode);
+        const listEl = document.getElementById("all-steps-list");
+        listEl.classList.toggle("active", showAllMode);
+        if (showAllMode) renderAllStepsList();
+      });
+
+      document.getElementById("btn-print").addEventListener("click", () => {
+        // Ensure all 30 steps exist in DOM before browser print dialog opens
+        renderAllStepsList();
+        window.print();
+      });
+
+      document.getElementById("bom-search").addEventListener("input", (e) => {
+        bomQuery = e.target.value || "";
+        renderBom();
+      });
+
+      document.getElementById("btn-clear-bom").addEventListener("click", () => {
+        bomChecked.clear();
+        saveState();
+        renderBom();
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (lbEl.classList.contains("open")) {
+          if (e.key === "Escape") closeLightbox();
+          return;
+        }
+        const inInput = document.activeElement && ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName);
+        if (inInput) return;
+        const asmActive = document.getElementById("view-asm").classList.contains("active");
+        if (!asmActive) return;
+        if (e.key === "ArrowLeft" && curStepIdx > 0) {
+          curStepIdx--; saveState(); renderCurrentStep();
+        } else if (e.key === "ArrowRight" && curStepIdx < DATA.steps.length - 1) {
+          curStepIdx++; saveState(); renderCurrentStep();
+        } else if (e.key === " ") {
+          e.preventDefault();
+          const sid = DATA.steps[curStepIdx].id;
+          if (doneSteps.has(sid)) doneSteps.delete(sid);
+          else doneSteps.add(sid);
+          saveState();
+          renderCurrentStep();
+        }
+      });
+
+      // Initial render
+      renderCurrentStep();
+      renderAllStepsList();
+      renderRulers();
+      renderBom();
+      renderFastenerTable();
+      renderFoldView();
+    })();
+  </script>
+</body>
+</html>
