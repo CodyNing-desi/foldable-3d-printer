@@ -1,5 +1,9 @@
 # FoldMix 项目接续交接单（HANDOFF）
 
+## 2026-12-09 晚间 · 第 8 组蜡头台架断点
+
+从电机轴端观察，顺时针下压，逆时针复位。PB6 原点复位通过。现有机构的实际可用行程不足 20 mm，全行程测试中断；滑块停在导轨中部，台架已物理断电。下次先修改机械机构打印件并重测行程，再验证带载挤蜡。详见[第 8 组蜡头挤出电机台架测试记录](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/wax_heater_bench_test/2026-12-09_第8组蜡头挤出电机台架测试记录.md)。
+
 更新于 2026-12-09 22:28（新加坡时间）。供下一次会话或协作者从当前断点无缝接手。
 
 **2026-12-08 傍晚补充 + 当晚修订（传感/闭环口径）**：近期按**蜡头-only**；位置大闭环（计米轮 / G354 / IMU 积位移）先从主叙事拿掉。**当晚修订**：时间限制解除，但最多加**一款**传感器且**不改 R4.0 机械建模**；**撤回**白天「直线磁尺」作默认下一跳（要贴轨/读头支架 = 改建模）；对齐**拓竹 A1** 叙事——开环步进 + 限位找平 + 温度 PID + ADXL 扫振就是正路；G354 不是 ADXL 的必要升级；电机已核：**仅蜡头活塞 `42BL343.0-22.5APro` 带磁柱**，可选配匹配磁编读头做推蜡只读对照（不挡联调、不给 XYZ 闭环），主机 X/Z/Y 电机无磁柱。开工对照见 [`20_Engineering/02_Specs_and_Electronics/2026-12-08_蜡头ADXL与闭环对齐_HANDOFF.md`](20_Engineering/02_Specs_and_Electronics/2026-12-08_蜡头ADXL与闭环对齐_HANDOFF.md)（[云盘 Doc](https://docs.google.com/document/d/1czHYn9vJ7XTgnHe0_qEdShRRuNoj7Wt0BdcCbBOFE3Q/edit)）。
