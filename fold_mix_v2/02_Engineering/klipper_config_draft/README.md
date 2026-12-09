@@ -16,15 +16,15 @@ This directory holds the modular Klipper configuration skeleton, pin-verified Ma
 - `macros_wax_extrusion_draft.cfg` — Wax piston preload, travel depressurize/recover, stop-relief, and parameterized `PLUNGE_MM` plunge macro (`WAX_PRIME_PRELOAD`, `WAX_TRAVEL_DEPRESSURIZE`, `WAX_TRAVEL_RECOVER`, `WAX_STOP_RELIEF`, `PLUNGE_MM`).
 - `macros_temp_fan_linkage_draft.cfg` — Automated temperature-to-fan linkage (`> 56.0 °C` ON / `<= 54.0 °C` OFF with `2.0 °C` hysteresis watchdog + `[temperature_fan]` native option).
 - `foldmix-head-detect.sh` & `foldmix-head-detect.service` — Pre-Klipper systemd oneshot script that queries `can0` UUIDs and updates the `toolhead_active.cfg` symlink automatically (falling back to `toolhead_none.cfg`).
-- `motor_bench_test/` — Unloaded desktop motor & TMC2209 bring-up pack (2026-12-05, no heaters / no `G28` homing):
+- `motor_bench_test/` — Unloaded desktop motor, enclosure fan & TMC2209 bring-up pack (`2026-12-08` T0/T1 frame, no heaters / no `G28` homing):
   - `2026-12-05_今晚电机测试分工与接线指南.md` — Two-person collaboration workflow, power-off safety gates, and step-by-step wiring guide (with `m8p_v20_wiring_ref/` official diagrams).
   - `m8p_v20_wiring_ref/` — Official BTT Manta M8P V2.0 interface, pinout, VBB/UART/DIAG jumper reference diagrams (5 `.webp` files).
-  - `printer_safe_kinematics_none.cfg` — Minimal safe `kinematics: none` baseline config (`deploySafe` target and `rollback` fallback).
-  - `printer_bench_stageA_single_x.cfg` — Stage A single-motor check (`kinematics: none` + `[manual_stepper test_m1]` on Motor1).
-  - `printer_bench_stageB_4axis.cfg` — Stage B four-axis & endstop check (`Motor1~Motor4`, `G28` forbidden on desk).
-  - `macros_motor_bench_test.cfg` — ASCII-only clamped test macros (`BENCH_A_*`, `BENCH_B_*`, `BENCH_ENDSTOPS`, `BENCH_OFF`).
+  - `printer_safe_kinematics_none.cfg` — Minimal safe `kinematics: none` baseline config (`deploySafe` target; includes `CB1_CPU`/`M8P_MCU` sensors and dual `4010` enclosure fans `PF7`/`PF9`).
+  - `printer_bench_stageA_single_x.cfg` — Stage A single-motor check (`kinematics: none` + `[manual_stepper test_m1]` on Motor1 + dual `4010` enclosure fans `PF7`/`PF9`).
+  - `printer_bench_stageB_4axis.cfg` — Stage B four-axis & endstop check (`Motor1~Motor4`, dual `4010` enclosure fans `PF7`/`PF9`, `G28` forbidden on desk).
+  - `macros_motor_bench_test.cfg` — ASCII-only clamped test macros (`BENCH_A_*`, `BENCH_B_*`, `BENCH_ENDSTOPS`, `BENCH_OFF`, `BENCH_FANS_ON`, `BENCH_FANS_OFF`).
   - `deploy_motor_bench_cb1.ps1` — PowerShell 5.1 `deploySafe` / `backup` / `stageA` / `stageB` / `rollback` / `status` helper for CB1.
-  - `tonight_motor_test_checklist.md` — Bench test recording sheet (24V PSU, 6×TMC2209, steppers, endstops, R4.0 alignment, optional CAN).
+  - `tonight_motor_test_checklist.md` — Morning T0/T1 bench test recording framework (pre-filled 12-06/12-07 verified baselines, cold gates, fan check, 6×TMC2209 screening, endstops, R4.0 alignment).
 - `wax_heater_bench_test/` — Group 8 time-sliced zero-SSH HTTP wax heater bench pack (2026-12-07, `kinematics: none`, zero steppers):
   - `HANDOFF_第8组蜡头加热台架测试_Agent交接单.md` — Step-by-step operational handoff & 24V safety gates for Group 8's laptop/agent.
   - `deploy_wax_heater_http.ps1` — Zero-SSH Moonraker HTTP (`--noproxy '*'`) `status` / `deployWaxHeater` / `off` / `rollback` helper.
@@ -42,5 +42,5 @@ This directory holds the modular Klipper configuration skeleton, pin-verified Ma
    - `Y-12` sits at right-front (`homing_positive_dir: true` pending live direction check); `Z-12L/R` sit on middle-upper columns (`homing_positive_dir: true`, measure nozzle-to-bed height at `Z_max` to set `[stepper_z] position_endstop`).
    - Re-measure R4.0 `H-14` (`30 mL` syringe) wax nozzle XY offset and safe Y travel window (replacing legacy `-39 mm` / `-76.6 mm` R2.9 values in `toolhead_wax_draft.cfg`).
 4. **Heated bed resistance / power & thermistor type**: measure cold resistance $R$ (`P = 576 / R`), clamp `[heater_bed] max_power` to `≤ 125 W` if $R < 4.61\ \Omega$, and verify `[heater_bed] sensor_type`.
-5. **Phase 2 CAN bring-up & firmware alignment**: keep M8P on USB serial during Phase 1; after motor screening passes, flash M8P V2.0 (`v0.13.0-636`) to USB-to-CAN bridge (`1 Mbps`), switch `[mcu]` to `canbus_uuid`, query `M8P` + `EBB36` UUIDs via `canbus_query.py can0`, and confirm whether `EBB36` (`v0.12.0-9-gbb4711c5d`) needs a `v0.13.0-636` rebuild/DFU flash for protocol compatibility.
+5. **Phase 2 CAN status & firmware fallback**: M8P V2.0 was flashed with Klipper `v0.13.0-636` USB-to-CAN bridge (`1 Mbps`, UUID `5813e9584280`) on `2026-12-07` and `EBB36` (`2ddc550f83f9`, `v0.12.0-9-gbb4711c5d`) verified `ready` under pure 5V. Phase 1 motor screening now runs directly under CAN; keep the `v0.13.0-636` EBB36 build (`~/firmware_builds_20261207/`) as a protocol-mismatch fallback only.
 6. **Wax plunger home switch & fan pins (pending Phase 3 bench verification)** — `^EBBCan:PB6` (NC micro-switch across `GND` + `PB6`) and `4010` fan on `FAN2` (`EBBCan:PA1`); verify physical switch polarity and `TEMP_FAN_WATCHDOG` linkage during bench bring-up.
