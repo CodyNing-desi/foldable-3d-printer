@@ -1,6 +1,6 @@
 # FoldMix 项目接续交接单（HANDOFF）
 
-更新于 2026-12-09 20:53（新加坡时间）。供下一次会话或协作者从当前断点无缝接手。
+更新于 2026-12-09 22:28（新加坡时间）。供下一次会话或协作者从当前断点无缝接手。
 
 **2026-12-08 傍晚补充 + 当晚修订（传感/闭环口径）**：近期按**蜡头-only**；位置大闭环（计米轮 / G354 / IMU 积位移）先从主叙事拿掉。**当晚修订**：时间限制解除，但最多加**一款**传感器且**不改 R4.0 机械建模**；**撤回**白天「直线磁尺」作默认下一跳（要贴轨/读头支架 = 改建模）；对齐**拓竹 A1** 叙事——开环步进 + 限位找平 + 温度 PID + ADXL 扫振就是正路；G354 不是 ADXL 的必要升级；电机已核：**仅蜡头活塞 `42BL343.0-22.5APro` 带磁柱**，可选配匹配磁编读头做推蜡只读对照（不挡联调、不给 XYZ 闭环），主机 X/Z/Y 电机无磁柱。开工对照见 [`20_Engineering/02_Specs_and_Electronics/2026-12-08_蜡头ADXL与闭环对齐_HANDOFF.md`](20_Engineering/02_Specs_and_Electronics/2026-12-08_蜡头ADXL与闭环对齐_HANDOFF.md)（[云盘 Doc](https://docs.google.com/document/d/1czHYn9vJ7XTgnHe0_qEdShRRuNoj7Wt0BdcCbBOFE3Q/edit)）。
 
@@ -19,7 +19,13 @@
 
 ## 当前工程断点：CB1 V2.2 + Manta M8P V2.0 首次装机
 
-**2026-12-09 20:53 `T0-3` 全套 4 颗驱动 + 4 台电机（含 `34 mm` `M04`）全部过筛 PASS & `T0-4` `deploySafe` 已落盘（最新断点 · 仅云盘本地）**
+**2026-12-09 22:28 GitHub 仓库 `00–90` 结构镜像重整与 CI 落地（[PR #17](https://github.com/CodyNing-desi/foldable-3d-printer/pull/17) 已合并）**
+1. **仓库结构重整完成**：`CodyNing-desi/foldable-3d-printer` 已通过 [PR #17](https://github.com/CodyNing-desi/foldable-3d-printer/pull/17)（合并提交 `330313f1a99ce3676c452e0bd4e6a1c6e687df29`，原分支 `chore/repo-reorg-20261209` 保留）重整为与本机 `00–90` 一致的镜像结构，重写全仓 `README.md`，新增 [`AGENTS.md`](40_Releases/02_Git_Repos/foldable-3d-printer-repo/AGENTS.md)、`CLAUDE.md`、`CONTRIBUTING.md`、PR 模板与 `repo-hygiene` CI 检查；115 份 `.md` 相对链接校验 0 断链。
+2. **`external/` 上游快照移出 `main`**：原 `external/`（9,078 个文件、约 1.96 GB）已从 `main` 移除以减轻克隆负担，仅在 `10_Reference/03_开源调研与参考库/上游项目快照索引/` 保留 `sources.csv` 等索引，完整历史快照可通过 tag [`pre-reorg-20261209`](https://github.com/CodyNing-desi/foldable-3d-printer/tree/pre-reorg-20261209/external) 查阅。
+3. **本机同步链路切至 1:1 镜像**：[`sync_manifest.json`](40_Releases/01_GitHub_Sync/sync_manifest.json)（`v3.0`）、[`sync_foldmix_to_repo.ps1`](40_Releases/01_GitHub_Sync/sync_foldmix_to_repo.ps1) 与 [`SYNC_RUNBOOK.md`](40_Releases/01_GitHub_Sync/SYNC_RUNBOOK.md) 已改为 1:1 镜像路径并加入防回退检查（仓库较新时跳过覆盖并告警）。
+4. **待用户决断遗留项**：① 仓库独有目录 `20_Engineering/03_CAD_Models/03_主机R4.0改_路线1与免烙铁V3`（139 个文件）在本机云盘缺失，待确认是否回拷至云盘；② 本机克隆 `.git/objects/pack` 存在 `650 MB + 38 MB` 历史临时垃圾包，待用户决定是否清理。
+
+**2026-12-09 20:53 `T0-3` 全套 4 颗驱动 + 4 台电机（含 `34 mm` `M04`）全部过筛 PASS & `T0-4` `deploySafe` 已落盘（最新电控断点 · 仅云盘本地）**
 1. **`D1 + M01` 排障闭合**：`M01` 插头与两相线圈复测（`1–2`/`3–4` 约 `4.3 Ω`）均正常；`D1` 实测 `VM ≈ 24 V`、`Vref = 1.34 V` 仍完全不动；换 **`D2`**（`Vref = 1.3 V`）后 `M01` 两次单向连续旋转均顺滑通过（面向轴端 **`CCW`**、散热片温升不明显），确认问题在 `D1` 本身。
 2. **`D2–D6` 驱动与 `M01–M04` 电机全过筛完成（控制变量法，Standalone 8 细分，`MOVE=40 SPEED=10` 后即 `ENABLE=0` 释放）**：
    - **驱动过筛（固定 `M01`）**：**`D2`、`D4`、`D5`、`D6` 共 4 颗全部顺滑通过**（凑齐四轴主用）；**`D1`、`D3`** 均无反应（其中 `D3` 发指令后无动静，换回 `D2` 对照立刻正常），均标为异常/淘汰待复查。注：`D2` 实测 `Vref = 1.3 V`（对应 `R110` 约 `0.92 A RMS`），**`T1` 正式装机长通电前须将主用 4 颗 `Vref` 统一调降至 `0.56–0.60 V`（`~0.40 A`）**以防 `23 mm` 薄电机过热。
