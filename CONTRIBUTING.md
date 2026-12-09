@@ -1,34 +1,21 @@
-# 队友协作
+# 协作者指南
 
-本仓库用于 Fold Mix 模块化可折叠 3D 打印机的共同设计、验证与课程交付。
+本仓库用于 Fold Mix 模块化可折叠 3D 打印机的共同设计、工程留证与课程交付。关于目录路由、命名、硬件安全边界与禁止入库清单，请以 [AGENTS.md](AGENTS.md) 为唯一规范。
 
-## 从这里开始
+## 获取仓库
 
-1. 先读根目录 [README.md](README.md)，确认当前主线与历史版本的区别。
-2. 当前整机与三组模块协作从 [Fold Mix 文件导航](fold_mix_v2/00_项目导航.md) 进入。
-3. 修改前拉取最新 `main`，为新任务建立独立分支，完成后提交 PR。
-4. 提交信息说明改动内容和验证状态；不要把数字验证、切片或计划写成实物已通过。
+仓库包含约 1.3 GB 历史对象，建议使用 blobless 模式克隆以加速下载：
 
-## 修改位置
+```bash
+git clone --filter=blob:none https://github.com/CodyNing-desi/foldable-3d-printer.git
+```
 
-- `fold_mix_v2/`：当前 Fold Mix 工程、CAD、汇报与采购资料；当前改动优先放在这里。
-- `ROUND1_DEMO_CAD/`：R1 缩比 CAD 历史交付；修正时保留版本记录。
-- `simulation/`、`simulation_v2/` … `simulation_v3_2_1/`：历史仿真档案；不要改写旧结论，新的纠偏写入对应说明。
-- `docs/research/`、`docs/planning/`、`docs/drawing/`：研究、规划与手绘任务。
-- `data/`、`evidence/`、`teacher_feedback/`：结构化数据、证据与教师反馈。
-- `deliverables/`：课程交付文件。
-- `external/`：上游项目快照；不要直接写入自己的修改，保留原许可证、来源和 commit。
+如仅需拉取当前主线工程（不检出 90_Archive 大体积历史归档），可启用 sparse-checkout。
 
-## 大文件与安全
+## 协作流程
 
-- 大体积 CAD 使用仓库已有的 Git LFS 规则。
-- 超过 GitHub 限制或不适合入库的源件保留在云盘，并在 `fold_mix_v2/LARGE_FILES_INDEX.md` 记录链接。
-- 不提交密钥、密码、无关个人资料、Google 在线文档快捷方式或 `desktop.ini`。
-- 不删除历史版本来制造“最新”的表象；通过 README 和版本说明标明当前口径。
-
-## PR 检查
-
-- 链接指向仓库中真实存在的文件。
-- 新增交付保留来源、版本、单位和验证边界。
-- 代码或 CAD 改动运行对应检查，并在 PR 中记录实际结果。
-- 合并不删除原任务分支，除非团队另行确认。
+1. 开始前先读 [README.md](README.md) 与 [HANDOFF.md](HANDOFF.md)，确认当前主线版本与工程断点。
+2. 从最新 `main` 创建独立分支（命名参见 [AGENTS.md](AGENTS.md) 第 8 节），禁止直接推送 `main`。
+3. 按 [AGENTS.md](AGENTS.md) 路由表放置文件；若修改 `20_Engineering/`、`30_Deliverables/` 或 `HANDOFF.md`，需在 PR 中写明是否已同步回写 Google Drive 云盘同路径。
+4. 提交前确认相关脚本、配置或链接均已自检，并在 PR 模板中如实填写验证级别。
+5. 经 CI（`repo-hygiene`）检查通过后使用 merge commit 合并，合并后保留原分支以便追溯。
