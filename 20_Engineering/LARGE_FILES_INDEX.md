@@ -1,4 +1,4 @@
-﻿# 大体积 CAD 源件索引（保留在 Google Drive）
+# 大体积 CAD 源件索引（保留在 Google Drive）
 
 以下原始工程文件因超过 GitHub 单文件体积限制（50 MB 警告 / 100 MB 硬上限），未直接提交至 Git 仓库，请从 Google Drive 获取：
 
