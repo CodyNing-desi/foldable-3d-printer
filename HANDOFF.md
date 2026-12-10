@@ -1,6 +1,6 @@
 # FoldMix 项目接续交接单（HANDOFF）
 
-更新于 2026-12-09 22:28（新加坡时间）。供下一次会话或协作者从当前断点无缝接手。
+更新于 2026-12-10 18:20（新加坡时间）。供下一次会话或协作者从当前断点无缝接手。
 
 **2026-12-08 傍晚补充 + 当晚修订（传感/闭环口径）**：近期按**蜡头-only**；位置大闭环（计米轮 / G354 / IMU 积位移）先从主叙事拿掉。**当晚修订**：时间限制解除，但最多加**一款**传感器且**不改 R4.0 机械建模**；**撤回**白天「直线磁尺」作默认下一跳（要贴轨/读头支架 = 改建模）；对齐**拓竹 A1** 叙事——开环步进 + 限位找平 + 温度 PID + ADXL 扫振就是正路；G354 不是 ADXL 的必要升级；电机已核：**仅蜡头活塞 `42BL343.0-22.5APro` 带磁柱**，可选配匹配磁编读头做推蜡只读对照（不挡联调、不给 XYZ 闭环），主机 X/Z/Y 电机无磁柱。开工对照见 [`20_Engineering/02_Specs_and_Electronics/2026-12-08_蜡头ADXL与闭环对齐_HANDOFF.md`](20_Engineering/02_Specs_and_Electronics/2026-12-08_蜡头ADXL与闭环对齐_HANDOFF.md)（[云盘 Doc](https://docs.google.com/document/d/1czHYn9vJ7XTgnHe0_qEdShRRuNoj7Wt0BdcCbBOFE3Q/edit)）。
 
@@ -19,18 +19,36 @@
 
 ## 当前工程断点：CB1 V2.2 + Manta M8P V2.0 首次装机
 
+**2026-12-10 18:20 24V 普通 PLA 打印头选型复核修正 & M8P 直连离线数据包收口（仅调研/离线配置 · 未下单、未部署、未通电）**
+1. **候选与交期核验完成**：条件式首推 `Creality Sprite Pro 完整升级套件`（`54×50×64.3 mm / 288 g / 24V 40W / 0.4 mm / 双风扇 / 1.3 m 分立主板端子`）；备选 `BIQU H2 V2S Lite Revo`（`175 g / 60W`，须发前换 0.4 Revo 并补吹料扇）和星原嘉 `SB热端总成（龙头热端）`（`¥699.99`，页面预计后天达，但整重/功率/孔距/端子均待核实）。普通 `H2 V2S Revo` 未见国内次日达证据，不列本轮下单；未找到可证明预装 EBB36/SB2209 且次日达的 Voron 成品头。完整对比与 5 条客服话术见 [`2026-12-10_24V普通PLA打印头选型与机电衔接.md`](20_Engineering/02_Specs_and_Electronics/2026-12-10_24V普通PLA打印头选型与机电衔接.md)（已于 `18:20` 完成隐私地名脱敏）。
+2. **机械衔接与快拆方案修正（已对齐 `06` 背板 STL 尺寸）**：Sprite 社区 STEP 给出 `31×31 mm M3` 孔阵、喷嘴前伸约 `15.7 mm`、孔阵中心到喷嘴尖约 `43.45 mm`；**修正 `4 mm` 薄板会被 `06` 凹槽两侧 `7.2 mm` 挡墙夹住 `54 mm` 宽机身的隐患**，改定为「嵌入 `52.5 mm` 槽的 `51.5–52.0 mm` 宽、`t≥8 mm` 跨墙凸台 + `31×31 mm` 安装面」（前伸约 `23.7 mm`，加板整重约 `320–330 g`），并在转接板为背面 **24P 锁扣插座留拔插避让（首推免焊直接复用自带 24P 插座快拆，12 芯航插退作可选备选）**；`H` 值仍须冷态实测后再加工。
+3. **M8P 直连离线草案纠错并验证**：[`toolhead_sprite_pro_m8p_draft.cfg`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/toolheads/toolhead_sprite_pro_m8p_draft.cfg) 使用 `Motor5=PG13/PG12/!PG15/PG14`、`HE0=PA0`、`TH0=PB0`、`FAN2=PF6`、`FAN3=PF8`；**已于 `18:20` 修正 3 项硬伤**：① 删除与 `7.53` 重复叠加导致 `3.5×` 过挤的 `gear_ratio: 3.5:1`，定为 `rotation_distance: 7.531`；② 默认注释 `[tmc2209 extruder]` 以兼容借入紫板 `D7` Standalone 16 细分（拔除 `Motor5` `4×3 UART` 帽，手调 `Vref ~0.60 A`，原 `0.800 A` 偏高）；③ 补注 `VF2/VF3` 跳线必须横插最下行 `VIN (24V)`。**未部署 CB1、未覆盖安全配置、未做加热或运动。**
+4. **第五路驱动边界**：借入 `D7` 可作 Motor5 第五路，主用 `D2/D4/D5/D6` 不动，本轮无需新增 TMC2209；归还 D7 前须另落实自有第五路。`D1/D3` 异常件继续隔离。
+5. **下单门禁**：Sprite 商品页存在背板/接头版本反馈，Lite Revo 默认 `0.6 mm` 且不含吹料扇，SB 整重未知；客服未确认完整套件、24V/0.4/双扇/分立线/孔距和 12 月 12 日顺丰到手前不得付款。PTFE 与 PC4-M6 仅在包装未覆盖时最小补件。
+
+**2026-12-10 16:41 新版电控盒首通电降温 PASS & 借入备用 `TMC2209` (`D7`) 过筛 PASS + Standalone 默认 16 细分实证（前序断点）**
+1. **新版电控盒散热风道实测 PASS**：新盒通电（`10.117.16.1`）后满速开启双 `4010` 扇（`FAN0 PF7` + `FAN1 PF9`），`25 s` 内 `M8P_MCU` 由 `39.52 °C` 降至 `37.34 °C`（`-2.18 °C`），`CB1_CPU` 由 `46.39 °C` 降至 `45.99 °C`，彻底解决旧 v3 左墙吹不到主板问题。
+2. **借入同模紫板 `TMC2209`（记为 `D7`）过筛 PASS（凑齐第 5 颗备用）**：确认 `Motor1` `VM+VBB` 跳线正常下，同模白牌紫板在 `uart_address: 0/1/2/3` 均报 `Unable to read tmc uart 'test_m1' register GCONF`（确认该批次全部走 Standalone、不走 UART）；随后在 Standalone `stageA` 实测 `BENCH_A_BUZZ` 与 `BENCH_A_SPIN DIST=40 SPEED=10` 均顺滑过筛，**且 `microsteps: 8` 下 `DIST=40` 实转正反 `180°` 回位——直接实证本批紫板 Standalone 默认细分为 `16` 细分（非 `8`）**。
+3. **配置与安全状态（16:56 交接断点）**：已将 [`printer_bench_stageB_4axis.cfg`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/motor_bench_test/printer_bench_stageB_4axis.cfg) 修正为 **Standalone `microsteps: 16`**（通过 `configparser` 无 BOM / 纯 LF 校验）并同步 [`tonight_motor_test_checklist.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/motor_bench_test/tonight_motor_test_checklist.md) 与 [`klipper_config_draft/README.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/README.md)；CB1 远端已恢复 `printer_safe_kinematics_none.cfg`（`deploySafe` `state: ready`，双扇开启后 `CB1_CPU` 进一步降至 `39.91 °C`）。**当前主板实体插装现状**：`Motor1` 槽仍插着借入 `D7` + `M01` + `4×3 UART` 跳线帽，且 `Motor2–4` 也已预插 `4×3 UART` 跳线帽；下个会话开展 `stageB` 前须先**全机断电**，拔除 `Motor1~4` 全部 `4×3 UART` 跳线帽（保留右侧 `VM+VBB` 两针帽与 `DIAG` 空置），再换回主用 `D2/D4/D5/D6`、接好 `M01–M04` 与 4 路 `SS-5GL2`（`SIG + GND`）。
+
+**2026-12-10 13:59 第二版电控盒组装期离线筹备收口 & 仓库/根目录小尾巴清理（前序断点 · 仅云盘本地）**
+1. **纠正接线文档红黑排母反写坑**：已修正 [`2026-12-05_今晚电机测试分工与接线指南.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/motor_bench_test/2026-12-05_今晚电机测试分工与接线指南.md) 第 5 节——明确左红 8 针母座为信号侧（`EN→DIR`，`PC13` 导通第 4 孔）、右黑 8 针母座为电源/电机侧（`VM→GND`），并标注紫板 `TMC2209-LA` 电位器紧邻右上 `VM (24V)` 焊点；同时经 4 张背面实拍确认绿第 4 脚直连芯片，待新盒上电后用好片 `D2` 补测 UART。
+2. **升级 `deploy_motor_bench_cb1.ps1` 防 TUN 劫持 + 零 SSH 模式**：已更新 [`deploy_motor_bench_cb1.ps1`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/motor_bench_test/deploy_motor_bench_cb1.ps1)（UTF-8 BOM、PS 5.1 解析 0 错），默认 `-HostIp 10.221.244.1`、`BindIp = auto` 自动绑定同 `/24` 网段 WLAN IP 并追加 `--noproxy '*'` 绕过 Mihomo TUN，同时新增 `-UseHttp` 开关支持纯 Moonraker HTTP 上传与重启。
+3. **收口蜡模式保护与一页纸 G-code 接口合同**：已更新 [`toolhead_wax_draft.cfg`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/toolheads/toolhead_wax_draft.cfg)（`[verify_heater extruder] check_gain_time: 20`、新增 `[gcode_macro M140/M190]` 蜡模式热床 `S > 0` 硬拦截、`APPLY_HEAD_PROFILE_WAX` 纯 ASCII 回显）与 [`printer_r4_draft.cfg`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/printer_r4_draft.cfg) `Y+` 方向注释（均通过 Python `configparser` 无 BOM / 纯 LF 校验）；新建 [`2026-12-10_蜡头GH与Python_Gcode接口合同_R4.0.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/2026-12-10_蜡头GH与Python_Gcode接口合同_R4.0.md) 并同步 [`klipper_config_draft/README.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/README.md)。
+4. **遗留小尾巴收口**：① 已将仓库独有目录 [`03_主机R4.0改_路线1与免烙铁V3/`](20_Engineering/03_CAD_Models/03_主机R4.0改_路线1与免烙铁V3/README.md)（139 文件 / `92,186,211 B`）完整回拷至本机云盘并纳入 [`sync_manifest.json`](40_Releases/01_GitHub_Sync/sync_manifest.json) 与 [`03_CAD_Models/README.md`](20_Engineering/03_CAD_Models/README.md)；② 已将根目录临时 `result.json` 归位为 [`slice_result_04_顶盖_透明PETG.json`](20_Engineering/03_CAD_Models/05_电控盒_双层立体全打印方案_BambuA1/04_BambuA1_透明顶盖切片包/slice_result_04_顶盖_透明PETG.json)，根目录恢复洁癖；③ Drive 克隆执行 `git prune --expire=now` 因 `.git/refs/heads/desktop.ini` 报错未能自动清掉 `tmp_pack_b0dWaq`（650 MB）+ `tmp_pack_NmmXZS`（38 MB）临时包，遵守不动 `.git/` 规则保留待用户拍板。
+
 **2026-12-09 22:28 GitHub 仓库 `00–90` 结构镜像重整与 CI 落地（[PR #17](https://github.com/CodyNing-desi/foldable-3d-printer/pull/17) 已合并）**
 1. **仓库结构重整完成**：`CodyNing-desi/foldable-3d-printer` 已通过 [PR #17](https://github.com/CodyNing-desi/foldable-3d-printer/pull/17)（合并提交 `330313f1a99ce3676c452e0bd4e6a1c6e687df29`，原分支 `chore/repo-reorg-20261209` 保留）重整为与本机 `00–90` 一致的镜像结构，重写全仓 `README.md`，新增 [`AGENTS.md`](40_Releases/02_Git_Repos/foldable-3d-printer-repo/AGENTS.md)、`CLAUDE.md`、`CONTRIBUTING.md`、PR 模板与 `repo-hygiene` CI 检查；115 份 `.md` 相对链接校验 0 断链。
 2. **`external/` 上游快照移出 `main`**：原 `external/`（9,078 个文件、约 1.96 GB）已从 `main` 移除以减轻克隆负担，仅在 `10_Reference/03_开源调研与参考库/上游项目快照索引/` 保留 `sources.csv` 等索引，完整历史快照可通过 tag [`pre-reorg-20261209`](https://github.com/CodyNing-desi/foldable-3d-printer/tree/pre-reorg-20261209/external) 查阅。
-3. **本机同步链路切至 1:1 镜像**：[`sync_manifest.json`](40_Releases/01_GitHub_Sync/sync_manifest.json)（`v3.0`）、[`sync_foldmix_to_repo.ps1`](40_Releases/01_GitHub_Sync/sync_foldmix_to_repo.ps1) 与 [`SYNC_RUNBOOK.md`](40_Releases/01_GitHub_Sync/SYNC_RUNBOOK.md) 已改为 1:1 镜像路径并加入防回退检查（仓库较新时跳过覆盖并告警）。
-4. **待用户决断遗留项**：① 仓库独有目录 `20_Engineering/03_CAD_Models/03_主机R4.0改_路线1与免烙铁V3`（139 个文件）在本机云盘缺失，待确认是否回拷至云盘；② 本机克隆 `.git/objects/pack` 存在 `650 MB + 38 MB` 历史临时垃圾包，待用户决定是否清理。
+3. **本机同步链路切至 1:1 镜像**：[`sync_manifest.json`](40_Releases/01_GitHub_Sync/sync_manifest.json)（`v3.0`）、[`sync_foldmix_to_repo.ps1`](40_Releases/01_GitHub_Sync/sync_foldmix_to_repo.ps1) 与 [`SYNC_RUNBOOK.md`](40_Releases/01_GitHub_Sync/SYNC_RUNBOOK.md) 已改为 1:1 镜像路径并加入防回退检查（仓库较新时跳过覆盖并告警）；端到端镜像同步已通过 [PR #18](https://github.com/CodyNing-desi/foldable-3d-printer/pull/18)（`a61a116daad63d326f5b0089b7fc39f619a24079`、`repo-hygiene` CI 通过）验证合入 `main`。
+4. **待用户决断遗留项**：① 仓库独有目录 `20_Engineering/03_CAD_Models/03_主机R4.0改_路线1与免烙铁V3`（139 个文件）已于 `2026-12-10` 回拷完成并纳入 `sync_manifest.json`；② 本机克隆 `.git/objects/pack` 存在 `650 MB + 38 MB` 历史临时垃圾包，待用户决定是否清理。
 
 **2026-12-09 20:53 `T0-3` 全套 4 颗驱动 + 4 台电机（含 `34 mm` `M04`）全部过筛 PASS & `T0-4` `deploySafe` 已落盘（最新电控断点 · 仅云盘本地）**
 1. **`D1 + M01` 排障闭合**：`M01` 插头与两相线圈复测（`1–2`/`3–4` 约 `4.3 Ω`）均正常；`D1` 实测 `VM ≈ 24 V`、`Vref = 1.34 V` 仍完全不动；换 **`D2`**（`Vref = 1.3 V`）后 `M01` 两次单向连续旋转均顺滑通过（面向轴端 **`CCW`**、散热片温升不明显），确认问题在 `D1` 本身。
 2. **`D2–D6` 驱动与 `M01–M04` 电机全过筛完成（控制变量法，Standalone 8 细分，`MOVE=40 SPEED=10` 后即 `ENABLE=0` 释放）**：
    - **驱动过筛（固定 `M01`）**：**`D2`、`D4`、`D5`、`D6` 共 4 颗全部顺滑通过**（凑齐四轴主用）；**`D1`、`D3`** 均无反应（其中 `D3` 发指令后无动静，换回 `D2` 对照立刻正常），均标为异常/淘汰待复查。注：`D2` 实测 `Vref = 1.3 V`（对应 `R110` 约 `0.92 A RMS`），**`T1` 正式装机长通电前须将主用 4 颗 `Vref` 统一调降至 `0.56–0.60 V`（`~0.40 A`）**以防 `23 mm` 薄电机过热。
    - **电机过筛（固定 `D6`）**：**`M01`（`23 mm`，`CCW`）、`M02`（`23 mm`，约 `360°`）、`M03`（`23 mm`）及新到货的 `M04`（`34 mm`，连续两次单向旋转均正常）共 4 台电机全部顺滑通过**，全套可直接交机械组安装。
-3. **`T0-4` `deploySafe` 落盘状态**：`20:51` 已通过 Moonraker HTTP 将 [`printer_safe_kinematics_none.cfg`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/motor_bench_test/printer_safe_kinematics_none.cfg)（`1,333 B`）写入远端 `printer.cfg`（`create_file` 成功）并执行 `POST /printer/restart`（返回 `{"result":"ok"}`）；重启后轮询 `state: ready` 时 `10.221.244.1` 超时离线（`EXIT=28`，另本次盒扇未插），下次上电自动以 `kinematics: none` 启动，复核 `state: ready` 即可。记录表 [`tonight_motor_test_checklist.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/motor_bench_test/tonight_motor_test_checklist.md) 已同步回填。
+3. **`T0-4` `deploySafe` 落盘状态 & 热床 NTC 冷测补齐**：`20:51` 已通过 Moonraker HTTP 将 [`printer_safe_kinematics_none.cfg`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/motor_bench_test/printer_safe_kinematics_none.cfg)（`1,333 B`）写入远端 `printer.cfg`（`create_file` 成功）并执行 `POST /printer/restart`（返回 `{"result":"ok"}`）；重启后轮询 `state: ready` 时 `10.221.244.1` 超时离线（`EXIT=28`，另本次盒扇未插），下次上电自动以 `kinematics: none` 启动，复核 `state: ready` 即可。记录表 [`tonight_motor_test_checklist.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/motor_bench_test/tonight_motor_test_checklist.md) 已同步回填；另 **`2026-12-10` 实测热床 NTC 室温 `102 kΩ`**（确认 `100K NTC`，匹配 [`printer_r4_draft.cfg`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/printer_r4_draft.cfg) 中的 `Generic 3950`；焊盘对铝基板螺孔绝缘、接 `PB1` 读温与热床 PID 仍`待实测`）。
 
 **2026-12-09 16:04 `T0-1`/`T0-2` 24V 首通电与急停/双扇实测通过、`T0-3` 紫板 `TMC2209` 切 Standalone 断点 & 电控盒 `v3.2` 临时区待验收（前序断点 · 仅云盘本地）**  
 1. **排期与签字门禁闭合**：指导教师市电检查签字已通过（**钟金宝**）；课程终评日确认 **`12.18`**，第 11 组内部目标 **`12.11` 完成本组收口**。
@@ -229,10 +247,13 @@
 4. **GitHub 同步已完成（两轮 PR 均已合并，原任务分支按规范保留）**：
    - `CodyNing-desi/foldable-3d-printer`：[PR #6](https://github.com/CodyNing-desi/foldable-3d-printer/pull/6)（`b928757`，`sync/fold-mix-bringup-20261202`：首次验收证据包与 `FoldMix_AGY_首次装机接续.md`）；[PR #7](https://github.com/CodyNing-desi/foldable-3d-printer/pull/7)（`99618d8`，`sync/fold-mix-baseline-and-photos-20261202`：`R2.9` 统一参数基线、`LRS-350-24` 采购清单、`00_项目导航.md` 与 `hardware_photos/`）。两处本地工作副本（`foldable-3d-printer-repo` 与 `foldable-printer-showcase-repo`）均处于 `main...origin/main` 干净状态。
 
-**下次第一步（当前断点：调 `Vref` + 复核 `deploySafe` `ready` → 推进 `T1` 四轴/限位/蜡头返场）**
-1. **Step 1（下次上电前/后核准：主用 4 颗 `Vref` 下调 + 复核 `ready`）**：断电状态下将 `D2/D4/D5/D6` 4 颗驱动电位器预调至 **`0.56–0.60 V`**（通电空载量 `Vref` 核准）；上电后以 WLAN 绑定查询 `GET /printer/info` 确认 `printer_safe_kinematics_none.cfg` 为 `state: ready`，再切 `stageB`（须先将 `printer_bench_stageB_4axis.cfg` 去 `[tmc2209]` 改为 Standalone 口径，避免紫板 UART 报错）。
-2. **Step 2（`T1` 推进与装机）**：`M01–M04` 全套 4 台电机可直接交机械组上机；下步在 `stageB` 完成四轴方向联调、四路 `SS-5GL2` 限位（`BENCH_ENDSTOPS`）、双 Z 实测导程与第 8 组蜡头返场闭环（目标 `12.11` 组内收口、`12.18` 终评）。
-3. **Step 3（`T2` 同步，电控盒 `v3.2` 另归专项会话）**：`T1` 完成后按 [`SYNC_RUNBOOK.md`](40_Releases/01_GitHub_Sync/SYNC_RUNBOOK.md) 走 PR 同步 GitHub；电控盒 `v3.2` 隔离区产出另由专项窗口验收，不占用台架联调线。
+**下次第一步（先锁普通 PLA 头版本与交期，再推进整机联调）**
+1. **Step 1（今天先问客服，未回复不付款）**：把 [`2026-12-10_24V普通PLA打印头选型与机电衔接.md`](20_Engineering/02_Specs_and_Electronics/2026-12-10_24V普通PLA打印头选型与机电衔接.md) 第 5 节的 5 条话术同时发给 Sprite Pro 完整升级套件、Lite Revo 与星原嘉 SB 卖家，锁定 `24V/0.4/双扇/原装背板/分立端子/整重/孔距/顺丰 12 月 12 日`；Lite Revo 须发前换 0.4 Revo，SB 须先证明整头 `≤350 g` 且宽 `≤70 mm`。
+2. **Step 2（到货先冷测，再打印下挂板）**：复核孔阵、牙深、喷嘴坐标与 X 横梁最低净空，按 `34×44 → 31×31` 和实测 `H` 打 PETG 转接板；借入 `D7` 接 Motor5，核对 12 芯快拆通断、热端电阻、NTC 室温及风扇电压后才允许上 24V，随后运行 PID、实际 `rotation_distance` 与喷嘴偏移标定。
+3. **Step 3（新会话直接开展 `stageB` 四轴 + `SS-5GL2` 台架实验，与主线 `T1` / GitHub 同步）**：
+   - **冷态断电改线**：全机断电后，拔除 `Motor1~4` 的 `4×3 UART` 跳线帽（确认右侧 `VM+VBB` 两针帽保留、`DIAG` 空置），`Motor1–4` 装回 `D2/D4/D5/D6` + `M01–M04`，接入 4 路 `SS-5GL2` 限位（`SIG + GND` 两线，禁止接 `+5V`）；借入的 `D7` 留作备用或留给后续 `Motor5`（普通 PLA 头）。
+   - **上电部署与实测**：上电确认当前热点 CB1 IP（本日为 `10.117.16.1`）后运行 `deploy_motor_bench_cb1.ps1 -Action stageB -HostIp 10.117.16.1 -UseHttp`（已预设 Standalone `16` 细分、`G28` 拦截）；按 [`tonight_motor_test_checklist.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/motor_bench_test/tonight_motor_test_checklist.md) 依次过 `BENCH_ENDSTOPS` 与四轴方向/单次短行程（因 Vref `~1.3 V` 未下调，每次点动完立即 `M84` 断使能防发热）；测完运行 `-Action deploySafe` 恢复安全配置。
+   - **并行收口与 PR**：同步完成热床铝板对硅胶垫绝缘 `OL` 测量 / NTC / PID 与蜡头返场；`T1` 实测出结果后连同本轮普通 PLA 头调研和离线草案一并按 [`SYNC_RUNBOOK.md`](40_Releases/01_GitHub_Sync/SYNC_RUNBOOK.md) 走独立分支 + PR，不直接推 main。
 
 **2026-12-01 23:52 AGY 接手进展（已归档前序断点 · 核心板纠偏与写卡）**  
 1. **硬件真相反转（拆机 7 张实拍图确认）**：拆下散热片实拍证实，核心板正面丝印为 **`BIGTREETECH_CB1_V2.2`**、背面标签 **`2632 V2.2 CB1`**，芯片为 Allwinner H616 + 2 颗 GigaDevice `GDP2BFLM` 内存 + `RTL8189FTV` 2.4G Wi-Fi 模块，**无板载 eMMC 颗粒**（标准 TF 卡版；采购同学正在向商家核对原订单版本）。这彻底解释了为何 USB 端始终不出 `VID_1F3A&PID_EFE8`（FEL）、以及空 `SOC-CARD` 时 `ACT` 与网口灯全灭。
@@ -298,16 +319,18 @@ BIGTREETECH V3.1.0（Debian 13 Klipper），文件名 `CB1_Debian13_Klipper_kern
 
 ## 七项功能现状
 
-> 注（2026-12-09 20:53 同步）：下表 12-02 深度验证基于**旧 32 GB 卡**。新 V3.1.0 卡已于 `2026-12-07 17:07` 完成纯 5V 三节点 CAN 打通，于 `2026-12-08 23:00` 完成盒内 `24V` 首通电（`CB1 + M8P 5813e9584280` `ready`、`can0 ERROR-ACTIVE` `0` 错帧）、双 `4010` 盒扇起转与桌面 `220V NC` 急停实测，并于 `2026-12-09 20:51` 完成 `T0-3` Standalone `stageA` 全套过筛（4 颗主用驱动 `D2/D4/D5/D6` + 4 台电机 `M01–M04` 含 `34 mm` PASS，`D1/D3` 异常待淘汰）及 `T0-4` `deploySafe` 上传重启；四轴联测（`stageB`）、EBB36 24V 工具头外设与热床加热仍`待实测`。
+> 注（2026-12-10 16:53 补充）：普通 PLA 头仅完成调研、社区/官方 STEP 坐标提取与离线配置，未下单、未部署、未通电；⑤ 温度 PID 和整机 PLA 出料仍待实测。
+>
+> 注（2026-12-10 16:56 同步）：下表 12-02 深度验证基于**旧 32 GB 卡**。新 V3.1.0 卡已于 `2026-12-07 17:07` 完成纯 5V 三节点 CAN 打通，于 `2026-12-08 23:00` 完成盒内 `24V` 首通电（`CB1 + M8P 5813e9584280` `ready`、`can0 ERROR-ACTIVE` `0` 错帧）与桌面 `220V NC` 急停实测，并于 `2026-12-09 20:51` 完成 `T0-3` Standalone `stageA` 首轮过筛（`D2/D4/D5/D6` + `M01–M04` PASS，`D1/D3` 异常待淘汰）；**`2026-12-10` 已进一步完成新版电控盒前墙风道降温实测 PASS（`25 s` 内 `M8P_MCU 39.52→37.34 °C`，`CB1_CPU 46.39→45.99 °C`，恢复 `deploySafe` 后降至 `39.91 °C`）、借入备用驱动 `D7` Standalone 过筛 PASS（凑齐第 5 颗好片）及本批紫板 Standalone 默认 `16` 细分实证**；四轴联测（`stageB` + `SS-5GL2`）、EBB36 24V 工具头外设与热床加热仍`待实测`。
 
 | 功能 | 状态和证据 |
 | --- | --- |
 | ① 网页控制 | **已验证**（2026-12-02）。官方 **Fluidd `v1.38.1`**（`80` 端口 `http://10.117.16.1/`，已预置 `zh-CN` 与宏分组）与 **Mainsail**（`8081` 端口）均在本机 `127.0.0.1` 返回 `HTTP/1.1 200 OK`；PC/手机同热点 Mainsail 截图已留证。**有线网口 `eth0`** 待插网线复测；Fluidd 首屏浏览器直连待 PC 连回热点后实开确认。 |
-| ② 手动控制与监控 | **部分通过（24V 盒扇/片上遥测与 `stageA` 全套驱动/电机过筛已实测）**。`24V` 下 `CB1_CPU`、`M8P_MCU` 实时温度与 `FAN0 PF7`/`FAN1 PF9` 100% 滑条控制均已实测通过；`2026-12-09` 在 Standalone `stageA` 下完成 `D1–D6` 与 `M01–M04`（含 `34 mm`）全套过筛（`D2/D4/D5/D6` 与 `M01–M04` 均顺滑旋转通过，`D1/D3` 无反应待淘汰）；`stageB` 四轴、外接 NTC/PT1000 仍`待实测`。 |
+| ② 手动控制与监控 | **部分通过（24V 盒扇/片上遥测与 Standalone 驱动/电机全套过筛已实测）**。`24V` 下 `CB1_CPU`、`M8P_MCU` 实时温度与 `FAN0 PF7`/`FAN1 PF9` 100% 滑条控制均已实测通过；`2026-12-09~10` 在 Standalone `stageA` 下完成 `D1–D7` 与 `M01–M04`（含 `34 mm`）全套过筛（`D2/D4/D5/D6` 主用 + 借入 `D7` 备用共 5 颗好片，`M01–M04` 均顺滑旋转通过，`D1/D3` 无反应待淘汰；并实证该批紫板 Standalone 默认为 `16` 细分，不支持 `PC13` UART）；`stageB` 四轴 + `SS-5GL2`、热床 NTC（室温实测 `102 kΩ` 上机复核）/PT1000 仍`待实测`。 |
 | ③ G-code 与流程调度 | **已验证（纯逻辑调度层）**。4 层零运动测试 G-code 完整通过上传/元数据 → `Start` → `Pause` → `Resume` → `Complete`（`11.12 s`）、`SET_PAUSE_AT_LAYER=2` 自动暂停 → `Cancel` 及 History DB 持久化；`RUN_DEMO_SEQUENCE` 3 步自动化宏与 `foldmix-head-detect.sh` 4 用例均通过；带真实运动/挤出作业仍`待实测`。 |
 | ④ 运动计算 | **离线仿真已验证**。真实 `klippy.py` + `STM32H723` 协议字典实测 `TR8×2` 下压 `10 mm` 精确输出 `16,000` 脉冲与对称梯形加减速曲线（巡航 `2.000 mm/s`），双 Z 同步各 `4,000` 脉冲；真机电机位移与量具复核仍`待实测`。 |
 | ⑤ 温度 PID | 待实测。未接热端/热床与温度传感器，无加热台架温度曲线。 |
-| ⑥ 温度联动与宏 | **部分通过（逻辑闭环 + 24V 风扇实体起转均已实测）**。`[delayed_gcode TEMP_FAN_WATCHDOG]` 对实时 `CB1_CPU` 自触发及 `56.0 ℃` 开 / `54.0 ℃` 关迟滞防抖扫描已通过；`2026-12-08` 实测 `FAN0/FAN1` 24V 双 `4010` 扇均正常起转无擦碰，但实测左墙位置吹不到主板（已出 `v3.2` 前墙直吹改版待验收），自动联动温控曲线仍`待实测`。 |
+| ⑥ 温度联动与宏 | **部分通过（逻辑闭环 + 新版电控盒双扇实测降温已通过）**。`[delayed_gcode TEMP_FAN_WATCHDOG]` 对实时 `CB1_CPU` 自触发及 `56.0 ℃` 开 / `54.0 ℃` 关迟滞防抖扫描已通过；`2026-12-10` 实测新版电控盒前墙直吹风道下，双 `4010` 扇（`FAN0 PF7` + `FAN1 PF9`）`25 s` 内将 `M8P_MCU` 由 `39.52 °C` 降至 `37.34 °C`、`CB1_CPU` 由 `46.39 °C` 降至 `45.99 °C`（恢复 `deploySafe` 后进一步降至 `39.91 °C`），解决旧 v3 左墙吹不到主板问题；带热载自动联动温控曲线仍`待实测`。 |
 | ⑦ 异常与急停 | **已通过软件急停 + `220V NC` 物理急停断电/恢复实测**。`POST /printer/emergency_stop`、`M112` 恢复与 `2026-12-08` 桌面黄色 `220V NC` 急停盒拍下断电（风扇掉速、电容泄放熄灭）→ 旋出恢复 `ready` 均已实测通过；折展 `SS-5GL2` 软停机联锁仍`待实测`。 |
 
 ## 资料与工具
