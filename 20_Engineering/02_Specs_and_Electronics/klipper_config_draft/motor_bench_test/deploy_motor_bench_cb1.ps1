@@ -1,25 +1,80 @@
 ﻿# Fold Mix v2.1 CB1 motor-bench deployment helper
 # Compatible with Windows PowerShell 5.1. Credentials are never stored here.
-# The script is an offline artifact until an operator explicitly runs it.
+# Supports both SSH+HTTP mode and zero-SSH Moonraker HTTP mode (-UseHttp),
+# with automatic WLAN IP binding to bypass Mihomo/Clash TUN route hijacking.
 #
 # Required first-boot order on a fresh V3.1.0 card (factory printer.cfg is
 # NOT kinematics: none):
-#   1) -Action deploySafe
-#   2) -Action backup   (refuses to keep a non-none backup)
-#   3) -Action stageA / stageB
-#   4) -Action rollback (falls back to local safe cfg if backup is missing/illegal)
+#   1) -Action deploySafe [-UseHttp]
+#   2) -Action backup   (SSH only; refuses to keep a non-none backup)
+#   3) -Action stageA / stageB [-UseHttp]
+#   4) -Action rollback [-UseHttp]
 
 [CmdletBinding()]
 param(
     [ValidateSet('deploySafe', 'backup', 'stageA', 'stageB', 'rollback', 'status')]
     [string]$Action = 'status',
-    [string]$HostIp = '10.117.16.1',
+    [string]$HostIp = '10.221.244.1',
+    [string]$BindIp = 'auto',
     [string]$User = 'biqu',
+    [switch]$UseHttp,
     [switch]$Force
 )
 
 $ErrorActionPreference = 'Stop'
+
+function Resolve-WlanBindIp {
+    param(
+        [string]$TargetHostIp,
+        [string]$RequestedBindIp
+    )
+    if ($RequestedBindIp -and $RequestedBindIp -notin @('auto', 'none')) {
+        return $RequestedBindIp
+    }
+    if ($RequestedBindIp -eq 'none') {
+        return ''
+    }
+    $parts = $TargetHostIp.Split('.')
+    if ($parts.Count -eq 4) {
+        $prefix = "$($parts[0]).$($parts[1]).$($parts[2])."
+        try {
+            $match = Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
+                Where-Object {
+                    $_.IPAddress -like "$prefix*" -and
+                    $_.IPAddress -ne $TargetHostIp -and
+                    $_.InterfaceAlias -notmatch 'Loopback|Mihomo|Clash|utun|Meta'
+                } |
+                Select-Object -First 1 -ExpandProperty IPAddress
+            if ($match) {
+                return $match
+            }
+        }
+        catch {
+            # Fallback to default routing if NetTCPIP query is unavailable
+        }
+    }
+    return ''
+}
+
+$ResolvedBindIp = Resolve-WlanBindIp -TargetHostIp $HostIp -RequestedBindIp $BindIp
 $SshOptions = @('-o', 'KexAlgorithms=curve25519-sha256')
+if ($ResolvedBindIp) {
+    $SshOptions += @('-o', "BindAddress=$ResolvedBindIp")
+}
+$DefaultKeyPath = Join-Path $env:USERPROFILE '.ssh\sustech_intel_ed25519'
+if (Test-Path -LiteralPath $DefaultKeyPath -PathType Leaf) {
+    $SshOptions += @('-i', $DefaultKeyPath)
+}
+
+$CurlNetArgs = @('--noproxy', '*')
+if ($ResolvedBindIp) {
+    $CurlNetArgs += @('--interface', $ResolvedBindIp)
+    Write-Host "Using local WLAN bind IP: $ResolvedBindIp -> $HostIp"
+}
+else {
+    Write-Host "No matching /24 WLAN interface detected for $HostIp; using default route."
+}
+
 $Target = "$User@$HostIp"
 $RemoteConfig = '~/printer_data/config/printer.cfg'
 $RemoteMacros = '~/printer_data/config/macros_motor_bench_test.cfg'
@@ -96,8 +151,9 @@ fi
 }
 
 function Invoke-Backup {
-    # Never leave an invalid primary backup in place: quarantine first so a
-    # later Accepted timestamped copy cannot be shadowed by a bad printer.cfg.
+    if ($UseHttp) {
+        throw 'Action "backup" requires SSH; re-run without -UseHttp.'
+    }
     if (Test-RemoteBackupExists) {
         if (-not (Test-RemoteFileIsKinematicsNone -RemotePath $RemoteBackup)) {
             Write-Warning 'Primary backup is not kinematics: none; quarantining before creating a new candidate.'
@@ -111,12 +167,9 @@ set -eu
 dir=~/config_backup_20261205_before_motor_test
 mkdir -p "$dir"
 if [ -e "$dir/printer.cfg" ]; then
-    # Primary already present (and should be valid after local quarantine).
     backup=$dir/printer_$(date +%Y%m%d_%H%M%S).cfg
-    promote_primary=0
 else
     backup=$dir/printer.cfg
-    promote_primary=0
 fi
 cp -p ~/printer_data/config/printer.cfg "$backup"
 printf 'Candidate backup: %s\n' "$backup"
@@ -167,12 +220,31 @@ function Confirm-BenchSafety {
 }
 
 function Get-PrinterInfo {
-    $json = & curl.exe --noproxy '*' --fail --silent --show-error "http://${HostIp}:7125/printer/info"
+    $json = & curl.exe @CurlNetArgs --fail --silent --show-error "http://${HostIp}:7125/printer/info"
     $exitCode = $LASTEXITCODE
     if ($exitCode -ne 0) {
         throw "Moonraker printer/info query failed with exit code $exitCode."
     }
     return ($json -join "`n")
+}
+
+function Upload-FileHttp {
+    param(
+        [Parameter(Mandatory = $true)][string]$LocalPath,
+        [Parameter(Mandatory = $true)][string]$RemoteFileName
+    )
+    if (-not (Test-Path -LiteralPath $LocalPath -PathType Leaf)) {
+        throw "Local upload file is missing: $LocalPath"
+    }
+    $lfTemp = Join-Path $env:TEMP ("foldmix_upload_" + $RemoteFileName)
+    $contentLf = ([System.IO.File]::ReadAllText($LocalPath, [System.Text.Encoding]::UTF8)) -replace "`r`n", "`n" -replace "`r", "`n"
+    [System.IO.File]::WriteAllText($lfTemp, $contentLf, (New-Object System.Text.UTF8Encoding $false))
+    $resp = & curl.exe @CurlNetArgs --fail --silent --show-error -X POST -F 'root=config' -F "file=@${lfTemp};filename=${RemoteFileName}" "http://${HostIp}:7125/server/files/upload"
+    $exitCode = $LASTEXITCODE
+    if ($exitCode -ne 0) {
+        throw "Moonraker HTTP upload failed for $RemoteFileName (exit code $exitCode)."
+    }
+    Write-Host ($resp -join "`n")
 }
 
 function Wait-PrinterReady {
@@ -196,7 +268,7 @@ function Wait-PrinterReady {
 }
 
 function Restart-PrinterAndWait {
-    $response = & curl.exe --noproxy '*' --fail --silent --show-error --request POST "http://${HostIp}:7125/printer/restart"
+    $response = & curl.exe @CurlNetArgs --fail --silent --show-error --request POST "http://${HostIp}:7125/printer/restart"
     $exitCode = $LASTEXITCODE
     if ($exitCode -ne 0) {
         throw "Moonraker restart failed with exit code $exitCode."
@@ -214,9 +286,14 @@ function Deploy-LocalPrinterConfig {
         throw "Local deployment file is missing: $localConfig"
     }
 
-    & scp @SshOptions $localConfig "${Target}:$RemoteConfig"
-    if ($LASTEXITCODE -ne 0) {
-        throw "Could not deploy $LocalFileName."
+    if ($UseHttp) {
+        Upload-FileHttp -LocalPath $localConfig -RemoteFileName 'printer.cfg'
+    }
+    else {
+        & scp @SshOptions $localConfig "${Target}:$RemoteConfig"
+        if ($LASTEXITCODE -ne 0) {
+            throw "Could not deploy $LocalFileName."
+        }
     }
 
     Write-Host "Deployed $LocalFileName; restarting Klipper."
@@ -227,21 +304,28 @@ function Deploy-LocalPrinterConfig {
 }
 
 function Invoke-DeploySafe {
-    Write-Host 'Deploying local printer_safe_kinematics_none.cfg (no backup step)...'
+    Write-Host 'Deploying local printer_safe_kinematics_none.cfg...'
     Confirm-BenchSafety
     $null = Deploy-LocalPrinterConfig -LocalFileName $LocalSafeConfig
 
-    Write-Host 'Verifying remote printer.cfg is kinematics: none...'
-    if (-not (Test-RemoteFileIsKinematicsNone -RemotePath $RemoteConfig)) {
-        throw 'deploySafe finished but remote printer.cfg is not kinematics: none.'
+    if (-not $UseHttp) {
+        Write-Host 'Verifying remote printer.cfg is kinematics: none...'
+        if (-not (Test-RemoteFileIsKinematicsNone -RemotePath $RemoteConfig)) {
+            throw 'deploySafe finished but remote printer.cfg is not kinematics: none.'
+        }
     }
-    Write-Host 'deploySafe OK: remote printer.cfg is kinematics: none.'
+    Write-Host 'deploySafe OK: printer_safe_kinematics_none.cfg is active (kinematics: none).'
 }
 
 function Invoke-Stage {
     param([Parameter(Mandatory = $true)][string]$StageFile)
 
-    Ensure-Backup
+    if ($UseHttp) {
+        Write-Warning '[UseHttp] Skipping SSH backup check; ensure -Action deploySafe was run first or safe backup exists.'
+    }
+    else {
+        Ensure-Backup
+    }
     Confirm-BenchSafety
 
     $localConfig = Join-Path $PSScriptRoot $StageFile
@@ -252,13 +336,19 @@ function Invoke-Stage {
         }
     }
 
-    & scp @SshOptions $localConfig "${Target}:$RemoteConfig"
-    if ($LASTEXITCODE -ne 0) {
-        throw "Could not deploy $StageFile."
+    if ($UseHttp) {
+        Upload-FileHttp -LocalPath $localMacros -RemoteFileName 'macros_motor_bench_test.cfg'
+        Upload-FileHttp -LocalPath $localConfig -RemoteFileName 'printer.cfg'
     }
-    & scp @SshOptions $localMacros "${Target}:$RemoteMacros"
-    if ($LASTEXITCODE -ne 0) {
-        throw 'Could not deploy macros_motor_bench_test.cfg.'
+    else {
+        & scp @SshOptions $localConfig "${Target}:$RemoteConfig"
+        if ($LASTEXITCODE -ne 0) {
+            throw "Could not deploy $StageFile."
+        }
+        & scp @SshOptions $localMacros "${Target}:$RemoteMacros"
+        if ($LASTEXITCODE -ne 0) {
+            throw 'Could not deploy macros_motor_bench_test.cfg.'
+        }
     }
 
     Write-Host "Deployed $StageFile; restarting Klipper."
@@ -268,42 +358,53 @@ function Invoke-Stage {
 }
 
 function Invoke-Rollback {
-    if (Test-ValidRemoteBackup) {
-        Write-Warning 'Restoring the backed-up kinematics: none configuration.'
-        $remoteCommand = @'
+    if (-not $UseHttp) {
+        if (Test-ValidRemoteBackup) {
+            Write-Warning 'Restoring the backed-up kinematics: none configuration.'
+            $remoteCommand = @'
 set -eu
 grep -Eq '^[[:space:]]*kinematics:[[:space:]]*none([[:space:]]*(#.*)?)?$' ~/config_backup_20261205_before_motor_test/printer.cfg
 cp -p ~/config_backup_20261205_before_motor_test/printer.cfg ~/printer_data/config/printer.cfg
 sha256sum ~/printer_data/config/printer.cfg
 '@
-        $exitCode = Invoke-RemoteBash -Script $remoteCommand
-        if ($exitCode -ne 0) {
-            throw "Rollback copy failed or backup lost kinematics: none during restore; exit code $exitCode."
+            $exitCode = Invoke-RemoteBash -Script $remoteCommand
+            if ($exitCode -ne 0) {
+                throw "Rollback copy failed or backup lost kinematics: none during restore; exit code $exitCode."
+            }
+            $info = Restart-PrinterAndWait
+            Write-Host 'Rollback complete from valid backup; Moonraker reports state ready:'
+            Write-Host $info
+            return
         }
-        $info = Restart-PrinterAndWait
-        Write-Host 'Rollback complete from valid backup; Moonraker reports state ready:'
-        Write-Host $info
-        return
-    }
 
-    if (Test-RemoteBackupExists) {
-        Write-Warning 'Remote backup exists but is not kinematics: none; quarantining and falling back to local safe cfg.'
-        Quarantine-InvalidRemoteBackup
+        if (Test-RemoteBackupExists) {
+            Write-Warning 'Remote backup exists but is not kinematics: none; quarantining and falling back to local safe cfg.'
+            Quarantine-InvalidRemoteBackup
+        }
+        else {
+            Write-Warning 'Valid remote backup is missing; falling back to local printer_safe_kinematics_none.cfg.'
+        }
     }
     else {
-        Write-Warning 'Valid remote backup is missing; falling back to local printer_safe_kinematics_none.cfg.'
+        Write-Warning '[UseHttp] Deploying local printer_safe_kinematics_none.cfg via Moonraker HTTP.'
     }
 
     $null = Deploy-LocalPrinterConfig -LocalFileName $LocalSafeConfig
-    if (-not (Test-RemoteFileIsKinematicsNone -RemotePath $RemoteConfig)) {
-        throw 'Rollback fallback deployed safe cfg but remote printer.cfg is still not kinematics: none.'
+    if (-not $UseHttp) {
+        if (-not (Test-RemoteFileIsKinematicsNone -RemotePath $RemoteConfig)) {
+            throw 'Rollback fallback deployed safe cfg but remote printer.cfg is still not kinematics: none.'
+        }
     }
-    Write-Host 'Rollback fallback complete: local safe cfg is now active (kinematics: none).'
+    Write-Host 'Rollback complete: local safe cfg is now active (kinematics: none).'
 }
 
 function Show-Status {
     Write-Host 'Moonraker printer/info:'
     Write-Host (Get-PrinterInfo)
+    if ($UseHttp) {
+        Write-Host '[UseHttp] Skipping SSH printer.cfg inspection and backup check.'
+        return
+    }
     Write-Host 'Current printer.cfg first line and kinematics:'
     $remoteCommand = @'
 printf 'First line: '

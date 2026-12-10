@@ -1,7 +1,7 @@
 # Fold Mix R4.0 + Electrics Box v3 Klipper Configuration Drafts (`klipper_config_draft`)
 
-> Updated: 2026-12-07  
-> Status: **OFFLINE DRAFT — NOT ACTIVE ON CB1** (CB1 completed `deploySafe → status → backup` on `2026-12-06 21:18` and remains `ready` on safe `kinematics: none` until Phase 1–3 bench verification passes)
+> Updated: 2026-12-10  
+> Status: **OFFLINE DRAFT — NOT ACTIVE ON CB1** (CB1 holds `printer_safe_kinematics_none.cfg` from `2026-12-09 20:51` `deploySafe`; `T0-3` screening passed `D2/D4/D5/D6` + `M01–M04` under Standalone mode)
 
 This directory holds the modular Klipper configuration skeleton, pin-verified Manta M8P V2.0 R4.0 draft, toolhead profiles, macros, and `foldmix-head-detect` CAN UUID auto-switching service prototype.
 
@@ -11,7 +11,9 @@ This directory holds the modular Klipper configuration skeleton, pin-verified Ma
 - `printer_bench_draft.cfg` — Legacy R2.9 host skeleton kept for reference (`[z_tilt]` / `K1` interlock template; superseded by `printer_r4_draft.cfg`).
 - `toolheads/toolhead_none.cfg` — Safe unloaded / no-toolhead profile (also deployed in read-only form on CB1).
 - `toolheads/toolhead_pla_draft.cfg` — PLA verification head (`EBB36 CAN V1.2`, single hotend, `ADXL345`, `Y_offset = -12 mm`).
-- `toolheads/toolhead_wax_draft.cfg` — Wax piston extruder head (`EBB36 CAN V1.2`, single-zone `24V 30W` heater on `HE0` + Bambu A1 `Generic 3950` on `TH0`, `65 °C` operating / `75 °C` hard cap, `2 mm` T8 leadscrew, onboard `TMC2209`, plunger NC home switch on `^EBBCan:PB6`, `4010` fan on `FAN2` `EBBCan:PA1`, `PA = 0`, legacy `Y_offset = -39 mm` pending R4.0 `H-14` measurement).
+- `toolheads/toolhead_sprite_pro_m8p_draft.cfg` — **Offline draft only**: Creality Sprite Pro full upgrade kit directly on Manta M8P V2.0 (`Motor5 PG13/PG12/!PG15/PG14`, `HE0=PA0`, `TH0=PB0`, hotend fan `FAN2=PF6`, part fan `FAN3=PF8` with `VF2/VF3` jumpered horizontally to `VIN 24V`; `rotation_distance: 7.531` without `gear_ratio` to avoid 3.5x over-extrusion; `[tmc2209 extruder]` commented by default for Standalone `D7` compatibility, or `run_current: 0.600` when a UART-capable fifth driver is fitted). Never activate for a 24P-only OEM head or before full-kit and pinout verification; arrange an owned fifth driver before returning `D7`.
+- `toolheads/toolhead_wax_draft.cfg` — Wax piston extruder head (`EBB36 CAN V1.2`, single-zone `24V 30W` heater on `HE0` + Bambu A1 `Generic 3950` on `TH0`, `65 °C` operating / `75 °C` hard cap, `[verify_heater extruder]` `check_gain_time: 20`, `[gcode_macro M140/M190]` wax-mode bed lock, `2 mm` T8 leadscrew, onboard `TMC2209`, plunger NC home switch on `^EBBCan:PB6`, `4010` fan on `FAN2` `EBBCan:PA1`, `PA = 0`, legacy `Y_offset = -39 mm` pending R4.0 `H-14` measurement).
+- `2026-12-10_蜡头GH与Python_Gcode接口合同_R4.0.md` — One-page cross-group (`Group 11 × Group 8 × Algorithm`) relative-extrusion (`M83`) G-code & macro contract (unit mapping, `PRINT` head/tail skeleton, `65 °C` / `verify_heater` / `PB6` safety boundaries).
 - `macros_fold_calib_draft.cfg` — R4.0 `FOLD_UNFOLD_CALIBRATE` (`G28` dual-Z upper-endstop homing → `SKEW_PROFILE LOAD=hinge_yz_baseline`; `Z_TILT_ADJUST` retired).
 - `macros_wax_extrusion_draft.cfg` — Wax piston preload, travel depressurize/recover, stop-relief, and parameterized `PLUNGE_MM` plunge macro (`WAX_PRIME_PRELOAD`, `WAX_TRAVEL_DEPRESSURIZE`, `WAX_TRAVEL_RECOVER`, `WAX_STOP_RELIEF`, `PLUNGE_MM`).
 - `macros_temp_fan_linkage_draft.cfg` — Automated temperature-to-fan linkage (`> 56.0 °C` ON / `<= 54.0 °C` OFF with `2.0 °C` hysteresis watchdog + `[temperature_fan]` native option).
@@ -21,9 +23,9 @@ This directory holds the modular Klipper configuration skeleton, pin-verified Ma
   - `m8p_v20_wiring_ref/` — Official BTT Manta M8P V2.0 interface, pinout, VBB/UART/DIAG jumper reference diagrams (5 `.webp` files).
   - `printer_safe_kinematics_none.cfg` — Minimal safe `kinematics: none` baseline config (`deploySafe` target; includes `CB1_CPU`/`M8P_MCU` sensors and dual `4010` enclosure fans `PF7`/`PF9`).
   - `printer_bench_stageA_single_x.cfg` — Stage A single-motor check (`kinematics: none` + `[manual_stepper test_m1]` on Motor1 + dual `4010` enclosure fans `PF7`/`PF9`).
-  - `printer_bench_stageB_4axis.cfg` — Stage B four-axis & endstop check (`Motor1~Motor4`, dual `4010` enclosure fans `PF7`/`PF9`, `G28` forbidden on desk).
+  - `printer_bench_stageB_4axis.cfg` — Stage B four-axis & endstop check (`Motor1~Motor4`, Standalone 16-microstep mode for purple `TMC2209-LA`, dual `4010` enclosure fans `PF7`/`PF9`, `G28` forbidden on desk).
   - `macros_motor_bench_test.cfg` — ASCII-only clamped test macros (`BENCH_A_*`, `BENCH_B_*`, `BENCH_ENDSTOPS`, `BENCH_OFF`, `BENCH_FANS_ON`, `BENCH_FANS_OFF`).
-  - `deploy_motor_bench_cb1.ps1` — PowerShell 5.1 `deploySafe` / `backup` / `stageA` / `stageB` / `rollback` / `status` helper for CB1.
+  - `deploy_motor_bench_cb1.ps1` — PowerShell 5.1 `deploySafe` / `backup` / `stageA` / `stageB` / `rollback` / `status` helper with auto WLAN `BindIp` (Mihomo TUN bypass) and zero-SSH `-UseHttp` Moonraker mode.
   - `tonight_motor_test_checklist.md` — Morning T0/T1 bench test recording framework (pre-filled 12-06/12-07 verified baselines, cold gates, fan check, 6×TMC2209 screening, endstops, R4.0 alignment).
 - `wax_heater_bench_test/` — Group 8 time-sliced zero-SSH HTTP wax heater bench pack (2026-12-07, `kinematics: none`, zero steppers):
   - `HANDOFF_第8组蜡头加热台架测试_Agent交接单.md` — Step-by-step operational handoff & 24V safety gates for Group 8's laptop/agent.
