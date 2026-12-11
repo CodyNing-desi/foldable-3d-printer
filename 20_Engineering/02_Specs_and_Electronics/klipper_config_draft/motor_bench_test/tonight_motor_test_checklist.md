@@ -92,14 +92,16 @@
 
 ## 4. `T1` 到货补齐预留框架（`34 mm` 电机 + `stageB` 四轴 + `SS-5GL2` + 蜡头返场）
 
-### 4.1 `stageB` 四轴联测与 `34 mm` 电机补筛（配置：`printer_bench_stageB_4axis.cfg` · **已改为 Standalone 16 细分口径：拔 `Motor1~4` 下方 `4×3` 跳线帽、跳过 `BENCH_B_TMC_ALL`；已内置 `G28` 硬拦截，首次 `BENCH_B_MOVE` 前一手悬停急停 `[ ]`**）
+### 4.1 `stageB` 四轴联测与 `34 mm` 电机补筛（配置：`printer_bench_stageB_4axis.cfg` · **已改为 Standalone 16 细分口径：拔 `Motor1~4` 下方 `4×3` 跳线帽、跳过 `BENCH_B_TMC_ALL`；已内置 `G28` 硬拦截，首次 `BENCH_B_MOVE` 前一手悬停急停 `[x]`**）
+
+> **2026-12-11 00:05 实测完成**：四轴（`stepper_x/y/z/z1`）在 Standalone 16 细分下 `BENCH_B_BUZZ` 与正反 `BENCH_B_MOVE`（X/Y `±20 mm`、Z/Z1 `±8 mm`）全部顺滑通过（双盒扇降温下 `CB1_CPU 38.70 °C`、`M8P_MCU 33.03 °C`）；本轮未接 4 路 `SS-5GL2`（`BENCH_ENDSTOPS` 悬空上拉全为 `1`）。**轴位固定原则**：**`34 mm` 电机（`M04`）固定配 `Motor2 / Y` 轴**；**3 台 `23 mm` 薄款电机（`M01–M03`）固定配 `Motor1 / X`、`Motor3 / 左 Z`、`Motor4 / 右 Z`**（长通电前 `23 mm` 对应驱动 `Vref` 调至 `0.56–0.60 V`）。
 
 | 槽位 / 轮换项 | 选定驱动 (`D?`) | 电机序号 | `BENCH_B_TMC_ALL` | `BENCH_B_BUZZ` | `BENCH_B_MOVE` 方向/温升 | 结论 |
 |---|---|---|---|---|---|---|
-| `Motor1` / `X` |  |  |  |  |  |  |
-| `Motor2` / `Y` (`34 mm`) |  | `M04` |  |  |  |  |
-| `Motor3` / `左 Z` |  |  |  |  |  |  |
-| `Motor4` / `右 Z` |  |  |  |  |  |  |
+| `Motor1` / `X` | `D2` | `23 mm` (`M01`等) | 跳过（Standalone） | 顺滑抖动 | `±20 mm` 顺滑 | **PASS** |
+| `Motor2` / `Y` (`34 mm`) | `D4`（主用） | `M04`（`34 mm`） | 跳过（Standalone） | 顺滑抖动 | `±20 mm` 顺滑 | **PASS（固定 Y）** |
+| `Motor3` / `左 Z` | `D5`（主用） | `23 mm` | 跳过（Standalone） | 顺滑抖动 | `±8 mm` 顺滑 | **PASS** |
+| `Motor4` / `右 Z` | `D6`（主用） | `23 mm` | 跳过（Standalone） | 顺滑抖动 | `±8 mm` 顺滑 | **PASS** |
 
 ### 4.2 四路 `SS-5GL2` 限位快测（仅执行 `BENCH_ENDSTOPS` / `QUERY_ENDSTOPS`，**严禁 `G28`**）
 
