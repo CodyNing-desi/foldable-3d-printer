@@ -1,6 +1,6 @@
 # FoldMix 项目接续交接单（HANDOFF）
 
-更新于 2026-12-10 18:20（新加坡时间）。供下一次会话或协作者从当前断点无缝接手。
+更新于 2026-12-11 00:08（新加坡时间）。供下一次会话或协作者从当前断点无缝接手。
 
 **2026-12-08 傍晚补充 + 当晚修订（传感/闭环口径）**：近期按**蜡头-only**；位置大闭环（计米轮 / G354 / IMU 积位移）先从主叙事拿掉。**当晚修订**：时间限制解除，但最多加**一款**传感器且**不改 R4.0 机械建模**；**撤回**白天「直线磁尺」作默认下一跳（要贴轨/读头支架 = 改建模）；对齐**拓竹 A1** 叙事——开环步进 + 限位找平 + 温度 PID + ADXL 扫振就是正路；G354 不是 ADXL 的必要升级；电机已核：**仅蜡头活塞 `42BL343.0-22.5APro` 带磁柱**，可选配匹配磁编读头做推蜡只读对照（不挡联调、不给 XYZ 闭环），主机 X/Z/Y 电机无磁柱。开工对照见 [`20_Engineering/02_Specs_and_Electronics/2026-12-08_蜡头ADXL与闭环对齐_HANDOFF.md`](20_Engineering/02_Specs_and_Electronics/2026-12-08_蜡头ADXL与闭环对齐_HANDOFF.md)（[云盘 Doc](https://docs.google.com/document/d/1czHYn9vJ7XTgnHe0_qEdShRRuNoj7Wt0BdcCbBOFE3Q/edit)）。
 
@@ -18,6 +18,29 @@
 ---
 
 ## 当前工程断点：CB1 V2.2 + Manta M8P V2.0 首次装机
+
+**2026-12-11 00:08 `stageB` 四轴联测全 PASS & 已切回 `deploySafe`（轴位已限定、4 路限位待接）**
+1. **`stageB` 四轴联测全部 PASS**：已拔除 `Motor1~4` 全部 `4×3 UART` 跳线帽并装齐 4 颗主用 `TMC2209`（`D2/D4/D5/D6`）与 4 台电机，部署 [`printer_bench_stageB_4axis.cfg`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/motor_bench_test/printer_bench_stageB_4axis.cfg)（Standalone 16 细分）后依次完成 `stepper_x`（`±20 mm`）、`stepper_y`（`±20 mm`）、`stepper_z`（`±8 mm`）、`stepper_z1`（`±8 mm`）的 `BENCH_B_BUZZ` 与正反 `BENCH_B_MOVE` + `BENCH_OFF`，用户确认**四轴全部顺滑无异常**；双盒扇全程降温后 `CB1_CPU 38.70 °C`、`M8P_MCU 33.03 °C`。
+2. **轴位固定口径与待办**：**`34 mm` 电机（`M04`）固定分配给 `Motor2 / Y` 轴**；**3 台 `23 mm` 薄款电机（`M01–M03`）分配给 `Motor1 / X`、`Motor3 / 左 Z`、`Motor4 / 右 Z`**（`T1` 正式长通电前须为 `23 mm` 驱动统一调降 `Vref` 至 `0.56–0.60 V` 并贴死轴位标签）。本轮未接 4 路 `SS-5GL2`（`BENCH_ENDSTOPS` 悬空上拉全为 `1`），已同步回填 [`tonight_motor_test_checklist.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/motor_bench_test/tonight_motor_test_checklist.md)；远端 CB1 已切回 `deploySafe`（`kinematics: none`）。
+
+**2026-12-10 23:50 新版电控盒内 `Motor1 + D2` Standalone 16 细分 `stageA` 实测 PASS & D 盘遗留文件整合收口**
+1. **`Motor1 + D2` 实测 PASS**：已将 [`printer_bench_stageA_single_x.cfg`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/motor_bench_test/printer_bench_stageA_single_x.cfg) 同步更新为 Standalone `16` 细分（注释 `[tmc2209 manual_stepper test_m1]`，通过 `configparser`/纯 LF/无 BOM 校验）；拔除 `Motor1` 下方 `4×3 UART` 跳线帽并装回主用 `D2` 后，经 `10.117.16.1`（`-UseHttp -Force`）部署 `stageA` 并实测 `BENCH_FANS_ON` + `BENCH_A_BUZZ`（有抖动）+ `BENCH_A_SPIN DIST=40 SPEED=10`（顺滑正反旋转约 `360°` 并回位）+ `BENCH_A_OFF`，双 `4010` 盒扇降温下 `CB1_CPU` 由 `44.77 °C` 降至 `42.51 °C`、`M8P_MCU` 由 `36.70 °C` 降至 `33.62 °C`。**当前硬件与设备状态**：CB1 暂处 `stageA`（`Motor1` 已 `ENABLE=0` 释放，双盒扇开启），`Motor1` 已拔 `4×3` 帽并插有 `D2`，`Motor2~4` 仍预插 `4×3 UART` 帽；**进 `stageB` 或收工前须先执行 `-Action deploySafe` 并全机断电**。
+2. **D 盘遗留文件统一收拢完成（仅本机 D 盘整理，云盘零改动）**：已将 D 盘各处历史遗留与课件统一归拢至 `D:\我奇妙的大学生涯\大三\智能场景创新设计\FoldMix_Legacy_Archive\`（1,122 文件 / `3,397.48 MB`，含 `INDEX.md`），原路径副本及两个 8.66 GB 早期 Git 克隆已送入 Windows 回收站，并在课程目录建立与本仓对齐的 `README.md` / `HANDOFF.md`（标注本地差异与“优先用 G 盘、禁止整仓拉取”边界）。
+
+**2026-12-10 20:00 Sprite Pro 商品页复核收敛（仅核实页面证据 · 未下单）**
+1. **无需再问项已核明**：当前 ¥288 商品页的 `300℃金属款` 宣传图直接写明 `54×50×64.3 mm`、`288 g` 与双风扇，官方手册另有 `0.4 mm` 喷嘴资料，不再重复询问。
+2. **当前链接只能按 24P 单头候选处理**：标题为 `Ender-3S1/pro/Plus 精灵挤出机`，5 张宣传图只展示打印头，未展示原装安装背板、包装清单、主板端分立接头或顺丰交期；`2026-12-03` 近期评价提到接头变化及另买背板。故不能据此认定完整升级套件，背板或分立线束任一项不能确认就不拍。
+3. **已补写报告并收敛为 3 条客服问题**：① 是否含原装安装背板/转接板，拍包装清单与实物；② 是单根 24P 排线还是主板端 E 电机/HEAT±/NTC/双扇各自独立接头，拍两端、标签、端子型号及线长；③ 今天能否国内仓顺丰于 12 月 12 日前送达广州番禺小谷围并提供时效截图/运单号。详见 [`2026-12-10_24V普通PLA打印头选型与机电衔接.md`](20_Engineering/02_Specs_and_Electronics/2026-12-10_24V普通PLA打印头选型与机电衔接.md) 第 8 节。未下单、未部署、未通电。
+
+**2026-12-10 19:35 今晚团队讨论用《加装 24V PLA 正常头决策简报》视频与离线交互页交付（仅云盘本地 · 暂未推 GitHub）**
+1. **双格式交付落盘**：已于 [`30_Deliverables/02_课堂汇报与演示/2026-12-10_FoldMix_加装PLA正常头决策简报/`](30_Deliverables/02_课堂汇报与演示/2026-12-10_FoldMix_加装PLA正常头决策简报/README.md) 交付 6 幕 Studio 风格简报（委托本机 `kimi-code/k3.1-pro` 经两轮渲染并在主控逐帧审校第 3/4/5 幕 SVG 与文本边距后合入）：
+   - **MP4 视频**（[`2026-12-10_FoldMix_加装PLA正常头决策简报.mp4`](30_Deliverables/02_课堂汇报与演示/2026-12-10_FoldMix_加装PLA正常头决策简报/2026-12-10_FoldMix_加装PLA正常头决策简报.mp4)）：`9,451,484 B`（`9.01 MiB`），`1920×1080` H.264 High、`24 fps`、`193.944 s`（`03:13.9`），含 `edge_tts` 中文旁白（`zh-CN-YunxiNeural`、`24 kHz` AAC 单声道）与同步字幕；
+   - **离线单文件交互页面**（[`2026-12-10_FoldMix_加装PLA正常头决策简报.html`](30_Deliverables/02_课堂汇报与演示/2026-12-10_FoldMix_加装PLA正常头决策简报/2026-12-10_FoldMix_加装PLA正常头决策简报.html)）：`7,838,824 B`（`7.48 MiB`），内嵌 3 张实机 CAD 渲染图与配音，支持播放/暂停、1–6 幕跳转与第 3 幕「`4 mm` 干涉态 / `t≥8 mm` 避墙态」切换。
+2. **证据边界未变**：简报内 `A1–A5` 机械基准、`31×31 mm` 孔距实测复核及 Sprite Pro 客服实图/交期确认仍保留为“待量数/待核实”，不替代实机装配与电气/热安全验证；项目工作区其余文件在制作过程中 0 误改。
+
+**2026-12-10 18:25 GitHub 镜像同步已合入 `main`（[PR #20](https://github.com/CodyNing-desi/foldable-3d-printer/pull/20) 已合并 · 分支保留）**
+1. **同步范围与 CI 校验**：通过 [`sync_foldmix_to_repo.ps1`](40_Releases/01_GitHub_Sync/sync_foldmix_to_repo.ps1) 将 `12-10` 最新工程进展（12 个文件：`2026-12-10_24V普通PLA打印头选型与机电衔接.md`、`toolhead_sprite_pro_m8p_draft.cfg`、`2026-12-10_蜡头GH与Python_Gcode接口合同_R4.0.md`、`D7`/新盒风道实测记录、接线纠偏与 `HANDOFF.md` 等）推至独立分支 `sync/fold-mix-20261210-pla-head-and-bench`（提交 `81476c2`），未触碰任何受保护路径，`repo-hygiene` CI 实跑 PASS（`0 error(s)`）。
+2. **PR 合并与本地仓库状态**：[PR #20](https://github.com/CodyNing-desi/foldable-3d-printer/pull/20) 已合入 `main`（合并提交 `5afaa360636ecc1f4d29fd6b284679bfe05ee9b3`，原分支保留）；本地 [`foldable-3d-printer-repo/`](40_Releases/02_Git_Repos/foldable-3d-printer-repo/) 已切回并快进至干净 `main...origin/main`。
 
 **2026-12-10 18:20 24V 普通 PLA 打印头选型复核修正 & M8P 直连离线数据包收口（仅调研/离线配置 · 未下单、未部署、未通电）**
 1. **候选与交期核验完成**：条件式首推 `Creality Sprite Pro 完整升级套件`（`54×50×64.3 mm / 288 g / 24V 40W / 0.4 mm / 双风扇 / 1.3 m 分立主板端子`）；备选 `BIQU H2 V2S Lite Revo`（`175 g / 60W`，须发前换 0.4 Revo 并补吹料扇）和星原嘉 `SB热端总成（龙头热端）`（`¥699.99`，页面预计后天达，但整重/功率/孔距/端子均待核实）。普通 `H2 V2S Revo` 未见国内次日达证据，不列本轮下单；未找到可证明预装 EBB36/SB2209 且次日达的 Voron 成品头。完整对比与 5 条客服话术见 [`2026-12-10_24V普通PLA打印头选型与机电衔接.md`](20_Engineering/02_Specs_and_Electronics/2026-12-10_24V普通PLA打印头选型与机电衔接.md)（已于 `18:20` 完成隐私地名脱敏）。
