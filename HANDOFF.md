@@ -1,6 +1,6 @@
 # FoldMix 项目接续交接单（HANDOFF）
 
-更新于 2026-12-11 00:08（新加坡时间）。供下一次会话或协作者从当前断点无缝接手。
+更新于 2026-12-12 21:15（新加坡时间）。供下一次会话或协作者从当前断点无缝接手。
 
 **2026-12-08 傍晚补充 + 当晚修订（传感/闭环口径）**：近期按**蜡头-only**；位置大闭环（计米轮 / G354 / IMU 积位移）先从主叙事拿掉。**当晚修订**：时间限制解除，但最多加**一款**传感器且**不改 R4.0 机械建模**；**撤回**白天「直线磁尺」作默认下一跳（要贴轨/读头支架 = 改建模）；对齐**拓竹 A1** 叙事——开环步进 + 限位找平 + 温度 PID + ADXL 扫振就是正路；G354 不是 ADXL 的必要升级；电机已核：**仅蜡头活塞 `42BL343.0-22.5APro` 带磁柱**，可选配匹配磁编读头做推蜡只读对照（不挡联调、不给 XYZ 闭环），主机 X/Z/Y 电机无磁柱。开工对照见 [`20_Engineering/02_Specs_and_Electronics/2026-12-08_蜡头ADXL与闭环对齐_HANDOFF.md`](20_Engineering/02_Specs_and_Electronics/2026-12-08_蜡头ADXL与闭环对齐_HANDOFF.md)（[云盘 Doc](https://docs.google.com/document/d/1czHYn9vJ7XTgnHe0_qEdShRRuNoj7Wt0BdcCbBOFE3Q/edit)）。
 
@@ -19,9 +19,31 @@
 
 ## 当前工程断点：CB1 V2.2 + Manta M8P V2.0 首次装机
 
+**2026-12-12 21:15 `E:\system.cfg` 已切换至 `你宁导开的网` & 升级《人类+AI Agent 实测总表》（未接电、未剪线、待冷测）**
+1. **CB1 启动卡 Wi-Fi 已更新并备份**：用户重新插卡后，已将 `E:\system.cfg` 备份至 `E:\system.cfg.bak_20261212`，并改写 `WIFI_SSID='你宁导开的网'` 与对应密钥（UTF-8 无 BOM、纯 LF，密钥未落入工作区；已核实该热点为 2.4 GHz 信道 1），可立即安全弹出插回 `CB1` 上电。
+2. **明确不补买 24P 转接小板与排线**：用户拍板留用已到货的 `Ender-3 S1` 替换裸头（`BJ42D09-20V02`），冷阻验证通过后利用库存 `20AWG`/`22AWG`/`24AWG` 线材自行延长 5 根短线直连 `M8P`（[`2026-12-03_全项目已采购与现货总台账.md`](20_Engineering/04_Procurement/2026-12-03_全项目已采购与现货总台账.md) 已将 `Sprite 24P 转接小板与 1.3 m 原装排线` 列入第 5 节“明确砍掉不买项”）。
+3. **已升级《机械与电控实测任务总表》为“人类零基础 + AI Agent 自动验算”双用指导书，并修正 `Vref` 口径**：重写 [`2026-12-12_机械与电控实测任务总表_SpritePro与主机.md`](20_Engineering/02_Specs_and_Electronics/2026-12-12_机械与电控实测任务总表_SpritePro与主机.md)，补全 ASCII 实拍朝向/统一原点 `O`、卡尺“同侧边缘法”、`M1-A~D`（含灰体/黑电机台阶差 `ΔY_motor`、电机孔相对位置 `W_mot/DX_gap/DZ_mot` 与牙深）、`M2–M4`、`A1–A5` 最低安全位判据与转接板 3 条硬规则、`E1–E5` 零基础万用表测 5 根短线步骤，以及**第 4 节《给协作组 AI Agent 的引导与自动验算协议》**（分 3 批引导、自动核对 `ΔZ` 自洽/12V 防呆/2 对线圈/Z 导程并按 YAML 模板回填）；同时锁定 **`Vref` 省事口径——台架短测及 `Y` 轴先不调，整机连打 10 分钟实摸 `>60–65 °C` 再断电微调 `1/8` 圈**。
+4. **给机械组 / 协作组 AI Agent 的直达入口（读仓库后照此带人测）**：
+   - 请直接读取 [`20_Engineering/02_Specs_and_Electronics/2026-12-12_机械与电控实测任务总表_SpritePro与主机.md`](20_Engineering/02_Specs_and_Electronics/2026-12-12_机械与电控实测任务总表_SpritePro与主机.md)，严格按该文档第 4 节分 3 批（`M1–M4` 裸头 → `A1–A5` 主机 → `E1–E5` 万用表冷测）逐批引导现场同学测完并执行自动验算门禁，最后输出 YAML 汇总块。
+   - **四项禁止事项**：① 严禁套用社区 `31×31 mm` 背板孔距（实物为 S1 替换裸头无背板）；② 严禁网购 `1.25 mm` 母母对插线；③ 严禁拿 `2.54 mm` 杜邦公针硬捅 4 个微型插头；④ 今晚不上电测主控、不剪线、不调 `Vref`。
+
+**2026-12-12 20:35 `Sprite Pro` 实物核验为 `Ender-3 S1` 替换裸头 & 离线直连 M8P 台架包落盘（前序断点 · 未接电）**
+1. **实物到货形态核实（与 ¥288 链接一致，非升级套件）**：根据用户实拍 4 图，到货件为 **`Ender-3 S1 / Pro / Plus` 原厂替换裸头**（电机印字 `BJ42D09-20V02`、全金属喉管、双风扇齐备），**不含**背面 24P 转接小板、原装钢背板与 `1.3 m` 排线，5 根出线均为 `6–10 cm` 短线（大红 2P 加热棒 + 小红 `MX1.25` 2P 热敏 + 3 枚白 `MX1.25` 电机/双扇插头）。追查确认创想三维官网完整升级套件为面向 `Ender-3 / Pro / V2 / Max` 的独立 SKU（`4001020036` / `4001020042`），卖家未发错、原链接即此形态；已同步更新 [`2026-12-03_全项目已采购与现货总台账.md`](20_Engineering/04_Procurement/2026-12-03_全项目已采购与现货总台账.md) 与 [`sprite_pro_bench_test_record.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/sprite_pro_bench_test_record.md) 第零节（明确禁止拿 `2.54 mm` 杜邦公针硬捅 `1.25 mm` `MX1.25` 插头，并提醒机械组直接量裸头灰色机身 4×M3 + 电机 2×M3 孔位）。
+2. **CB1 启动卡（`E:\system.cfg`）状态**：`E:\` 已由用户拔出未挂载，故卡内 `system.cfg` 仍保留 `WIFI_SSID="realme GT5 Pro"`；若改用本机所连 `你宁导开的网`（已核实为 2.4 GHz 信道 1）测试，须重插 SD 卡后再改写 `system.cfg`。
+3. **离线 Sprite Pro 台架测试包落地**：已新建 [`sprite_pro_bench_test/`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/sprite_pro_bench_test_record.md)（含 [`printer_bench_sprite_pro.cfg`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/printer_bench_sprite_pro.cfg)、[`deploy_sprite_pro_bench_http.ps1`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/deploy_sprite_pro_bench_http.ps1) 与 [`sprite_pro_bench_test_record.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/sprite_pro_bench_test_record.md)），锁死 `kinematics: none` 零 XYZ 运动，已通过 Python `configparser`（24 节、无 BOM、纯 LF、全 ASCII 提示）与 PowerShell 5.1 AST 校验。
+4. **下一步**：① 确认 SD 卡插回电脑改 `你宁导开的网` 或直接用 `realme GT5 Pro` 联机跑 `status`；② 先做**不剪线冷测**（万用表细表笔轻触侧面金属窗测 `HE0 12–16 Ω`、`TH0 80–125 kΩ`、`Motor5` 线圈导通，若有 `MX1.25` 钩夹可先单接 `3.3V` `TH0` 看温升，无可靠绝缘固定不手捏通 `24V`）；③ 测通后用户再拍板是**剪线/焊延长线留用**还是**退换 SKU `4001020036`/`4001020042` 完整升级套件或单补 24P 小板配件包**。
+
+**2026-12-11 14:42 `Creality Sprite Pro` 完整升级套件已下单同步台账 & 参数化 PETG 转接板工程落盘（纯离线 CAD/台账 · 未收货、未打印、未推 GitHub）**
+1. **采购台账与隐私清理**：用户确认已下单 **`Creality Sprite Pro` 完整升级套件**（24V 40W / 0.4 mm / 双风扇 / 1.3 m 分立线束），已补录 [`2026-12-03_全项目已采购与现货总台账.md`](20_Engineering/04_Procurement/2026-12-03_全项目已采购与现货总台账.md)（到货须验原装背板、分立端子与 `24V` 铭牌）；同时已清除昨晚 `20:00` 回流至 [`2026-12-10_24V普通PLA打印头选型与机电衔接.md`](20_Engineering/02_Specs_and_Electronics/2026-12-10_24V普通PLA打印头选型与机电衔接.md) 与本文件第 3 节的具体街道地名。
+2. **Sprite Pro → `06` 参数化转接板工程落盘**：委托本机 `kimi-code/k3.1-pro` 基于实测 [`06_X滑车一体快换背板.stl`](20_Engineering/03_CAD_Models/03_主机R4.0改_路线1与免烙铁V3/01_最终打印件_STL/06_X滑车一体快换背板.stl) 非对称孔阵（`±17.0, -20.0/+24.0`，槽内净宽 `52.5 mm`，侧墙 `7.2 mm`）构建并落地至 [`20_Engineering/03_CAD_Models/04_PLA打印头_SpritePro转接板_参数化/`](20_Engineering/03_CAD_Models/04_PLA打印头_SpritePro转接板_参数化/README.md)（含 [`generate_sprite_pro_adapter.py`](20_Engineering/03_CAD_Models/04_PLA打印头_SpritePro转接板_参数化/generate_sprite_pro_adapter.py)、[`06A_SpritePro_06槽试配卡规_5min.stl`](20_Engineering/03_CAD_Models/04_PLA打印头_SpritePro转接板_参数化/06A_SpritePro_06槽试配卡规_5min.stl)、[`06B_SpritePro_台阶下挂转接板_H25占位版.stl`](20_Engineering/03_CAD_Models/04_PLA打印头_SpritePro转接板_参数化/06B_SpritePro_台阶下挂转接板_H25占位版.stl)、[`audit_views.png`](20_Engineering/03_CAD_Models/04_PLA打印头_SpritePro转接板_参数化/audit_views.png) 与 [`audit_report.json`](20_Engineering/03_CAD_Models/04_PLA打印头_SpritePro转接板_参数化/audit_report.json)）。
+3. **关键几何实证与孔距禁区发现**：
+   - 脚本实证原设占位 `H=35.0 mm` 时 `06` 下排孔（`±17, +24`）与 Sprite 上排孔（`±15.5, +21.5`）中心距仅 `2.915 mm`，沉头壁厚为 `-3.48 mm` 会直接打穿；已写入硬壁厚门禁（`H ∈ (29.24, 45.77) mm` 拒绝出板），合法安全下挂区间为 **`H ∈ [14.77, 29.24] mm`** 或 **`H ≥ 45.77 mm`**，并导出安全占位版 **`H=25.0 mm`**（喷嘴在 `06` 底边下 `41.45 mm`）。
+   - `H25` 在工作区实测 `--check-only` 通过：全四项真 3D 布尔穿碰体积均为 `0.0 mm³`、孔心对齐最大误差 `3.23e-6 mm`、两份 STL 均 `NoError` / `0` 非流形边 / 单连通 / 底面 `Z=0`（正面 `Ø6.4` 沉头内置 `0.20 mm` 牺牲桥膜免支撑打印）。
+4. **下一步**：① 先切片打印 `06A` 5 分钟试配卡规插进实物 `06` 验槽宽与四孔；② 让组装组量出最低安全位 `A1` 与实测槽宽 `A3`，运行 `python generate_sprite_pro_adapter.py --a1 <A1> --slot-width <A3-0.7>` 出终版 STL（注意避开 `H ∈ (29.24, 45.77)` 禁区）。
+
 **2026-12-11 00:08 `stageB` 四轴联测全 PASS & 已切回 `deploySafe`（轴位已限定、4 路限位待接）**
 1. **`stageB` 四轴联测全部 PASS**：已拔除 `Motor1~4` 全部 `4×3 UART` 跳线帽并装齐 4 颗主用 `TMC2209`（`D2/D4/D5/D6`）与 4 台电机，部署 [`printer_bench_stageB_4axis.cfg`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/motor_bench_test/printer_bench_stageB_4axis.cfg)（Standalone 16 细分）后依次完成 `stepper_x`（`±20 mm`）、`stepper_y`（`±20 mm`）、`stepper_z`（`±8 mm`）、`stepper_z1`（`±8 mm`）的 `BENCH_B_BUZZ` 与正反 `BENCH_B_MOVE` + `BENCH_OFF`，用户确认**四轴全部顺滑无异常**；双盒扇全程降温后 `CB1_CPU 38.70 °C`、`M8P_MCU 33.03 °C`。
-2. **轴位固定口径与待办**：**`34 mm` 电机（`M04`）固定分配给 `Motor2 / Y` 轴**；**3 台 `23 mm` 薄款电机（`M01–M03`）分配给 `Motor1 / X`、`Motor3 / 左 Z`、`Motor4 / 右 Z`**（`T1` 正式长通电前须为 `23 mm` 驱动统一调降 `Vref` 至 `0.56–0.60 V` 并贴死轴位标签）。本轮未接 4 路 `SS-5GL2`（`BENCH_ENDSTOPS` 悬空上拉全为 `1`），已同步回填 [`tonight_motor_test_checklist.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/motor_bench_test/tonight_motor_test_checklist.md)；远端 CB1 已切回 `deploySafe`（`kinematics: none`）。
+2. **轴位固定口径与待办**：**`34 mm` 电机（`M04`）固定分配给 `Motor2 / Y` 轴**；**3 台 `23 mm` 薄款电机（`M01–M03`）分配给 `Motor1 / X`、`Motor3 / 左 Z`、`Motor4 / 右 Z`**（`T1` 正式长通电前须为 `23 mm` 驱动统一调降 `Vref` 至 `0.56–0.60 V` 并贴死轴位标签）。本轮未接 4 路 `SS-5GL2`（`BENCH_ENDSTOPS` 悬空上拉全为 `1`），已同步回填 [`tonight_motor_test_checklist.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/motor_bench_test/tonight_motor_test_checklist.md)；远端 CB1 已切回 `deploySafe`（`kinematics: none`）。本轮进展已通过 [PR #21](https://github.com/CodyNing-desi/foldable-3d-printer/pull/21)（合并提交 `05d7fb0`，分支 `sync/fold-mix-20261211-stagea-stageb` 保留）合入 GitHub `main`。
 
 **2026-12-10 23:50 新版电控盒内 `Motor1 + D2` Standalone 16 细分 `stageA` 实测 PASS & D 盘遗留文件整合收口**
 1. **`Motor1 + D2` 实测 PASS**：已将 [`printer_bench_stageA_single_x.cfg`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/motor_bench_test/printer_bench_stageA_single_x.cfg) 同步更新为 Standalone `16` 细分（注释 `[tmc2209 manual_stepper test_m1]`，通过 `configparser`/纯 LF/无 BOM 校验）；拔除 `Motor1` 下方 `4×3 UART` 跳线帽并装回主用 `D2` 后，经 `10.117.16.1`（`-UseHttp -Force`）部署 `stageA` 并实测 `BENCH_FANS_ON` + `BENCH_A_BUZZ`（有抖动）+ `BENCH_A_SPIN DIST=40 SPEED=10`（顺滑正反旋转约 `360°` 并回位）+ `BENCH_A_OFF`，双 `4010` 盒扇降温下 `CB1_CPU` 由 `44.77 °C` 降至 `42.51 °C`、`M8P_MCU` 由 `36.70 °C` 降至 `33.62 °C`。**当前硬件与设备状态**：CB1 暂处 `stageA`（`Motor1` 已 `ENABLE=0` 释放，双盒扇开启），`Motor1` 已拔 `4×3` 帽并插有 `D2`，`Motor2~4` 仍预插 `4×3 UART` 帽；**进 `stageB` 或收工前须先执行 `-Action deploySafe` 并全机断电**。
@@ -30,7 +52,7 @@
 **2026-12-10 20:00 Sprite Pro 商品页复核收敛（仅核实页面证据 · 未下单）**
 1. **无需再问项已核明**：当前 ¥288 商品页的 `300℃金属款` 宣传图直接写明 `54×50×64.3 mm`、`288 g` 与双风扇，官方手册另有 `0.4 mm` 喷嘴资料，不再重复询问。
 2. **当前链接只能按 24P 单头候选处理**：标题为 `Ender-3S1/pro/Plus 精灵挤出机`，5 张宣传图只展示打印头，未展示原装安装背板、包装清单、主板端分立接头或顺丰交期；`2026-12-03` 近期评价提到接头变化及另买背板。故不能据此认定完整升级套件，背板或分立线束任一项不能确认就不拍。
-3. **已补写报告并收敛为 3 条客服问题**：① 是否含原装安装背板/转接板，拍包装清单与实物；② 是单根 24P 排线还是主板端 E 电机/HEAT±/NTC/双扇各自独立接头，拍两端、标签、端子型号及线长；③ 今天能否国内仓顺丰于 12 月 12 日前送达广州番禺小谷围并提供时效截图/运单号。详见 [`2026-12-10_24V普通PLA打印头选型与机电衔接.md`](20_Engineering/02_Specs_and_Electronics/2026-12-10_24V普通PLA打印头选型与机电衔接.md) 第 8 节。未下单、未部署、未通电。
+3. **已补写报告并收敛为 3 条客服问题**：① 是否含原装安装背板/转接板，拍包装清单与实物；② 是单根 24P 排线还是主板端 E 电机/HEAT±/NTC/双扇各自独立接头，拍两端、标签、端子型号及线长；③ 今天能否国内仓顺丰于 12 月 12 日前送达收货地并提供时效截图/运单号。详见 [`2026-12-10_24V普通PLA打印头选型与机电衔接.md`](20_Engineering/02_Specs_and_Electronics/2026-12-10_24V普通PLA打印头选型与机电衔接.md) 第 8 节。未下单、未部署、未通电。
 
 **2026-12-10 19:35 今晚团队讨论用《加装 24V PLA 正常头决策简报》视频与离线交互页交付（仅云盘本地 · 暂未推 GitHub）**
 1. **双格式交付落盘**：已于 [`30_Deliverables/02_课堂汇报与演示/2026-12-10_FoldMix_加装PLA正常头决策简报/`](30_Deliverables/02_课堂汇报与演示/2026-12-10_FoldMix_加装PLA正常头决策简报/README.md) 交付 6 幕 Studio 风格简报（委托本机 `kimi-code/k3.1-pro` 经两轮渲染并在主控逐帧审校第 3/4/5 幕 SVG 与文本边距后合入）：

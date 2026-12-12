@@ -1,0 +1,183 @@
+{
+  "inputs": {
+    "slot_width": 51.8,
+    "boss_t": 8.5,
+    "drop_h": 25.0,
+    "a1": null,
+    "clearance": 4.0,
+    "check_only": false,
+    "computed_drop_h_mm": 25.0,
+    "nozzle_below_06_mm": 41.45
+  },
+  "validation_scope": "Exported H25 geometry only; requested default H35 fails the hole-wall gate.",
+  "requested_default_H35_hole_wall_audit": {
+    "minimum": {
+      "06_xy": [
+        -17.0,
+        24.0
+      ],
+      "sprite_xy": [
+        -15.5,
+        21.5
+      ],
+      "center_distance_mm": 2.9154759474226504,
+      "counterbore_wall_mm": -3.48452405257735,
+      "through_hole_wall_mm": -0.5345240525773498
+    },
+    "required_counterbore_wall_mm": 2.0,
+    "pass": false,
+    "hole_wall_valid_h_ranges_0_to_50_mm": [
+      [
+        14.764986388373547,
+        29.235013611626453
+      ],
+      [
+        45.76498638837354,
+        50.0
+      ]
+    ],
+    "note": "Fixed X offset is 1.5 mm; H35 has a 2.5 mm Y offset between adjacent holes."
+  },
+  "H35_PLACEHOLDER_PENDING_A1": true,
+  "reference_sha256": "9333506a77cd0573ae395ac566467da0e31713b34676d6e5744cc8888f401aa5",
+  "hole_alignment": [
+    {
+      "nominal_xy": [
+        -17.0,
+        -20.0
+      ],
+      "measured_xy": [
+        -16.999997835731847,
+        -20.000000000000135
+      ],
+      "error_mm": 2.1642681531375316e-06,
+      "sample_vertices": 64
+    },
+    {
+      "nominal_xy": [
+        17.0,
+        -20.0
+      ],
+      "measured_xy": [
+        16.999997835731847,
+        -20.000000000000117
+      ],
+      "error_mm": 2.1642681531375304e-06,
+      "sample_vertices": 64
+    },
+    {
+      "nominal_xy": [
+        -17.0,
+        24.0
+      ],
+      "measured_xy": [
+        -16.9999967667607,
+        24.000000000000036
+      ],
+      "error_mm": 3.233239301181357e-06,
+      "sample_vertices": 64
+    },
+    {
+      "nominal_xy": [
+        17.0,
+        24.0
+      ],
+      "measured_xy": [
+        16.9999967667607,
+        24.000000000000053
+      ],
+      "error_mm": 3.233239301181357e-06,
+      "sample_vertices": 64
+    }
+  ],
+  "hole_wall_audit": {
+    "minimum": {
+      "06_xy": [
+        -17.0,
+        24.0
+      ],
+      "sprite_xy": [
+        -15.5,
+        11.5
+      ],
+      "center_distance_mm": 12.589678312014172,
+      "counterbore_wall_mm": 6.189678312014172,
+      "through_hole_wall_mm": 9.139678312014173
+    },
+    "required_counterbore_wall_mm": 2.0,
+    "pass": true,
+    "hole_wall_valid_h_ranges_0_to_50_mm": [
+      [
+        14.764986388373547,
+        29.235013611626453
+      ],
+      [
+        45.76498638837354,
+        50.0
+      ]
+    ],
+    "note": "Fixed X offset is 1.5 mm; H35 has a 2.5 mm Y offset between adjacent holes."
+  },
+  "collision_volume_mm3": {
+    "adapter_vs_06_mm3": 0.0,
+    "sprite_envelope_vs_06_mm3": 0.0,
+    "connector_keepout_vs_06_mm3": 0.0,
+    "connector_keepout_vs_adapter_mm3": 0.0
+  },
+  "gauge": {
+    "status": "NoError",
+    "bbox_mm": [
+      -25.9,
+      -29.0,
+      0.0,
+      25.9,
+      34.0,
+      4.0
+    ],
+    "size_mm": [
+      51.8,
+      63.0,
+      4.0
+    ],
+    "volume_mm3": 11924.436446611111,
+    "petg_100_percent_g": 15.144034287196112,
+    "petg_40_percent_geometric_g": 6.057613714878445,
+    "triangles": 1594,
+    "non_manifold_edges": 0,
+    "connected_components": 1,
+    "bed_min_z_mm": 0.0
+  },
+  "adapter": {
+    "status": "NoError",
+    "bbox_mm": [
+      -27.0,
+      -28.5,
+      0.0,
+      27.0,
+      50.5,
+      13.0
+    ],
+    "size_mm": [
+      54.0,
+      79.0,
+      13.0
+    ],
+    "volume_mm3": 45906.681352619795,
+    "petg_100_percent_g": 58.30148531782714,
+    "petg_40_percent_geometric_g": 23.320594127130857,
+    "triangles": 7270,
+    "non_manifold_edges": 0,
+    "connected_components": 1,
+    "bed_min_z_mm": 0.0
+  },
+  "rear_pad_count": 2,
+  "stepped_rib_box_count": 24,
+  "support_strategy": "Front counterbores: 0.20 mm sacrificial bridge at print Z=3.0..3.2; pierce with 3 mm screw.",
+  "coordinate_transform": "Z_export=Z_stl+5.8 for defaults: front face is on bed and material grows upward.",
+  "recommended_screws": {
+    "31x31_all_four": "M3x16, 6 mm nominal thread engagement",
+    "34x44_upper_two": "M3x20; verify rear nut/through-hole arrangement",
+    "34x44_lower_two": "M3x16; 6.2 mm engagement within 8.65 mm hole depth"
+  },
+  "overall_pass": true
+}
