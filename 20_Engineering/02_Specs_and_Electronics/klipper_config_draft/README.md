@@ -1,7 +1,7 @@
 # Fold Mix R4.0 + Electrics Box v3 Klipper Configuration Drafts (`klipper_config_draft`)
 
-> Updated: 2026-12-10  
-> Status: **OFFLINE DRAFT — NOT ACTIVE ON CB1** (CB1 holds `printer_safe_kinematics_none.cfg` from `2026-12-09 20:51` `deploySafe`; `T0-3` screening passed `D2/D4/D5/D6` + `M01–M04` under Standalone mode)
+> Updated: 2026-12-12  
+> Status: **OFFLINE DRAFT — NOT ACTIVE ON CB1** (`stageB` 4-axis bench test passed on `2026-12-11`; CB1 rolled back to `printer_safe_kinematics_none.cfg`; `sprite_pro_bench_test/` added offline `2026-12-12`)
 
 This directory holds the modular Klipper configuration skeleton, pin-verified Manta M8P V2.0 R4.0 draft, toolhead profiles, macros, and `foldmix-head-detect` CAN UUID auto-switching service prototype.
 
@@ -27,6 +27,10 @@ This directory holds the modular Klipper configuration skeleton, pin-verified Ma
   - `macros_motor_bench_test.cfg` — ASCII-only clamped test macros (`BENCH_A_*`, `BENCH_B_*`, `BENCH_ENDSTOPS`, `BENCH_OFF`, `BENCH_FANS_ON`, `BENCH_FANS_OFF`).
   - `deploy_motor_bench_cb1.ps1` — PowerShell 5.1 `deploySafe` / `backup` / `stageA` / `stageB` / `rollback` / `status` helper with auto WLAN `BindIp` (Mihomo TUN bypass) and zero-SSH `-UseHttp` Moonraker mode.
   - `tonight_motor_test_checklist.md` — Morning T0/T1 bench test recording framework (pre-filled 12-06/12-07 verified baselines, cold gates, fan check, 6×TMC2209 screening, endstops, R4.0 alignment).
+- `sprite_pro_bench_test/` — Zero-SSH HTTP bench bring-up pack for the arrived `Creality Sprite Pro` full kit wired directly to `Manta M8P V2.0` (`kinematics: none`, zero XYZ motion):
+  - `printer_bench_sprite_pro.cfg` — Standalone `16`-microstep `Motor5` (`PG13/PG12/!PG15` with borrowed `D7`), `HE0 (PA0)`, `TH0 (PB0)`, `FAN2 (PF6)` / `FAN3 (PF8)` (`VF2/VF3 = VIN 24V`), dual box fans (`PF7`/`PF9`), and clamped ASCII-only bench macros (`SPRITE_*`, `BENCH_FANS_*`).
+  - `deploy_sprite_pro_bench_http.ps1` — PowerShell 5.1 zero-SSH Moonraker HTTP `status` / `deploySpriteBench` / `off` / `rollback` helper with auto WLAN `BindIp` (Mihomo TUN bypass).
+  - `sprite_pro_bench_test_record.md` — Cold multimeter gate checklist (`HE0`, `TH0`, `Motor5`, `VF2/VF3`, `D7 Vref`), `M8P` pinout reference table, and 6-stage powered test log (`PENDING`).
 - `wax_heater_bench_test/` — Group 8 time-sliced zero-SSH HTTP wax heater bench pack (2026-12-07, `kinematics: none`, zero steppers):
   - `HANDOFF_第8组蜡头加热台架测试_Agent交接单.md` — Step-by-step operational handoff & 24V safety gates for Group 8's laptop/agent.
   - `deploy_wax_heater_http.ps1` — Zero-SSH Moonraker HTTP (`--noproxy '*'`) `status` / `deployWaxHeater` / `off` / `rollback` helper.
