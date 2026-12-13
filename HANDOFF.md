@@ -1,6 +1,6 @@
 # FoldMix 项目接续交接单（HANDOFF）
 
-更新于 2026-12-12 21:15（新加坡时间）。供下一次会话或协作者从当前断点无缝接手。
+更新于 2026-12-13 21:23（新加坡时间）。供下一次会话或协作者从当前断点无缝接手。
 
 **2026-12-08 傍晚补充 + 当晚修订（传感/闭环口径）**：近期按**蜡头-only**；位置大闭环（计米轮 / G354 / IMU 积位移）先从主叙事拿掉。**当晚修订**：时间限制解除，但最多加**一款**传感器且**不改 R4.0 机械建模**；**撤回**白天「直线磁尺」作默认下一跳（要贴轨/读头支架 = 改建模）；对齐**拓竹 A1** 叙事——开环步进 + 限位找平 + 温度 PID + ADXL 扫振就是正路；G354 不是 ADXL 的必要升级；电机已核：**仅蜡头活塞 `42BL343.0-22.5APro` 带磁柱**，可选配匹配磁编读头做推蜡只读对照（不挡联调、不给 XYZ 闭环），主机 X/Z/Y 电机无磁柱。开工对照见 [`20_Engineering/02_Specs_and_Electronics/2026-12-08_蜡头ADXL与闭环对齐_HANDOFF.md`](20_Engineering/02_Specs_and_Electronics/2026-12-08_蜡头ADXL与闭环对齐_HANDOFF.md)（[云盘 Doc](https://docs.google.com/document/d/1czHYn9vJ7XTgnHe0_qEdShRRuNoj7Wt0BdcCbBOFE3Q/edit)）。
 
@@ -19,6 +19,14 @@
 
 ## 当前工程断点：CB1 V2.2 + Manta M8P V2.0 首次装机
 
+**2026-12-13 21:23 本机云盘与 GitHub 主仓双向拉齐（待同步分支推 PR 合并）**
+1. **GitHub → 云盘回拷与旧 STL 清理**：已将协作者 [PR #22](https://github.com/CodyNing-desi/foldable-3d-printer/pull/22)（`11a031b` / `592fa2e`）的 29 个新增/更新文件（含 `03_主机R4.0改_路线1与免烙铁V3/` 下 `08_V2`、`09_V2` 改件 A/B、`10a_V3 4.8mm` 5 个 STL、`04_分盘切片_3MF/` 5 盘 `.3mf` 切片、新版总装 `.blend`/检视图与说明书、[`20_Engineering/00_项目导航.md`](20_Engineering/00_项目导航.md) 及 [`03_CAD_Models/README.md`](20_Engineering/03_CAD_Models/README.md)）完整回拷至本机云盘，并将已被取代的 3 个旧 STL（`08_Y前惰轮双耳张紧座_2020版.stl`、`09_Y后横置电机一体桥座_2020版.stl`、`10a_V3_型材槽定位卡榫_欧标宽松版.stl`）移入 Windows 回收站。
+2. **大体积短片目录口径定稿**：[`30_Deliverables/02_课堂汇报与演示/2026-12-13_FoldMix_短片/`](30_Deliverables/02_课堂汇报与演示/2026-12-13_FoldMix_短片/说明.md)（607 文件 / `585.7 MB`，含 4 支 `>50 MB` 成片 MP4 与 569 个过程文件）已列入 [`sync_manifest.json`](40_Releases/01_GitHub_Sync/sync_manifest.json) 排除项留存 Google Drive，不入 Git 仓库。
+3. **云盘 → GitHub 镜像推进**：拟通过 [`sync_foldmix_to_repo.ps1`](40_Releases/01_GitHub_Sync/sync_foldmix_to_repo.ps1) 将本机 12-13 新增/修改项（[`Fold_Mix_SpritePro_打印头延长线_乐高式小白说明书.html`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/Fold_Mix_SpritePro_打印头延长线_乐高式小白说明书.html)、[`klipper_config_draft/README.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/README.md) 与本 [`HANDOFF.md`](HANDOFF.md)）同步至独立分支 `sync/fold-mix-20261213-bidirectional-sync` 并合入 `main`（合并不删分支）；协作者 OPEN [PR #19](https://github.com/CodyNing-desi/foldable-3d-printer/pull/19) 与展示站仓 `foldable-printer-showcase-repo`（`da330fe`）本轮均保持不动。
+
+**2026-12-13 18:55 核校并微调《Sprite Pro 打印头延长线乐高式小白说明书》归档（纯离线 · 随 2026-12-13 双向拉齐同步至 GitHub）**
+1. **逐项核验与 5 处最小修补落地**：已对微信接收的离线单文件 [`Fold_Mix_SpritePro_打印头延长线_乐高式小白说明书.html`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/Fold_Mix_SpritePro_打印头延长线_乐高式小白说明书.html)（含 `12` 步 SVG/主板图与 `9` 个 `M8P` 像素高亮框）完成核对并修补 5 处实操细节归档至 `sprite_pro_bench_test/`（微信原文件未动）：① `STEP 09` 风扇 `XH2.54` 极性改为断电防呆口试插或对照 `FAN0/FAN1` 在主板正面视角确认左红(+)右黑(-)，消除正反面看反风险；② `STEP 10` `TH0` 屏蔽网优先接电源 `V-` 螺钉端子或首测包死悬空，禁缠主板密排针；③ `STEP 05` 标注 `2464` PVC 线偏硬须留大铰链弧；④ `STEP 07` 补注 `HE0` 粗红线吃锡与拉扯复检；⑤ `STEP 09/12` 补注焊点远离加热块、确认 `Motor5` `DIAG` 空置及 `deploySafe` 占位下须先跑 `-Action deploySpriteBench` 才显喷头温度。同步更新 [`klipper_config_draft/README.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/README.md) 与 [`README.md`](README.md)。
+
 **2026-12-12 21:15 `E:\system.cfg` 已切换至 `你宁导开的网` & 升级《人类+AI Agent 实测总表》（未接电、未剪线、待冷测）**
 1. **CB1 启动卡 Wi-Fi 已更新并备份**：用户重新插卡后，已将 `E:\system.cfg` 备份至 `E:\system.cfg.bak_20261212`，并改写 `WIFI_SSID='你宁导开的网'` 与对应密钥（UTF-8 无 BOM、纯 LF，密钥未落入工作区；已核实该热点为 2.4 GHz 信道 1），可立即安全弹出插回 `CB1` 上电。
 2. **明确不补买 24P 转接小板与排线**：用户拍板留用已到货的 `Ender-3 S1` 替换裸头（`BJ42D09-20V02`），冷阻验证通过后利用库存 `20AWG`/`22AWG`/`24AWG` 线材自行延长 5 根短线直连 `M8P`（[`2026-12-03_全项目已采购与现货总台账.md`](20_Engineering/04_Procurement/2026-12-03_全项目已采购与现货总台账.md) 已将 `Sprite 24P 转接小板与 1.3 m 原装排线` 列入第 5 节“明确砍掉不买项”）。
@@ -26,6 +34,7 @@
 4. **给机械组 / 协作组 AI Agent 的直达入口（读仓库后照此带人测）**：
    - 请直接读取 [`20_Engineering/02_Specs_and_Electronics/2026-12-12_机械与电控实测任务总表_SpritePro与主机.md`](20_Engineering/02_Specs_and_Electronics/2026-12-12_机械与电控实测任务总表_SpritePro与主机.md)，严格按该文档第 4 节分 3 批（`M1–M4` 裸头 → `A1–A5` 主机 → `E1–E5` 万用表冷测）逐批引导现场同学测完并执行自动验算门禁，最后输出 YAML 汇总块。
    - **四项禁止事项**：① 严禁套用社区 `31×31 mm` 背板孔距（实物为 S1 替换裸头无背板）；② 严禁网购 `1.25 mm` 母母对插线；③ 严禁拿 `2.54 mm` 杜邦公针硬捅 4 个微型插头；④ 今晚不上电测主控、不剪线、不调 `Vref`。
+5. **GitHub 镜像同步已合入 `main`（[PR #23](https://github.com/CodyNing-desi/foldable-3d-printer/pull/23) 已合并 · 分支保留）**：已通过 [`sync_foldmix_to_repo.ps1`](40_Releases/01_GitHub_Sync/sync_foldmix_to_repo.ps1)（[`sync_manifest.json`](40_Releases/01_GitHub_Sync/sync_manifest.json) 增列 `04_PLA打印头_SpritePro转接板_参数化/`）将上述 15 项新增/更新文件推至分支 `sync/fold-mix-20261212-sprite-pro-guide`（提交 `d188076`），`hygiene` CI 实跑 PASS 并合入 `main`（合并提交 `336516f`，分支保留）；期间已完整保留并绕开协作者 [PR #22](https://github.com/CodyNing-desi/foldable-3d-printer/pull/22)（`11a031b`，`03_主机R4.0改_路线1与免烙铁V3` Y 轴 V2 改件与 3MF 切片，待后续按需回拷云盘）。
 
 **2026-12-12 20:35 `Sprite Pro` 实物核验为 `Ender-3 S1` 替换裸头 & 离线直连 M8P 台架包落盘（前序断点 · 未接电）**
 1. **实物到货形态核实（与 ¥288 链接一致，非升级套件）**：根据用户实拍 4 图，到货件为 **`Ender-3 S1 / Pro / Plus` 原厂替换裸头**（电机印字 `BJ42D09-20V02`、全金属喉管、双风扇齐备），**不含**背面 24P 转接小板、原装钢背板与 `1.3 m` 排线，5 根出线均为 `6–10 cm` 短线（大红 2P 加热棒 + 小红 `MX1.25` 2P 热敏 + 3 枚白 `MX1.25` 电机/双扇插头）。追查确认创想三维官网完整升级套件为面向 `Ender-3 / Pro / V2 / Max` 的独立 SKU（`4001020036` / `4001020042`），卖家未发错、原链接即此形态；已同步更新 [`2026-12-03_全项目已采购与现货总台账.md`](20_Engineering/04_Procurement/2026-12-03_全项目已采购与现货总台账.md) 与 [`sprite_pro_bench_test_record.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/sprite_pro_bench_test_record.md) 第零节（明确禁止拿 `2.54 mm` 杜邦公针硬捅 `1.25 mm` `MX1.25` 插头，并提醒机械组直接量裸头灰色机身 4×M3 + 电机 2×M3 孔位）。
