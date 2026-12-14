@@ -1,6 +1,6 @@
 # FoldMix 项目接续交接单（HANDOFF）
 
-更新于 2026-12-13 21:23（新加坡时间）。供下一次会话或协作者从当前断点无缝接手。
+更新于 2026-12-15 00:13（新加坡时间）。供下一次会话或协作者从当前断点无缝接手。
 
 **2026-12-08 傍晚补充 + 当晚修订（传感/闭环口径）**：近期按**蜡头-only**；位置大闭环（计米轮 / G354 / IMU 积位移）先从主叙事拿掉。**当晚修订**：时间限制解除，但最多加**一款**传感器且**不改 R4.0 机械建模**；**撤回**白天「直线磁尺」作默认下一跳（要贴轨/读头支架 = 改建模）；对齐**拓竹 A1** 叙事——开环步进 + 限位找平 + 温度 PID + ADXL 扫振就是正路；G354 不是 ADXL 的必要升级；电机已核：**仅蜡头活塞 `42BL343.0-22.5APro` 带磁柱**，可选配匹配磁编读头做推蜡只读对照（不挡联调、不给 XYZ 闭环），主机 X/Z/Y 电机无磁柱。开工对照见 [`20_Engineering/02_Specs_and_Electronics/2026-12-08_蜡头ADXL与闭环对齐_HANDOFF.md`](20_Engineering/02_Specs_and_Electronics/2026-12-08_蜡头ADXL与闭环对齐_HANDOFF.md)（[云盘 Doc](https://docs.google.com/document/d/1czHYn9vJ7XTgnHe0_qEdShRRuNoj7Wt0BdcCbBOFE3Q/edit)）。
 
@@ -19,10 +19,91 @@
 
 ## 当前工程断点：CB1 V2.2 + Manta M8P V2.0 首次装机
 
-**2026-12-13 21:23 本机云盘与 GitHub 主仓双向拉齐（待同步分支推 PR 合并）**
+**2026-12-15 00:13　终评展映版，云盘更新，无新增 Git 提交或 PR**
+
+[展映版入口](30_Deliverables/02_课堂汇报与演示/2026-12-18_Fold90_折叠打印机终评版/说明.md) 更新了六张展板、14 页主讲与 9 页备查、迭代册、逐页讲稿、离线合稿及组员包。用 R4.0 改版总装的副本重做渲染和 13 秒折展动画，加入 06B 六孔转接板渲染，源模型未动。收纳工位情境为生成示意，蜡样来自 PR #25 手持试验。已核对 WPS 输出、试填照片、旧进度导入和浏览器展映。下一步用实物补工作与收纳外形、复位、装拆、真实输出和原片，合稿后再检查图注及印刷。硬件状态和操作边界仍按下方工程记录，本次没有改配置或操作实机。
+
+**2026-12-14 21:36　实测 `A1 = 55 mm` & 裸头 6 孔转接板重构导出 PASS（`06B_..._A1_55mm.stl` + `06C` 5 分钟试配片；无新增 Git 提交或 PR）**
+
+- **主机 `A1` 实测**：用户提供 5 张实拍图并实测 **`A1 = 55 mm`**（`06` 红件底边至 PEI 钢板顶面；卡位点为 Z 滑块/白丝杆座距立柱 MGN12 导轨红色防撞胶粒与底部白色座约 `5 mm`），已回填 [`2026-12-12_机械与电控实测任务总表_SpritePro与主机.md`](20_Engineering/02_Specs_and_Electronics/2026-12-12_机械与电控实测任务总表_SpritePro与主机.md)。
+- **6 孔裸头转接板已重构并审计 PASS**：已基于最小二乘拟合的裸头 6 孔坐标（最大残差 `0.071 mm`）重构 [`generate_sprite_pro_adapter.py`](20_Engineering/03_CAD_Models/04_PLA打印头_SpritePro转接板_参数化/generate_sprite_pro_adapter.py)（含两道 `06` 槽下加强筋、`8.5 mm` 跨墙凸台与 `(◎)` 前避让凹坑），生成 [`06B_SpritePro_裸头6孔台阶下挂转接板_A1_55mm.stl`](20_Engineering/03_CAD_Models/04_PLA打印头_SpritePro转接板_参数化/06B_SpritePro_裸头6孔台阶下挂转接板_A1_55mm.stl)（喷嘴在 `06` 下 `66.0 mm`、余量 `+11.0 mm`、`X_offset = -22.5 mm`、机身对称居中）与 [`06C_SpritePro_裸头6孔试配薄片_5min.stl`](20_Engineering/03_CAD_Models/04_PLA打印头_SpritePro转接板_参数化/06C_SpritePro_裸头6孔试配薄片_5min.stl)，旧 `H25占位版.stl` 作废保留。真 3D 布尔穿碰 `0.0 mm³`、最小孔壁 `2.437 mm`（`o_TL` vs `o_motor_R`）、`06` 孔对齐误差 `3.23e-6 mm`、三份 STL 均 `NoError / 0` 非流形边 / 单连通 / `Z=0` 平放（已在 [`audit_views.png`](20_Engineering/03_CAD_Models/04_PLA打印头_SpritePro转接板_参数化/audit_views.png) 视觉核对）；螺钉指定 `M3×8 ×4`（控入深 `3.2 / 2.8 mm` 防顶穿 `4 / 3.5 mm` 浅孔）+ `M3×16 ×4` + `M3×20 ×2`，装配顺序详见 [`04_PLA打印头_SpritePro转接板_参数化/README.md`](20_Engineering/03_CAD_Models/04_PLA打印头_SpritePro转接板_参数化/README.md)。
+- **待补与风险边界**：本次 `06B` 沿用 CAD 理论槽宽 `51.8 mm`（`52.5 - 0.7 mm`），建议先打 `06A` + `06C`（共 ~10 g / 5 分钟）验槽宽与 6 孔后再打 `06B`；整机还差 `A2–A5`、`E5` 热床绝缘测验、包死 `TH0` 屏蔽露丝及接齐 4 路 `SS-5GL2` 限位开关。
+
+**2026-12-14 21:20　终评资料补入两组台架记录。硬件接续仍见下方 21:01 记录。**
+
+[终评工作包](30_Deliverables/02_课堂汇报与演示/2026-12-18_Fold90_折叠打印机终评版/说明.md) 已录入[第 8 组 PR #25](https://github.com/CodyNing-desi/foldable-3d-printer/pull/25) 的 a59c646 三张原图和云盘 Sprite Pro 实测，更新 P08、P23、展板、10 页迭代册、双片及合稿工具。检查时 main 为 62420ad，PR 尚未合并。原蜡头加热棒发生冒烟、支架熔损，已隔离停用。大豆蜡样件来自水浴预热、电机推进、手持移动。保持原加热棒隔离，勿按旧配置复现。普通头已确认热态 PLA 进丝方向。两项均不等于整机成形。下一步补真实换装与整机运行原片。此轮未操作硬件、未改变实测状态，未提交或合并仓库。
+
+**2026-12-14 21:01　Sprite Pro 裸头 `M1–M4` & 冷测 `E1–E4` 实测回填验算 PASS（`12.5/14.5×18.5 mm` 梯形 + 电机 2 孔，旧 `31×31` 占位板须重构；无新增 Git 提交或 PR）**
+
+- **几何与冷测自动验算全部 PASS**：已将现场回传的 `M1–M4` 裸头坐标与 `E1–E4` 冷测阻值回填至 [`2026-12-12_机械与电控实测任务总表_SpritePro与主机.md`](20_Engineering/02_Specs_and_Electronics/2026-12-12_机械与电控实测任务总表_SpritePro与主机.md) 及 [`sprite_pro_bench_test_record.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/sprite_pro_bench_test_record.md) 一节：① 垂直落差 `|58.5 - (40 + 18.5)| = 0.0 mm`；② 以 `o(TL)=(0,0)` 三角定位灰体梯形 4 孔（上 `12.5`、下 `14.5`、高/右斜 `18.5`、对角 `23 / 22.5`），反算下孔距 `14.03 mm` 闭合差 `-0.47 mm`；③ 黑电机背面与灰体平齐（`ΔY_motor=0`），电机 2 孔为 `(-9.5, +2.5)` 与 `(-30.0, +2.5)`；④ `M1-D` 实测 `o_TL/o_TR=4 mm`、`o_motor=3.5 mm` 属浅盲孔（**须 6 孔同锁并限螺钉入深 `≤3.5 / ≤3.0 mm`**）；⑤ 裸头净重 `281 g`、包络 `84×56×83.5 mm`；⑥ `E1=11.3 Ω`、`E2=94.3 kΩ`（手捂下降）、`E3` 恰两对线圈 `1–2 (1.5 Ω)` & `3–4 (1.7 Ω)`、`E4` 已贴标极性明确。
+- **转接板重构红线**：[`04_PLA打印头_SpritePro转接板_参数化/`](20_Engineering/03_CAD_Models/04_PLA打印头_SpritePro转接板_参数化/README.md) 现存 `06B` 占位 STL 仍基于社区 `31×31 mm` 背板孔阵，**严禁直接打印用于实物裸头**；补齐 `host_06_measured`（`A1–A5`）后须按上述实测 6 孔坐标系重构 [`generate_sprite_pro_adapter.py`](20_Engineering/03_CAD_Models/04_PLA打印头_SpritePro转接板_参数化/generate_sprite_pro_adapter.py) 再出终版 STL。
+- **待补测缺口**：仅余主机 `A1–A5` 与热床绝缘 `E5`（以及可选 `E3` 线色）。
+
+**2026-12-14 20:53　Sprite Pro 直连 M8P 全套台架验收（Stage 0–5 + `200 °C` 热态 PLA 进丝方向 `dir_pin: PG12`）全部 PASS & 已安全回滚 `deploySafe`（`10.75.176.1` · 无新增 Git 提交或 PR）**
+
+- **全套台架与热态进丝方向验收全部 PASS**：继完成 `Stage 0–5`（常温 `22.27 °C`、`FAN3` 吹风、`Motor5` 补插 `VM+VBB` 跳线帽后顺滑转动、`60 °C` + `FAN2` 自启、`200 °C PID` 实测 `Kp=21.264 / Ki=1.201 / Kd=94.093`、首轮退温 `49.36 °C` 回滚）后，加测选项 A——用修补版 [`deploy_sprite_pro_bench_http.ps1`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/deploy_sprite_pro_bench_http.ps1) 重推台架配置，在 `202.38 °C` 插入 PLA 耗材执行 `SPRITE_E_MOVE DIST=25 VEL=2`，用户确认**往下吃丝**（锁定 `dir_pin: PG12`）。随后开启 `FAN3` 退温至 **`49.60 °C`** 并复验 **`FAN2=0%`** 自动停转，再次实跑 `-Action rollback` 成功回到 `printer_safe_kinematics_none.cfg`（`state: ready`、`kinematics: none`、无 `[extruder]`，`CB1_CPU=51.82 °C`、`M8P_MCU=42.05 °C`，盒扇保持开启）。
+- **已同步配置与记录**：[`printer_bench_sprite_pro.cfg`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/printer_bench_sprite_pro.cfg) 与 [`toolhead_sprite_pro_m8p_draft.cfg`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/toolheads/toolhead_sprite_pro_m8p_draft.cfg) 均已写入实测 PID 与 `dir_pin: PG12` 实测注释并通过 Python `configparser`（无 BOM、纯 LF）校验；全过程实测数据已记入 [`sprite_pro_bench_test_record.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/sprite_pro_bench_test_record.md)。
+- **安全与证据边界**：`CB1` 已恢复安全的 `kinematics: none` 占位，喷头已凉至 `<50 °C` 可随时断电；待处理细节仅余：① 断电后将 `TH0` 屏蔽网露丝处包死绝缘；② 后续若抽掉这段测试 PLA 残丝须先预热至 `~200 °C`；③ 万用表冷测阻值未补录表内（已完成热态全功能实测）。
+- **下次第一步**：断电包死 `TH0` 屏蔽露丝；待机械组基于 [`06` 参数化转接板](20_Engineering/03_CAD_Models/04_PLA打印头_SpritePro转接板_参数化/README.md) 装上打印头并接齐 4 路限位开关后，转入 R4.0 整机联调（`printer_r4_draft.cfg` + `toolhead_sprite_pro_m8p_draft.cfg`）。
+
+**2026-12-14 19:48　CB1 启动卡 Wi-Fi 切回「你宁导开的网」& Sprite Pro 延长线接入 M8P 登记（纯离线，未通电，无新增 Git 提交或 PR）**
+
+- `E:\system.cfg`（此前于 `12-14 10:42` 为 `realme GT5 Pro`）已备份至 `E:\system.cfg.bak_20261214` 并改写为 `WIFI_SSID='你宁导开的网'`（UTF-8 无 BOM / 纯 LF，密码仅从本机系统配置写入卡内、未落入工作区）。
+- 已核对微信收到的 [Fold_Mix_SpritePro_打印头延长线_乐高式小白说明书.html](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/Fold_Mix_SpritePro_打印头延长线_乐高式小白说明书.html) 与工作区归档版 SHA-256 一致；用户确认延长线已完成且 `HE0 / TH0 / FAN2 / FAN3 / Motor5` 均已接上 `Manta M8P V2.0`，已同步登记至 [sprite_pro_bench_test_record.md](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/sprite_pro_bench_test_record.md)。
+- **安全与证据边界**：万用表冷测数值未回填、尚未通电或部署 `deploySpriteBench`，`Stage 0–5` 与七项功能实测状态均保持 `PENDING`/不变。
+- **下次第一步**：安全弹出 SD 卡插回 `CB1` → 手机开启 2.4 GHz 热点 `你宁导开的网` 并将电脑切入该热点 → 通 24V 电前目视复核 5 项门禁（`M8P` `USB-C` 与 `VUSB` 均已拔、`VF2/VF3` 最下行 `VIN 24V`、`FAN2/FAN3` 左红右黑、`Motor5` 已拔 `4×3 UART` 帽且 `D7` 左红右黑、喷嘴悬空且急停在手边）→ 上电后运行 `deploy_sprite_pro_bench_http.ps1 -Action status` 探活，再授权执行 `deploySpriteBench` 跑完 `Stage 0–5` 并回滚 `deploySafe`。
+
+**2026-12-14 19:40　产品定位纠正，以下方旧版为历史记录。仅云盘，无新增 Git 提交或 PR。**
+
+用户明确核心产品是折叠 3D 打印机。第 11 组中期 P2–6 与 11 月 27 日 v2.0 开题 §1.1–1.3 优先于 11 月 25–26 日融合提案。工位、收纳、再次展开定位构成主线。第 8 组蜡头在滑车上换装，第 7 组干燥箱在机外备料，二者可独立选配。近期蜡头联调顺序不改变产品定位。
+
+以[终评版](30_Deliverables/02_课堂汇报与演示/2026-12-18_Fold90_折叠打印机终评版/说明.md)为准。已重做答辩、六板、迭代、逐页口播、合稿工具与两支有声动画。旧场景版停止合稿。未改变硬件、配置和实测状态。下一步收实际工位、折展和同点复位读数、模块装拆和备料记录、原型完整实拍与输出，补板 1、2、4、5、6 与 P13–17、20。旧设计值勿填为实测。
+
+**2026-12-14 18:56　旧版已停用，保存变更历史**
+
+[全组新版](30_Deliverables/02_课堂汇报与演示/2026-12-18_Fold90_终评陈述/说明.md) 取代下方早期课件排期、双板和旧填空稿。第 6 组以一片花瓣的两次打样串起原第 7 组丝材烘干、第 8 组独立蜡筒活塞头和第 11 组折叠运动平台。主讲 14 页，备查 8 页，A1 六张，迭代 9 页。答辩 15 分钟与版面规格为组内建议。新版离线合稿页默认 32 项，可展开备查，模板均已通过 WPS 打开、导出与试填。P12 附 28.25 秒静音设计动画。
+
+**旧版问题**　曾把单个扩展模块的应用场景误作整机任务，此版页序和工作场景不再沿用。
+
+**2026-12-14 09:12　答辩与展板填空稿（仅云盘，无新增提交或 PR）**
+
+[全组工作包](30_Deliverables/02_课堂汇报与演示/2026-12-14_Fold90_全组填空模板/说明.md) 内含 12 页主讲及 1 页备查的可编辑答辩稿、两张 A1 竖板、分工单、离线填报与合稿工具。两份 PPTX 均已用 WPS 打开并导出 PDF。合并、冲突保留、试填照片与三次读数、部分留空和导出已用临时数据验证，交付稿不含测试值。原样稿保留，硬件状态不变。
+
+**历史安排**　旧填空稿保留备查。终评日期与交付优先级见上方最新公告。进度 JSON 含照片，仅在组内流转。
+
+**2026-12-14 02:02　课程原件核对与结课交付工作包（仅云盘，未推送，无新增提交或 PR）**
+
+[结课与复现工作包](30_Deliverables/01_方案文档/2026-12-14_FoldMix_结课与复现/先读我.md) 已附原页标记、终评提纲、三连打与复跑记录、图解手册及双语草稿。[两张 A1](30_Deliverables/02_课堂汇报与演示/2026-12-14_FoldMix_终评展板/说明.md) 按中期规格作为终评补充。Kimi 统一入口因账号配置指纹变化未派出，课程证据由主端核对；Neon 做公开案例调研。打印档为电子校样，未实物试印。机器未放行，台架结果与硬件状态不变。课程摘录、内部记录及未获授权的照片切勿随同步公开。
+
+**历史课件排期，已由新公告更新**　开题 PDF 第 105、109、131–132 页列 12 月 14 日 ⑩、12 月 17 日 ⑪，图例要求当天中午前入库。学生版 PPTX 与 Brief 早一周。终评按最新群公告执行，12 月 18 日周五展示。整组上台、三线应答见讲座 PPTX 第 239 页教师备注。01:40 单次定时已删除。
+
+**2026-12-14 00:45　同步后双片续剪已完成（云盘留存，无新增提交或 PR）**
+
+已重新核对主干资料与远端 main（62420ad），[双片放映版](30_Deliverables/02_课堂汇报与演示/2026-12-13_FoldMix_短片/2026-12-14_双片放映版/放映说明.md) 已另存。项目片 107.25 秒，含单柱旧方案、蜡材倒模与手挤实验、独立备料仓及换整头的原因。使用片 85.50 秒，按 R4.0 改版 fold_steps 改为先锁柱脚再插挡片，解锁时先拔挡片再松柱脚，并补充冷床、试打与停机卸压。旧 v11、v8 与中断初剪未改。
+
+全片解码、51 句旁白和字幕对时、分镜及重点声音核验通过。已从独立缓存还原配音复验。保留 Fold Mix，未更改硬件或配置，设计演示不作整机实测或一镜到底证明。定时已删除，不再重复续跑。**下次第一步**　课堂放映直接用 12 月 14 日目录，后续若冻结机器护照，再按经验证的实际流程核对使用片。原工程联调待办不变。
+
+**2026-12-13 23:40　第四轮双语视觉（云盘交付，无提交或 PR）**
+
+用户希望补英文名并加强视觉体系。[层出三维 LayerSpring 3D / 折印 Fold90](30_Deliverables/02_课堂汇报与演示/2026-12-13_FoldMix_品牌主视觉/第四轮_LayerSpring3D_Fold90/说明.md) 是主端的双语提案。首次亮相配 Folding 3D Printer。标志取三条转过直角的打印线和一个转轴圆点。已核对视觉手册、展览物料、SVG 与 PNG，离线选用页支持 48 种组合。场景和样件为概念图，不作实测证明。设备状态、工程名及既有视频未改。**下次第一步**　按约定 00:30 重读主干及同步增量再续剪，名称以用户最新明确意见为准，未定案前保留工程名和原片。
+
+**2026-12-13 22:36　品牌与作品分开命名（仅云盘，无提交或 PR）**
+
+用户认可品牌“层出三维”，要求作品名更突出折叠。主端提出“折印”，组合展示为 [层出三维 · 折印](30_Deliverables/02_课堂汇报与演示/2026-12-13_FoldMix_品牌主视觉/第三轮_层出三维·折印/说明.md)。已输出视觉手册、主视觉、标志、海报、A2 展板、A5 桌牌、双面对折卡、标签和课堂投影，完成电子校样。尚未实物试印，创意图不作实测依据。工程名、工程状态与旧视频未改。**下次第一步**　00:30 按用户要求重读同步后的主干资料再续剪，优先遵循用户届时的定名意见。尚未确认的“折印”保留为作品提案，不批量替换正式文件或仓库名。
+
+**2026-12-13 21:50　品牌第二轮（仅云盘，无提交或 PR）**
+
+用户要求优先从名称感知 3D 打印与逐层成形。第一轮“同台”不再主推。[第二轮提案与普通话试读](30_Deliverables/02_课堂汇报与演示/2026-12-13_FoldMix_品牌主视觉/第二轮_打印机命名/说明.md) 汇总案例及四案比较，主端推荐“层出三维”，Neon 复评推荐“层印三维”。均未获用户定名，视频暂沿用原工程名。已检查九页 PDF、音频与标志文件，未做真人调研或商标核名。设备状态不变。下一步仍按下方时间重读同步资料再续剪。
+
+**2026-12-13 21:33　品牌提案与短片续剪（仅云盘，未推送，无新增提交或 PR）**
+
+- [同台 FOLDRIG 品牌候选](30_Deliverables/02_课堂汇报与演示/2026-12-13_FoldMix_品牌主视觉/说明.md) 已输出五页提案、三张主视觉及铭牌、两张模块标签、SVG 与透明 PNG。命名咨询已完成，尚未改名。概念图不作为机械、装配或试打证据。硬件功能状态与现场联调次序不变。
+- **短片下次第一步**　用户指定 12 月 14 日 00:30 同步后先重读主干资料，对照更新再续剪。原版 v11 与 v8 留存。[双片重剪](30_Deliverables/02_课堂汇报与演示/2026-12-13_FoldMix_短片/双片重剪/) 内为中途审看稿，最后一轮重编被暂停，工程文本与输出需要重新比对。项目片讲折叠、分模块和换整头的选择依据，使用片只讲操作。短片目录按既有规则留在云盘。
+
+**2026-12-13 21:25 本机云盘与 GitHub 主仓双向拉齐已完成（[PR #24](https://github.com/CodyNing-desi/foldable-3d-printer/pull/24) 已合并 · 分支保留）**
 1. **GitHub → 云盘回拷与旧 STL 清理**：已将协作者 [PR #22](https://github.com/CodyNing-desi/foldable-3d-printer/pull/22)（`11a031b` / `592fa2e`）的 29 个新增/更新文件（含 `03_主机R4.0改_路线1与免烙铁V3/` 下 `08_V2`、`09_V2` 改件 A/B、`10a_V3 4.8mm` 5 个 STL、`04_分盘切片_3MF/` 5 盘 `.3mf` 切片、新版总装 `.blend`/检视图与说明书、[`20_Engineering/00_项目导航.md`](20_Engineering/00_项目导航.md) 及 [`03_CAD_Models/README.md`](20_Engineering/03_CAD_Models/README.md)）完整回拷至本机云盘，并将已被取代的 3 个旧 STL（`08_Y前惰轮双耳张紧座_2020版.stl`、`09_Y后横置电机一体桥座_2020版.stl`、`10a_V3_型材槽定位卡榫_欧标宽松版.stl`）移入 Windows 回收站。
 2. **大体积短片目录口径定稿**：[`30_Deliverables/02_课堂汇报与演示/2026-12-13_FoldMix_短片/`](30_Deliverables/02_课堂汇报与演示/2026-12-13_FoldMix_短片/说明.md)（607 文件 / `585.7 MB`，含 4 支 `>50 MB` 成片 MP4 与 569 个过程文件）已列入 [`sync_manifest.json`](40_Releases/01_GitHub_Sync/sync_manifest.json) 排除项留存 Google Drive，不入 Git 仓库。
-3. **云盘 → GitHub 镜像推进**：拟通过 [`sync_foldmix_to_repo.ps1`](40_Releases/01_GitHub_Sync/sync_foldmix_to_repo.ps1) 将本机 12-13 新增/修改项（[`Fold_Mix_SpritePro_打印头延长线_乐高式小白说明书.html`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/Fold_Mix_SpritePro_打印头延长线_乐高式小白说明书.html)、[`klipper_config_draft/README.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/README.md) 与本 [`HANDOFF.md`](HANDOFF.md)）同步至独立分支 `sync/fold-mix-20261213-bidirectional-sync` 并合入 `main`（合并不删分支）；协作者 OPEN [PR #19](https://github.com/CodyNing-desi/foldable-3d-printer/pull/19) 与展示站仓 `foldable-printer-showcase-repo`（`da330fe`）本轮均保持不动。
+3. **云盘 → GitHub 镜像合入 `main`**：已通过 [`sync_foldmix_to_repo.ps1`](40_Releases/01_GitHub_Sync/sync_foldmix_to_repo.ps1) 将本机 12-13 新增/修改项（[`Fold_Mix_SpritePro_打印头延长线_乐高式小白说明书.html`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/Fold_Mix_SpritePro_打印头延长线_乐高式小白说明书.html)、[`klipper_config_draft/README.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/README.md) 与本 [`HANDOFF.md`](HANDOFF.md)）推至独立分支 `sync/fold-mix-20261213-bidirectional-sync`（提交 `1c68ab0`），`hygiene` CI PASS 并通过 [PR #24](https://github.com/CodyNing-desi/foldable-3d-printer/pull/24) 合入 `main`（合并提交 `62420ad`，分支保留），本地仓库已快进至干净 `main`；协作者 OPEN [PR #19](https://github.com/CodyNing-desi/foldable-3d-printer/pull/19) 与展示站仓 `foldable-printer-showcase-repo`（`da330fe`）本轮均保持不动。
 
 **2026-12-13 18:55 核校并微调《Sprite Pro 打印头延长线乐高式小白说明书》归档（纯离线 · 随 2026-12-13 双向拉齐同步至 GitHub）**
 1. **逐项核验与 5 处最小修补落地**：已对微信接收的离线单文件 [`Fold_Mix_SpritePro_打印头延长线_乐高式小白说明书.html`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/sprite_pro_bench_test/Fold_Mix_SpritePro_打印头延长线_乐高式小白说明书.html)（含 `12` 步 SVG/主板图与 `9` 个 `M8P` 像素高亮框）完成核对并修补 5 处实操细节归档至 `sprite_pro_bench_test/`（微信原文件未动）：① `STEP 09` 风扇 `XH2.54` 极性改为断电防呆口试插或对照 `FAN0/FAN1` 在主板正面视角确认左红(+)右黑(-)，消除正反面看反风险；② `STEP 10` `TH0` 屏蔽网优先接电源 `V-` 螺钉端子或首测包死悬空，禁缠主板密排针；③ `STEP 05` 标注 `2464` PVC 线偏硬须留大铰链弧；④ `STEP 07` 补注 `HE0` 粗红线吃锡与拉扯复检；⑤ `STEP 09/12` 补注焊点远离加热块、确认 `Motor5` `DIAG` 空置及 `deploySafe` 占位下须先跑 `-Action deploySpriteBench` 才显喷头温度。同步更新 [`klipper_config_draft/README.md`](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/README.md) 与 [`README.md`](README.md)。
