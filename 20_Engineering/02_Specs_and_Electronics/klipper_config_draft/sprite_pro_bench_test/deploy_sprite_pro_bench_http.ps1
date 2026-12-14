@@ -105,7 +105,9 @@ function Upload-PrinterCfg {
         throw "Failed to upload printer.cfg from $LocalPath"
     }
     $parsed = $raw | ConvertFrom-Json
-    if (-not $parsed.result) {
+    $hasResult = ($null -ne $parsed.PSObject.Properties['result'] -and $parsed.result)
+    $hasItem = ($null -ne $parsed.PSObject.Properties['item'] -and $parsed.item)
+    if (-not $hasResult -and -not $hasItem) {
         throw "Unexpected upload response: $raw"
     }
 }
