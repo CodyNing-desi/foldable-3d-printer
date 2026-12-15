@@ -154,7 +154,23 @@ ARCHIVE_JS = r"""
       label: rb === "pass" ? "已回滚" : `步骤 ${doneSteps.size}/${DATA.steps.length}`,
       detail: rb === "pass" ? `已回滚 deploySafe · 记录 ${filledFields}/${totalFields} 项` : `测试完务必退温后 rollback · 已填 ${filledFields}/${totalFields} 项` };
 
-    const gates = [gBedIns, gBedR, gColdMech, gEndstops, gBedHeat, gPid, gRollback];
+    // 8. 06S carriage & Sprite Pro mount stability + 21_V2 readiness check
+    const s06Washer = String(testLog.s06_mgn_washer || "未核");
+    const s06Wiggle = evalCheckStatus(testLog.s06_wiggle);
+    const s06Xhit = evalCheckStatus(testLog.s06_xstop_hit);
+    const s06Nozzle = evalCheckStatus(testLog.s06_nozzle_6screws);
+    const s21Ready = String(testLog.s21_v2_ready || "未核");
+    const s21Status = evalCheckStatus(s21Ready);
+    let gS06 = { id: "s06_mount", title: "8. 06S 滑车 & 21_V2 机械确认", state: "pending", label: "待核", detail: "按《06S 说明书》确认 MGN12H 垫片、手扳零晃动、左限位撞片、6 颗喷头螺丝与 21_V2 后托架" };
+    if (s06Washer === "未处理" || s06Wiggle === "fail" || s06Xhit === "fail" || s06Nozzle === "fail" || s21Status === "fail") {
+      gS06 = { ...gS06, state: "fail", label: "装机阻断", detail: `垫片=${s06Washer} · 晃动=${testLog.s06_wiggle} · X撞片=${testLog.s06_xstop_hit} · 6孔=${testLog.s06_nozzle_6screws} · 21_V2=${s21Ready}` };
+    } else if ((s06Washer === "已垫片" || s06Washer === "用 M3×6") && s06Wiggle === "pass" && s06Xhit === "pass" && s06Nozzle === "pass") {
+      gS06 = { ...gS06, state: "pass", label: "PASS", detail: `${s06Washer}，手扳零晃动，X-12 触发及 6 孔全 PASS · 21_V2=${s21Ready}` };
+    } else if (s06Washer !== "未核" || s06Wiggle === "pass" || s06Xhit === "pass" || s06Nozzle === "pass" || s21Ready !== "未核") {
+      gS06 = { ...gS06, state: "warn", label: "部分完成", detail: `垫片=${s06Washer} · 21_V2=${s21Ready}，请补齐其余 06S 装机核对项` };
+    }
+
+    const gates = [gBedIns, gBedR, gColdMech, gEndstops, gBedHeat, gPid, gRollback, gS06];
     const hasFail = gates.some(g => g.state === "fail");
     const hasWarn = gates.some(g => g.state === "warn");
     const corePass = [gBedIns, gBedR, gEndstops, gBedHeat, gPid, gRollback].every(g => g.state === "pass" || g.state === "warn") && th0 === "pass" && wEnd === "pass" && wBed === "pass";
@@ -216,6 +232,11 @@ ARCHIVE_JS = r"""
       `  E5_plate_to_heater_OL: ${yamlVal(c.E5_plate_to_heater_OL)}`,
       `  E5_bed_ohm: ${numVal("E5_bed_ohm") ?? "null"}`,
       `  E5_ntc_kohm: ${numVal("E5_ntc_kohm") ?? "null"}`,
+      `  s06_mgn_washer: ${yamlVal(c.s06_mgn_washer)}`,
+      `  s06_wiggle: ${yamlVal(c.s06_wiggle)}`,
+      `  s06_xstop_hit: ${yamlVal(c.s06_xstop_hit)}`,
+      `  s06_nozzle_6screws: ${yamlVal(c.s06_nozzle_6screws)}`,
+      `  s21_v2_ready: ${yamlVal(c.s21_v2_ready)}`,
       `  TH0_shield_insulated: ${yamlVal(c.TH0_shield_insulated)}`,
       `  A5_X_Y_Z1rev_mm: [${numVal("A5_x_travel_mm") ?? "null"}, ${numVal("A5_y_travel_mm") ?? "null"}, ${numVal("A5_z_1rev_mm") ?? "null"}]`,
       `  A2_Zmax_L_R_mm: [${numVal("A2_zmax_L_mm") ?? "null"}, ${numVal("A2_zmax_R_mm") ?? "null"}]`,
@@ -242,7 +263,7 @@ ARCHIVE_JS = r"""
       `# [heater_bed] pid_Kp: ${numVal("bed_pid_kp") ?? "PENDING"} | pid_Ki: ${numVal("bed_pid_ki") ?? "PENDING"} | pid_Kd: ${numVal("bed_pid_kd") ?? "PENDING"}`,
     ].join("\n");
     const gateLines = payload.gates.map(g => `- [${g.label}] ${g.title}：${g.detail}`).join("\n");
-    return `# Fold Mix 联测前组件测试实测存档\n\n- 导出时间：${payload.exported_at}\n- 综合门禁状态：\`${payload.overall_status}\`\n- 步骤进度：${payload.summary.steps_done}/${payload.summary.steps_total} · 备料：${payload.summary.bom_checked}/${payload.summary.bom_total} · 记录项：${payload.summary.fields_filled}/${payload.summary.fields_total}\n\n## 7 项自动门禁结果\n${gateLines}\n\n## 结构化参数块 & 推荐 Klipper 配置\n\`\`\`yaml\n${yamlBlock}\n\`\`\`\n\n\`\`\`ini\n${cfgSnippet}\n\`\`\`\n`;
+    return `# Fold Mix 联测前组件测试实测存档\n\n- 导出时间：${payload.exported_at}\n- 综合门禁状态：\`${payload.overall_status}\`\n- 步骤进度：${payload.summary.steps_done}/${payload.summary.steps_total} · 备料：${payload.summary.bom_checked}/${payload.summary.bom_total} · 记录项：${payload.summary.fields_filled}/${payload.summary.fields_total}\n\n## 8 项自动门禁结果\n${gateLines}\n\n## 结构化参数块 & 推荐 Klipper 配置\n\`\`\`yaml\n${yamlBlock}\n\`\`\`\n\n\`\`\`ini\n${cfgSnippet}\n\`\`\`\n`;
   }
   function renderFieldControl(f, compact) {
     const val = testLog[f.key] ?? "";
@@ -274,7 +295,7 @@ ARCHIVE_JS = r"""
       const msgMap = {
         BLOCKED_DO_NOT_POWER_ON: "⛔ 检测到 FAIL 高危项（绝缘漏电/短路/接线或限位异常），严禁上电或推进，先处理标红项！",
         READY_WITH_WARNINGS: "⚠️ 核心测项已收齐（含限功率或待补项提醒）；导出 .json 发我即可生成整机 Klipper 配置。",
-        READY_FOR_COMMISSIONING: "✅ 全部 7 项门禁 PASS！导出 .json 发我即可立即进入 R4.0 整机联调。",
+        READY_FOR_COMMISSIONING: "✅ 全部 8 项门禁 PASS！导出 .json 发我即可立即进入 R4.0 整机联调。",
         IN_PROGRESS: `已填 ${ev.filledFields}/${ev.totalFields} 项。可边测边在每步左栏录入，随时支持导出 .json 存档。`,
       };
       sub.textContent = msgMap[ev.overallStatus];

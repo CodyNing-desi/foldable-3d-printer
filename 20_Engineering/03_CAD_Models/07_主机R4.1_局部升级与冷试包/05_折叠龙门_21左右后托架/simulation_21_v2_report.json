@@ -1,0 +1,628 @@
+{
+  "static_collisions": [],
+  "fold_sweep_real_collisions": [],
+  "fold_sweep_tangent_contacts": [
+    [
+      90,
+      "型材｜左Z立柱_2020_L300.001"
+    ],
+    [
+      90,
+      "型材｜右Z立柱_2020_L300.001"
+    ]
+  ],
+  "fold_sweep_min_gap": {
+    "mm": 15.11,
+    "deg": 90,
+    "part": "传动｜左Z电机与联轴器.001"
+  },
+  "retract_sweep_real_collisions_100mm": [],
+  "retract_sweep_tangent_contacts_frames": 50,
+  "retract_sweep_non_column_collisions_101mm": [],
+  "min_03_cap_3d_clearance_mm": 2.58,
+  "cap_clearance_at_dy196_mm": 2.58,
+  "support_continuous_all_50_frames": true,
+  "folded_envelope_with_06s_sprite_mm": {
+    "x": [
+      -207.4,
+      207.4
+    ],
+    "y": [
+      -152.5,
+      213.5
+    ],
+    "z": [
+      85.0,
+      207.0
+    ]
+  },
+  "folded_envelope_gantry_only_mm": {
+    "x": [
+      -207.4,
+      207.4
+    ],
+    "y": [
+      -152.5,
+      213.5
+    ],
+    "z": [
+      85.0,
+      164.0
+    ]
+  },
+  "cap_clearance_curve": [
+    {
+      "dy": 0,
+      "min_3d_gap_mm": 156.43
+    },
+    {
+      "dy": -4,
+      "min_3d_gap_mm": 152.68
+    },
+    {
+      "dy": -8,
+      "min_3d_gap_mm": 148.94
+    },
+    {
+      "dy": -12,
+      "min_3d_gap_mm": 145.21
+    },
+    {
+      "dy": -16,
+      "min_3d_gap_mm": 141.5
+    },
+    {
+      "dy": -20,
+      "min_3d_gap_mm": 137.8
+    },
+    {
+      "dy": -24,
+      "min_3d_gap_mm": 134.13
+    },
+    {
+      "dy": -28,
+      "min_3d_gap_mm": 130.47
+    },
+    {
+      "dy": -32,
+      "min_3d_gap_mm": 126.83
+    },
+    {
+      "dy": -36,
+      "min_3d_gap_mm": 123.22
+    },
+    {
+      "dy": -40,
+      "min_3d_gap_mm": 119.62
+    },
+    {
+      "dy": -44,
+      "min_3d_gap_mm": 116.06
+    },
+    {
+      "dy": -48,
+      "min_3d_gap_mm": 112.53
+    },
+    {
+      "dy": -52,
+      "min_3d_gap_mm": 109.02
+    },
+    {
+      "dy": -56,
+      "min_3d_gap_mm": 105.56
+    },
+    {
+      "dy": -60,
+      "min_3d_gap_mm": 102.13
+    },
+    {
+      "dy": -64,
+      "min_3d_gap_mm": 98.74
+    },
+    {
+      "dy": -68,
+      "min_3d_gap_mm": 95.41
+    },
+    {
+      "dy": -72,
+      "min_3d_gap_mm": 92.12
+    },
+    {
+      "dy": -76,
+      "min_3d_gap_mm": 88.89
+    },
+    {
+      "dy": -80,
+      "min_3d_gap_mm": 85.73
+    },
+    {
+      "dy": -84,
+      "min_3d_gap_mm": 82.64
+    },
+    {
+      "dy": -88,
+      "min_3d_gap_mm": 79.64
+    },
+    {
+      "dy": -92,
+      "min_3d_gap_mm": 76.72
+    },
+    {
+      "dy": -96,
+      "min_3d_gap_mm": 73.89
+    },
+    {
+      "dy": -100,
+      "min_3d_gap_mm": 71.16
+    },
+    {
+      "dy": -104,
+      "min_3d_gap_mm": 68.56
+    },
+    {
+      "dy": -108,
+      "min_3d_gap_mm": 66.09
+    },
+    {
+      "dy": -112,
+      "min_3d_gap_mm": 63.78
+    },
+    {
+      "dy": -116,
+      "min_3d_gap_mm": 61.65
+    },
+    {
+      "dy": -120,
+      "min_3d_gap_mm": 59.7
+    },
+    {
+      "dy": -124,
+      "min_3d_gap_mm": 57.97
+    },
+    {
+      "dy": -128,
+      "min_3d_gap_mm": 56.47
+    },
+    {
+      "dy": -132,
+      "min_3d_gap_mm": 55.21
+    },
+    {
+      "dy": -136,
+      "min_3d_gap_mm": 54.22
+    },
+    {
+      "dy": -140,
+      "min_3d_gap_mm": 52.83
+    },
+    {
+      "dy": -144,
+      "min_3d_gap_mm": 49.28
+    },
+    {
+      "dy": -148,
+      "min_3d_gap_mm": 45.73
+    },
+    {
+      "dy": -152,
+      "min_3d_gap_mm": 42.18
+    },
+    {
+      "dy": -156,
+      "min_3d_gap_mm": 38.63
+    },
+    {
+      "dy": -160,
+      "min_3d_gap_mm": 35.09
+    },
+    {
+      "dy": -164,
+      "min_3d_gap_mm": 31.56
+    },
+    {
+      "dy": -168,
+      "min_3d_gap_mm": 28.03
+    },
+    {
+      "dy": -172,
+      "min_3d_gap_mm": 24.52
+    },
+    {
+      "dy": -176,
+      "min_3d_gap_mm": 21.02
+    },
+    {
+      "dy": -180,
+      "min_3d_gap_mm": 17.55
+    },
+    {
+      "dy": -184,
+      "min_3d_gap_mm": 14.13
+    },
+    {
+      "dy": -188,
+      "min_3d_gap_mm": 10.52
+    },
+    {
+      "dy": -192,
+      "min_3d_gap_mm": 6.53
+    },
+    {
+      "dy": -196,
+      "min_3d_gap_mm": 2.58
+    }
+  ],
+  "statics": {
+    "total_gantry_mass_kg": 3.381,
+    "masses": [
+      {
+        "part": "2x 2020x300 Z columns",
+        "kg": 0.54,
+        "y_up": 40.0,
+        "z_up": 249.0
+      },
+      {
+        "part": "2x MGN9 Z rails + blocks",
+        "kg": 0.36,
+        "y_up": 26.0,
+        "z_up": 244.0
+      },
+      {
+        "part": "2x TR8x300 leadscrews + nuts",
+        "kg": 0.24,
+        "y_up": 40.0,
+        "z_up": 299.0
+      },
+      {
+        "part": "2x NEMA17 42-40 Z motors + couplers",
+        "kg": 0.56,
+        "y_up": 40.0,
+        "z_up": 134.0
+      },
+      {
+        "part": "2020x350 top brace + 03 corner mounts",
+        "kg": 0.42,
+        "y_up": 20.0,
+        "z_up": 388.0
+      },
+      {
+        "part": "2020x350 X beam + MGNR12 + MGN12H",
+        "kg": 0.55,
+        "y_up": 14.0,
+        "z_up": 177.0
+      },
+      {
+        "part": "42-34 X motor + belt + 04/05 ends",
+        "kg": 0.38,
+        "y_up": 12.0,
+        "z_up": 196.0
+      },
+      {
+        "part": "06S PETG carriage + hardware",
+        "kg": 0.05,
+        "y_up": 0.0,
+        "z_up": 165.0
+      },
+      {
+        "part": "Creality Sprite Pro bare toolhead",
+        "kg": 0.281,
+        "y_up": -22.0,
+        "z_up": 140.0
+      }
+    ],
+    "y0_cog_folded_mm": 182.27,
+    "dy_cog_crosses_hinge_mm": -127.27,
+    "peak_dy0_R21_each_N": 29.21,
+    "retract_dy196_R21_each_N": -15.78,
+    "design_load_2x_N": 58.42,
+    "conservative_flange_bending_MPa": 5.02,
+    "ribbed_root_bending_MPa": 0.47,
+    "petg_z_interlayer_limit_MPa": 18.0,
+    "safety_factor_vs_petg_z": 3.6,
+    "safety_factor_ribbed": 38.1,
+    "conservative_tip_deflection_mm": 0.139,
+    "shear_key_bearing_MPa": 1.83,
+    "curve": [
+      {
+        "dy": 0,
+        "y_cog": 182.27,
+        "R21_each_N": 29.21,
+        "Rhinge_tot_N": -25.26
+      },
+      {
+        "dy": -4,
+        "y_cog": 178.27,
+        "R21_each_N": 28.29,
+        "Rhinge_tot_N": -23.42
+      },
+      {
+        "dy": -8,
+        "y_cog": 174.27,
+        "R21_each_N": 27.38,
+        "Rhinge_tot_N": -21.58
+      },
+      {
+        "dy": -12,
+        "y_cog": 170.27,
+        "R21_each_N": 26.46,
+        "Rhinge_tot_N": -19.75
+      },
+      {
+        "dy": -16,
+        "y_cog": 166.27,
+        "R21_each_N": 25.54,
+        "Rhinge_tot_N": -17.91
+      },
+      {
+        "dy": -20,
+        "y_cog": 162.27,
+        "R21_each_N": 24.62,
+        "Rhinge_tot_N": -16.07
+      },
+      {
+        "dy": -24,
+        "y_cog": 158.27,
+        "R21_each_N": 23.7,
+        "Rhinge_tot_N": -14.24
+      },
+      {
+        "dy": -28,
+        "y_cog": 154.27,
+        "R21_each_N": 22.78,
+        "Rhinge_tot_N": -12.4
+      },
+      {
+        "dy": -32,
+        "y_cog": 150.27,
+        "R21_each_N": 21.87,
+        "Rhinge_tot_N": -10.57
+      },
+      {
+        "dy": -36,
+        "y_cog": 146.27,
+        "R21_each_N": 20.95,
+        "Rhinge_tot_N": -8.73
+      },
+      {
+        "dy": -40,
+        "y_cog": 142.27,
+        "R21_each_N": 20.03,
+        "Rhinge_tot_N": -6.89
+      },
+      {
+        "dy": -44,
+        "y_cog": 138.27,
+        "R21_each_N": 19.11,
+        "Rhinge_tot_N": -5.06
+      },
+      {
+        "dy": -48,
+        "y_cog": 134.27,
+        "R21_each_N": 18.19,
+        "Rhinge_tot_N": -3.22
+      },
+      {
+        "dy": -52,
+        "y_cog": 130.27,
+        "R21_each_N": 17.28,
+        "Rhinge_tot_N": -1.38
+      },
+      {
+        "dy": -56,
+        "y_cog": 126.27,
+        "R21_each_N": 16.36,
+        "Rhinge_tot_N": 0.45
+      },
+      {
+        "dy": -60,
+        "y_cog": 122.27,
+        "R21_each_N": 15.44,
+        "Rhinge_tot_N": 2.29
+      },
+      {
+        "dy": -64,
+        "y_cog": 118.27,
+        "R21_each_N": 14.52,
+        "Rhinge_tot_N": 4.12
+      },
+      {
+        "dy": -68,
+        "y_cog": 114.27,
+        "R21_each_N": 13.6,
+        "Rhinge_tot_N": 5.96
+      },
+      {
+        "dy": -72,
+        "y_cog": 110.27,
+        "R21_each_N": 12.69,
+        "Rhinge_tot_N": 7.8
+      },
+      {
+        "dy": -76,
+        "y_cog": 106.27,
+        "R21_each_N": 11.77,
+        "Rhinge_tot_N": 9.63
+      },
+      {
+        "dy": -80,
+        "y_cog": 102.27,
+        "R21_each_N": 10.85,
+        "Rhinge_tot_N": 11.47
+      },
+      {
+        "dy": -84,
+        "y_cog": 98.27,
+        "R21_each_N": 9.93,
+        "Rhinge_tot_N": 13.31
+      },
+      {
+        "dy": -88,
+        "y_cog": 94.27,
+        "R21_each_N": 9.01,
+        "Rhinge_tot_N": 15.14
+      },
+      {
+        "dy": -92,
+        "y_cog": 90.27,
+        "R21_each_N": 8.09,
+        "Rhinge_tot_N": 16.98
+      },
+      {
+        "dy": -96,
+        "y_cog": 86.27,
+        "R21_each_N": 7.18,
+        "Rhinge_tot_N": 18.81
+      },
+      {
+        "dy": -100,
+        "y_cog": 82.27,
+        "R21_each_N": 6.26,
+        "Rhinge_tot_N": 20.65
+      },
+      {
+        "dy": -104,
+        "y_cog": 78.27,
+        "R21_each_N": 5.34,
+        "Rhinge_tot_N": 22.49
+      },
+      {
+        "dy": -108,
+        "y_cog": 74.27,
+        "R21_each_N": 4.42,
+        "Rhinge_tot_N": 24.32
+      },
+      {
+        "dy": -112,
+        "y_cog": 70.27,
+        "R21_each_N": 3.5,
+        "Rhinge_tot_N": 26.16
+      },
+      {
+        "dy": -116,
+        "y_cog": 66.27,
+        "R21_each_N": 2.59,
+        "Rhinge_tot_N": 28.0
+      },
+      {
+        "dy": -120,
+        "y_cog": 62.27,
+        "R21_each_N": 1.67,
+        "Rhinge_tot_N": 29.83
+      },
+      {
+        "dy": -124,
+        "y_cog": 58.27,
+        "R21_each_N": 0.75,
+        "Rhinge_tot_N": 31.67
+      },
+      {
+        "dy": -128,
+        "y_cog": 54.27,
+        "R21_each_N": -0.17,
+        "Rhinge_tot_N": 33.5
+      },
+      {
+        "dy": -132,
+        "y_cog": 50.27,
+        "R21_each_N": -1.09,
+        "Rhinge_tot_N": 35.34
+      },
+      {
+        "dy": -136,
+        "y_cog": 46.27,
+        "R21_each_N": -2.0,
+        "Rhinge_tot_N": 37.18
+      },
+      {
+        "dy": -140,
+        "y_cog": 42.27,
+        "R21_each_N": -2.92,
+        "Rhinge_tot_N": 39.01
+      },
+      {
+        "dy": -144,
+        "y_cog": 38.27,
+        "R21_each_N": -3.84,
+        "Rhinge_tot_N": 40.85
+      },
+      {
+        "dy": -148,
+        "y_cog": 34.27,
+        "R21_each_N": -4.76,
+        "Rhinge_tot_N": 42.69
+      },
+      {
+        "dy": -152,
+        "y_cog": 30.27,
+        "R21_each_N": -5.68,
+        "Rhinge_tot_N": 44.52
+      },
+      {
+        "dy": -156,
+        "y_cog": 26.27,
+        "R21_each_N": -6.6,
+        "Rhinge_tot_N": 46.36
+      },
+      {
+        "dy": -160,
+        "y_cog": 22.27,
+        "R21_each_N": -7.51,
+        "Rhinge_tot_N": 48.19
+      },
+      {
+        "dy": -164,
+        "y_cog": 18.27,
+        "R21_each_N": -8.43,
+        "Rhinge_tot_N": 50.03
+      },
+      {
+        "dy": -168,
+        "y_cog": 14.27,
+        "R21_each_N": -9.35,
+        "Rhinge_tot_N": 51.87
+      },
+      {
+        "dy": -172,
+        "y_cog": 10.27,
+        "R21_each_N": -10.27,
+        "Rhinge_tot_N": 53.7
+      },
+      {
+        "dy": -176,
+        "y_cog": 6.27,
+        "R21_each_N": -11.19,
+        "Rhinge_tot_N": 55.54
+      },
+      {
+        "dy": -180,
+        "y_cog": 2.27,
+        "R21_each_N": -12.1,
+        "Rhinge_tot_N": 57.38
+      },
+      {
+        "dy": -184,
+        "y_cog": -1.73,
+        "R21_each_N": -13.02,
+        "Rhinge_tot_N": 59.21
+      },
+      {
+        "dy": -188,
+        "y_cog": -5.73,
+        "R21_each_N": -13.94,
+        "Rhinge_tot_N": 61.05
+      },
+      {
+        "dy": -192,
+        "y_cog": -9.73,
+        "R21_each_N": -14.86,
+        "Rhinge_tot_N": 62.89
+      },
+      {
+        "dy": -196,
+        "y_cog": -13.73,
+        "R21_each_N": -15.78,
+        "Rhinge_tot_N": 64.72
+      }
+    ]
+  }
+}

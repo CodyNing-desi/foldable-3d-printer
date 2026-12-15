@@ -32,14 +32,20 @@ TEST_SCHEMA = {
                  "options": ["未核", "PASS（顺滑且X-12清脆响）", "FAIL（卡阻或未压响）"], "step": "step_06"},
                 {"key": "sprite_6screws_ok", "label": "Sprite Pro 6 颗螺丝紧固", "type": "select", "default": "未核",
                  "options": ["未核", "PASS（下2×M3×16+上4×M3×8全紧且◎贴平）", "FAIL（孔位或螺丝异常）"], "step": "step_08"},
+                {"key": "b21_installed", "label": "21_V2 左右后托架 8×M5 锁固", "type": "select", "default": "未核",
+                 "options": ["未核", "PASS（抗剪键落槽+8套M5×10锁实）", "暂未装（待打印）", "FAIL（松动或干涉03柱顶座）"], "step": "step_09"},
+                {"key": "b21_shim_selected", "label": "21_V2 选定顶面调高滑垫档位", "type": "select", "default": "未测",
+                 "options": ["未测", "1凹口（99 mm）", "2凹口（100 mm 基准）", "3凹口（101 mm）", "暂未装"], "step": "step_09"},
+                {"key": "b21_fold_retract_ok", "label": "21_V2 后倒落座 & 滑轨收拢复核", "type": "select", "default": "未核",
+                 "options": ["未核", "PASS（双侧平贴+收拢顺滑+前铰已锁）", "暂未装（待打印）", "FAIL（托空/顶翘/刮蹭）"], "step": "step_09"},
                 {"key": "th0_shield_insulated", "label": "TH0 银色屏蔽露丝绝缘", "type": "select", "default": "未核",
-                 "options": ["未核", "PASS（电工胶带已缠死）", "FAIL（未包绝缘）"], "step": "step_09"},
+                 "options": ["未核", "PASS（电工胶带已缠死）", "FAIL（未包绝缘）"], "step": "step_10"},
                 {"key": "hinge_arc_ok", "label": "折叠铰链圆弧线束", "type": "select", "default": "未核",
-                 "options": ["未核", "PASS（铰链圆弧≥35mm不拉扯）", "FAIL（线束偏紧）"], "step": "step_09"},
+                 "options": ["未核", "PASS（铰链圆弧≥35mm不拉扯）", "FAIL（线束偏紧）"], "step": "step_10"},
                 {"key": "manual_xyz_clearance_ok", "label": "断电手推 X/Y 极限避让", "type": "select", "default": "未核",
-                 "options": ["未核", "PASS（X/Y手推全行程不撞立柱）", "FAIL（有干涉）"], "step": "step_09"},
+                 "options": ["未核", "PASS（X/Y手推全行程不撞立柱）", "FAIL（有干涉）"], "step": "step_10"},
                 {"key": "nozzle_touch_z_margin_mm", "label": "喷嘴触床时 Z 滑块余量", "type": "number", "unit": "mm", "default": "",
-                 "placeholder": "理论 ~14.5", "step": "step_09"},
+                 "placeholder": "理论 ~14.5", "step": "step_10"},
             ],
         },
         {
@@ -48,25 +54,25 @@ TEST_SCHEMA = {
             "desc": "补齐 A5、A2、E5 与限位驱动核对，导出的 .json 文件直接发回即可生成整机 Klipper 配置。",
             "fields": [
                 {"key": "A5_z_1rev_mm", "label": "A5：Z 丝杆手转整 1 圈升降", "type": "number", "unit": "mm", "default": "",
-                 "placeholder": "预期 8.0", "step": "step_10"},
+                 "placeholder": "预期 8.0", "step": "step_11"},
                 {"key": "A5_x_travel_mm", "label": "A5：装头后 X 安全行程", "type": "number", "unit": "mm", "default": "",
-                 "placeholder": "左限位到右留3mm", "step": "step_10"},
+                 "placeholder": "左限位到右留3mm", "step": "step_11"},
                 {"key": "A5_y_travel_mm", "label": "A5：热床 Y 安全行程", "type": "number", "unit": "mm", "default": "",
-                 "placeholder": "前限位到后留3mm", "step": "step_10"},
+                 "placeholder": "前限位到后留3mm", "step": "step_11"},
                 {"key": "A2_ref_point", "label": "A2：Z 上限位测量基准", "type": "select", "default": "喷嘴尖 → PEI钢板",
-                 "options": ["喷嘴尖 → PEI钢板", "06S底边 → PEI钢板"], "step": "step_10"},
+                 "options": ["喷嘴尖 → PEI钢板", "06S底边 → PEI钢板"], "step": "step_11"},
                 {"key": "A2_zmax_L_mm", "label": "A2：Z-12L 触发高度（左）", "type": "number", "unit": "mm", "default": "",
-                 "placeholder": "左侧实测", "step": "step_10"},
+                 "placeholder": "左侧实测", "step": "step_11"},
                 {"key": "A2_zmax_R_mm", "label": "A2：Z-12R 触发高度（右）", "type": "number", "unit": "mm", "default": "",
-                 "placeholder": "右侧实测", "step": "step_10"},
+                 "placeholder": "右侧实测", "step": "step_11"},
                 {"key": "E5_bed_plate_to_ntc_OL", "label": "E5：热床铝板 ↔ NTC 蜂鸣绝缘", "type": "select", "default": "未测",
-                 "options": ["未测", "PASS（OL 不响）", "FAIL（导通报警！）"], "step": "step_10"},
+                 "options": ["未测", "PASS（OL 不响）", "FAIL（导通报警！）"], "step": "step_11"},
                 {"key": "E5_bed_heater_ohm", "label": "E5：热床粗加热线冷阻 R", "type": "number", "unit": "Ω", "default": "",
-                 "placeholder": "如 4.8；<4.61须限功率", "step": "step_10"},
+                 "placeholder": "如 4.8；<4.61须限功率", "step": "step_11"},
                 {"key": "endstops_and_drivers_ok", "label": "4 路限位 & UART帽 & M04轴位", "type": "select", "default": "未核",
-                 "options": ["未核", "PASS（4限位已接+UART帽已拔+M04在Y）", "FAIL（有缺项）"], "step": "step_10"},
+                 "options": ["未核", "PASS（4限位已接+UART帽已拔+M04在Y）", "FAIL（有缺项）"], "step": "step_11"},
                 {"key": "operator_notes", "label": "现场备注 / 异常现象", "type": "textarea", "default": "",
-                 "placeholder": "现场遇到的问题、异响、孔位偏差或需要调整的事项...", "step": "step_10"},
+                 "placeholder": "现场遇到的问题、异响、孔位偏差或需要调整的事项...", "step": "step_11"},
             ],
         },
     ],
@@ -76,8 +82,9 @@ TEST_SCHEMA = {
         "step_05": ["mgn12h_flush"],
         "step_06": ["belt_and_x12_ok"],
         "step_08": ["sprite_6screws_ok"],
-        "step_09": ["th0_shield_insulated", "hinge_arc_ok", "manual_xyz_clearance_ok", "nozzle_touch_z_margin_mm"],
-        "step_10": [
+        "step_09": ["b21_installed", "b21_shim_selected", "b21_fold_retract_ok"],
+        "step_10": ["th0_shield_insulated", "hinge_arc_ok", "manual_xyz_clearance_ok", "nozzle_touch_z_margin_mm"],
+        "step_11": [
             "A5_z_1rev_mm", "A5_x_travel_mm", "A5_y_travel_mm",
             "A2_ref_point", "A2_zmax_L_mm", "A2_zmax_R_mm",
             "E5_bed_plate_to_ntc_OL", "E5_bed_heater_ohm",
@@ -235,12 +242,23 @@ ARCHIVE_JS = r"""
       }
     }
     const mechKeys = ["mgn12h_flush", "belt_and_x12_ok", "sprite_6screws_ok", "th0_shield_insulated", "hinge_arc_ok", "manual_xyz_clearance_ok", "endstops_and_drivers_ok"];
-    let mPass = 0, mFail = 0;
+    const b21Keys = ["b21_installed", "b21_fold_retract_ok"];
+    let mPass = 0, mFail = 0, b21Pass = 0, b21Deferred = 0;
     mechKeys.forEach(k => { const st = evalCheckStatus(testLog[k]); if (st === "pass") mPass++; else if (st === "fail") mFail++; });
-    let gMech = { id: "mech_safety", title: "装机与绝缘 7 项安全核验", state: mFail > 0 ? "fail" : (mPass === mechKeys.length ? "pass" : "warn"),
-      label: mFail > 0 ? `${mFail} 项 FAIL` : `${mPass}/${mechKeys.length}`,
-      detail: mFail > 0 ? "存在装机或绝缘 FAIL 项，通电前必须整改！" : `已通过 ${mPass} 项，待确认 ${mechKeys.length - mPass} 项` };
-    if (mPass === 0 && mFail === 0) gMech = { ...gMech, state: "pending", label: `0/${mechKeys.length}`, detail: "可在第 5–10 步左栏逐项勾选" };
+    b21Keys.forEach(k => {
+      const v = String(testLog[k] || "未核");
+      const st = evalCheckStatus(v);
+      if (st === "pass") { mPass++; b21Pass++; }
+      else if (st === "fail") mFail++;
+      else if (v.startsWith("暂未装")) b21Deferred++;
+    });
+    const mechTotal = mechKeys.length + b21Keys.length;
+    const coreMechDone = mechKeys.every(k => evalCheckStatus(testLog[k]) === "pass");
+    const b21Note = b21Deferred > 0 ? "（含 21_V2 暂未装，不阻断上电）" : "";
+    let gMech = { id: "mech_safety", title: "装机与绝缘 9 项安全核验", state: mFail > 0 ? "fail" : (mPass === mechTotal ? "pass" : "warn"),
+      label: mFail > 0 ? `${mFail} 项 FAIL` : `${mPass}/${mechTotal}`,
+      detail: mFail > 0 ? "存在装机、21_V2 干涉或绝缘 FAIL 项，通电前必须整改！" : `已通过 ${mPass}/${mechTotal} 项${b21Note}` };
+    if (mPass === 0 && mFail === 0 && b21Deferred === 0) gMech = { ...gMech, state: "pending", label: `0/${mechTotal}`, detail: "可在第 5–11 步左栏逐项勾选" };
 
     const totalFields = Object.keys(LOG_FIELD_META).length;
     const filledFields = Object.keys(LOG_FIELD_META).filter(k => isFieldFilled(LOG_FIELD_META[k], testLog[k])).length;
@@ -250,7 +268,7 @@ ARCHIVE_JS = r"""
     const gates = [gZ, gDualZ, gBedIns, gBedR, gMech, gProg];
     const hasFail = gates.some(g => g.state === "fail");
     const hasWarn = gates.some(g => g.state === "warn");
-    const allCoreDone = [gZ, gDualZ, gBedIns, gBedR].every(g => g.state === "pass" || g.state === "warn") && mPass === mechKeys.length;
+    const allCoreDone = [gZ, gDualZ, gBedIns, gBedR].every(g => g.state === "pass" || g.state === "warn") && coreMechDone && b21Keys.every(k => evalCheckStatus(testLog[k]) === "pass" || String(testLog[k] || "").startsWith("暂未装"));
     const overallStatus = hasFail ? "BLOCKED_DO_NOT_POWER_ON" : (allCoreDone ? (hasWarn ? "READY_WITH_WARNINGS" : "READY_FOR_COMMISSIONING") : "IN_PROGRESS");
     return {
       gates, overallStatus, filledFields, totalFields,
@@ -267,7 +285,7 @@ ARCHIVE_JS = r"""
     const pick = gid => Object.fromEntries(LOG_SCHEMA.groups.find(g => g.id === gid).fields.map(f => [f.key, testLog[f.key] ?? ""]));
     return {
       schema: "foldmix_06s_install_report_v1",
-      manual_version: "06S_v2",
+      manual_version: "06S_v3_with_21V2",
       exported_at: new Date().toISOString(),
       overall_status: evalRes.overallStatus,
       summary: {
@@ -309,6 +327,9 @@ ARCHIVE_JS = r"""
       `  assembly_mgn12h_flush: ${yamlVal(a.mgn12h_flush)}`,
       `  assembly_belt_and_x12: ${yamlVal(a.belt_and_x12_ok)}`,
       `  assembly_sprite_6screws: ${yamlVal(a.sprite_6screws_ok)}`,
+      `  assembly_21v2_installed: ${yamlVal(a.b21_installed)}`,
+      `  assembly_21v2_shim: ${yamlVal(a.b21_shim_selected)}`,
+      `  assembly_21v2_fold_retract: ${yamlVal(a.b21_fold_retract_ok)}`,
       `  assembly_th0_insulated: ${yamlVal(a.th0_shield_insulated)}`,
       `  assembly_hinge_arc: ${yamlVal(a.hinge_arc_ok)}`,
       `  assembly_xyz_clearance: ${yamlVal(a.manual_xyz_clearance_ok)}`,

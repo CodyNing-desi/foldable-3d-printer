@@ -1,4 +1,4 @@
-"""Test recording schema, 7 live safety gates, endstop polarity & bed max_power auto-calc, and JSON/MD export."""
+"""Test recording schema, 8 live safety gates, endstop polarity & bed max_power auto-calc, and JSON/MD export."""
 
 TEST_SCHEMA = {
     "groups": [
@@ -15,6 +15,16 @@ TEST_SCHEMA = {
                  "placeholder": "既往 4.0（<4.61须限功率）", "step": "step_02"},
                 {"key": "E5_ntc_kohm", "label": "E5-4：热床 NTC 室温阻值", "type": "number", "unit": "kΩ", "default": "",
                  "placeholder": "既往 102（预期 60-150）", "step": "step_02"},
+                {"key": "s06_mgn_washer", "label": "06S：MGN12H 4 颗螺丝垫片处理", "type": "select", "default": "未核",
+                 "options": ["未核", "已垫片", "用 M3×6", "未处理"], "step": "step_03"},
+                {"key": "s06_wiggle", "label": "06S：锁紧后手扳零晃动", "type": "select", "default": "未核",
+                 "options": ["未核", "PASS（手扳零晃动）", "FAIL（仍有虚紧晃动）"], "step": "step_03"},
+                {"key": "s06_xstop_hit", "label": "06S：手推 X 到左端撞片压响 X-12", "type": "select", "default": "未核",
+                 "options": ["未核", "PASS（咔哒触发且不硬顶开关壳）", "FAIL（未触发或碰撞）"], "step": "step_03"},
+                {"key": "s06_nozzle_6screws", "label": "06S：喷头 M3×16×2 + M3×8×4 已锁", "type": "select", "default": "未核",
+                 "options": ["未核", "PASS（6颗齐备且贴平无翘边）", "FAIL（孔位或长度异常）"], "step": "step_03"},
+                {"key": "s21_v2_ready", "label": "21_V2 折叠后托架就绪（详见 06S 说明书 STEP 09）", "type": "select", "default": "未核",
+                 "options": ["未核", "PASS（已装21_V2并选定滑垫）", "暂未装（待打印）", "FAIL（折展干涉）"], "step": "step_03"},
                 {"key": "TH0_shield_insulated", "label": "TH0 银色屏蔽露丝绝缘", "type": "select", "default": "未核",
                  "options": ["未核", "PASS（电工胶带已缠死）", "FAIL（仍有露丝）"], "step": "step_03"},
                 {"key": "A5_z_1rev_mm", "label": "A5：Z 丝杆手转 1 圈升降", "type": "number", "unit": "mm", "default": "",
@@ -95,7 +105,7 @@ TEST_SCHEMA = {
     ],
     "step_fields": {
         "step_02": ["E5_plate_to_ntc_OL", "E5_plate_to_heater_OL", "E5_bed_ohm", "E5_ntc_kohm"],
-        "step_03": ["TH0_shield_insulated", "A5_z_1rev_mm", "A5_x_travel_mm", "A5_y_travel_mm", "A2_zmax_L_mm", "A2_zmax_R_mm"],
+        "step_03": ["s06_mgn_washer", "s06_wiggle", "s06_xstop_hit", "s06_nozzle_6screws", "s21_v2_ready", "TH0_shield_insulated", "A5_z_1rev_mm", "A5_x_travel_mm", "A5_y_travel_mm", "A2_zmax_L_mm", "A2_zmax_R_mm"],
         "step_04": ["wiring_endstops_sig_gnd_only"],
         "step_05": ["wiring_bed_power_and_thb"],
         "step_06": ["cb1_ip", "klipper_ready_ok", "cb1_mcu_temp_text"],
@@ -172,7 +182,7 @@ ARCHIVE_VIEW_HTML = """
         </div>
       </div>
       <div class="section-block">
-        <h2 class="section-title">7 项自动安全门禁 &amp; 限位极性 / 热床参数自动推导</h2>
+        <h2 class="section-title">8 项自动安全门禁 &amp; 限位极性 / 热床参数自动推导</h2>
         <p class="section-sub" id="overall-gate-sub">填写冷阻、限位按压与热床 PID 后将自动推导 Klipper endstop_pin 极性与 max_power。</p>
         <div class="gate-grid" id="gate-summary-grid"></div>
       </div>
