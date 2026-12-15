@@ -1,7 +1,7 @@
 # Fold Mix R4.0 + Electrics Box v3 Klipper Configuration Drafts (`klipper_config_draft`)
 
-> Updated: 2026-12-13  
-> Status: **OFFLINE DRAFT — NOT ACTIVE ON CB1** (`stageB` 4-axis bench test passed on `2026-12-11`; CB1 rolled back to `printer_safe_kinematics_none.cfg`; `sprite_pro_bench_test/` added offline `2026-12-12`)
+> Updated: 2026-12-15  
+> Status: **OFFLINE DRAFT — NOT ACTIVE ON CB1** (`stageB` 4-axis bench test passed on `2026-12-11`; Sprite Pro bench passed on `2026-12-14`; CB1 rolled back to `printer_safe_kinematics_none.cfg`; `bed_endstops_bench_test/` added offline `2026-12-15`)
 
 This directory holds the modular Klipper configuration skeleton, pin-verified Manta M8P V2.0 R4.0 draft, toolhead profiles, macros, and `foldmix-head-detect` CAN UUID auto-switching service prototype.
 
@@ -32,6 +32,11 @@ This directory holds the modular Klipper configuration skeleton, pin-verified Ma
   - `deploy_sprite_pro_bench_http.ps1` — PowerShell 5.1 zero-SSH Moonraker HTTP `status` / `deploySpriteBench` / `off` / `rollback` helper with auto WLAN `BindIp` (Mihomo TUN bypass).
   - `sprite_pro_bench_test_record.md` — Cold multimeter gate checklist (`HE0`, `TH0`, `Motor5`, `VF2/VF3`, `D7 Vref`), `M8P` pinout reference table, and 6-stage powered test log (`PENDING`).
   - `Fold_Mix_SpritePro_打印头延长线_乐高式小白说明书.html` — Audited standalone LEGO-style interactive wiring manual (`STEP 01–12`, `BOM`, `Manta M8P` board callouts; patched `STEP 05/07/09/10/12` polarity/shield/DIAG/deploySafe details).
+- `bed_endstops_bench_test/` — Zero-SSH HTTP bench bring-up pack & standalone LEGO-style tutorial for pre-integration final component tests (`kinematics: none`, zero `[stepper_*]`, `G28` impossible):
+  - `printer_bench_bed_endstops.cfg` — `kinematics: none` config with 4× `[gcode_button]` endstops (`^!PF4/PF3/PF2/PF1`), `[heater_bed]` (`PF5/PB1`, `max_power: 0.85` clamping `4.0 Ω` bed to `122.4 W <= 125 W`), dual box fans (`PF7`/`PF9`), and ASCII bench macros (`BED_ENDSTOPS_STATUS`, `BED_HEAT_40`, `BED_HEAT_SAFE`, `BED_PID_60`, `BED_OFF`).
+  - `deploy_bed_endstops_http.ps1` — PowerShell 5.1 zero-SSH Moonraker HTTP `status` / `deployBedEndstops` / `off` / `rollback` helper with auto WLAN `BindIp` (Mihomo TUN bypass) and 6-item 24V safety gate.
+  - `bed_endstops_bench_test_record.md` — Offline `PENDING` signoff sheet for `E5` insulation/cold resistance, 4-channel `SS-5GL2` polarity inference, and heated bed `40 °C` / `60 °C PID` checks.
+  - `Fold_Mix_联测前最后组件测试_乐高式小白教程.html` — Pure offline LEGO-style interactive tutorial (`4` booklets / `10` steps, M8P pin callouts, one-click copy commands, `31`-field recorder, `7` live safety gates with `endstop_pin` & `max_power` auto-inference, and `.json`/`.md`/YAML export).
 - `wax_heater_bench_test/` — Group 8 time-sliced zero-SSH HTTP wax heater bench pack (2026-12-07, `kinematics: none`, zero steppers):
   - `HANDOFF_第8组蜡头加热台架测试_Agent交接单.md` — Step-by-step operational handoff & 24V safety gates for Group 8's laptop/agent.
   - `deploy_wax_heater_http.ps1` — Zero-SSH Moonraker HTTP (`--noproxy '*'`) `status` / `deployWaxHeater` / `off` / `rollback` helper.
