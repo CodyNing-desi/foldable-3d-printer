@@ -1,0 +1,56 @@
+{
+  "inputs": {
+    "a1": 55.0,
+    "clearance": 9.5,
+    "check_only": false,
+    "y_otl_mm": 35.0,
+    "y_bottom_mm": 61.5,
+    "nozzle_below_06_mm": 64.5,
+    "nozzle_x_offset_mm": -22.5
+  },
+  "reference_sha256": "9333506a77cd0573ae395ac566467da0e31713b34676d6e5744cc8888f401aa5",
+  "hole_wall_audit": {
+    "minimum_hole_pair": {
+      "pair": "o_TL__vs__o_motor_R",
+      "effective_dist_mm": 9.43716058992322,
+      "counterbore_wall_mm": 2.43716058992322,
+      "through_hole_wall_mm": 5.93716058992322
+    },
+    "min_rib_to_cbore_gap_mm": 1.125,
+    "min_cbore_to_mgn12h_gap_mm": 13.399999999999999,
+    "pass": true
+  },
+  "collision_volume_mm3": {
+    "carriage_vs_mgn12h_mm3": 0.0,
+    "carriage_vs_sprite_mm3": 0.0
+  },
+  "mesh": {
+    "status": "NoError",
+    "bbox_mm": [
+      -32.79999923706055,
+      -29.0,
+      0.0,
+      31.0,
+      61.5,
+      28.039997863769532
+    ],
+    "size_mm": [
+      63.79999923706055,
+      90.5,
+      28.039997863769532
+    ],
+    "volume_mm3": 46645.64587222354,
+    "petg_100_percent_g": 59.2399702577239,
+    "petg_35_percent_est_g": 20.73398959020336,
+    "triangles": 9270,
+    "non_manifold_edges": 0,
+    "connected_components": 1,
+    "bed_min_z_mm": 0.0
+  },
+  "screw_list": {
+    "MGN12H_front": "existing 4x M3 screws",
+    "o_TL_TR_motor_LR": "4x M3x8 (3.2 / 2.8 mm into 4.0 / 3.5 mm holes)",
+    "o_BL_BR": "2x M3x16 (11.0 mm into 18/20 mm holes)"
+  },
+  "overall_pass": true
+}
