@@ -165,7 +165,7 @@ def main():
       <button class="tab-btn active" data-tab="asm">分步实测（乐高模式）</button>
       <button class="tab-btn" data-tab="bom">器材清单 &amp; 安全尺</button>
       <button class="tab-btn" data-tab="fold">M8P 全景图 &amp; 急救</button>
-      <button class="tab-btn" data-tab="log">测试记录 &amp; 导出存档<span id="log-tab-badge" class="tab-badge">0/31</span></button>
+      <button class="tab-btn" data-tab="log">测试记录 &amp; 导出存档<span id="log-tab-badge" class="tab-badge">0/36</span></button>
     </nav>
     <div class="top-actions">
       <div class="progress-pill"><span id="prog-text">进度 0 / 10</span><div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div></div>

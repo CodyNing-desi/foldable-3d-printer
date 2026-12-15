@@ -16,7 +16,17 @@ from manual_install_content import GLOSSARY, PARTS, QUICK_TABLE, STEPS, SVG_STEP
 from manual_test_archive import ARCHIVE_CSS, ARCHIVE_JS, ARCHIVE_VIEW_HTML, TEST_SCHEMA
 
 DIR = Path(__file__).resolve().parent
+B21_DIR = DIR.parent / "07_主机R4.1_局部升级与冷试包" / "05_折叠龙门_21左右后托架"
 OUT_HTML = DIR / "Fold_Mix_SpritePro_06S一体滑车安装_乐高式小白说明书.html"
+
+
+def inv_21_right(tris: np.ndarray) -> np.ndarray:
+    """Map printed 21_V2 right STL back to upright world orientation (X>0, Y rear, Z up)."""
+    out = np.empty_like(tris)
+    out[:, :, 0] = 194.0 - tris[:, :, 2]
+    out[:, :, 1] = 153.0 - tris[:, :, 0]
+    out[:, :, 2] = tris[:, :, 1] + 59.5
+    return out
 
 
 def load_stl(path: Path) -> np.ndarray:
@@ -93,6 +103,9 @@ def make_thumb_svg(kind: str) -> str:
         "screw_long": '<svg viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="24" width="12" height="22" rx="2" fill="#15803D" stroke="#191919" stroke-width="1.5"/><rect x="32" y="29" width="54" height="12" fill="#86EFAC" stroke="#191919" stroke-width="1.5"/><text x="90" y="40" font-size="12" font-weight="700" fill="#15803D">16mm</text></svg>',
         "mgn_screw": '<svg viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg"><rect x="28" y="16" width="64" height="38" rx="4" fill="#475569"/><circle cx="44" cy="27" r="4" fill="#FFF"/><circle cx="76" cy="27" r="4" fill="#FFF"/><circle cx="44" cy="43" r="4" fill="#FFF"/><circle cx="76" cy="43" r="4" fill="#FFF"/></svg>',
         "tools": '<svg viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg"><path d="M25 50 L25 20 L65 20" fill="none" stroke="#191919" stroke-width="6" stroke-linecap="round"/><circle cx="88" cy="36" r="16" fill="none" stroke="#191919" stroke-width="8"/><circle cx="88" cy="36" r="7" fill="#F5F4F0"/></svg>',
+        "b21v2": '<svg viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg"><polygon points="24,10 38,10 42,26 86,44 96,44 96,56 24,56" fill="#F97316" stroke="#191919" stroke-width="2"/><polygon points="28,22 52,44 28,44" fill="#F5F4F0" stroke="#191919" stroke-width="1.5"/><rect x="18" y="42" width="6" height="10" fill="#1D4ED8" stroke="#191919" stroke-width="1.2"/></svg>',
+        "shims": '<svg viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="18" width="24" height="34" rx="2" fill="#38BDF8" stroke="#191919" stroke-width="1.8"/><circle cx="26" cy="28" r="2.2" fill="#191919"/><rect x="48" y="18" width="24" height="34" rx="2" fill="#0EA5E9" stroke="#191919" stroke-width="1.8"/><circle cx="56" cy="28" r="2.2" fill="#191919"/><circle cx="64" cy="28" r="2.2" fill="#191919"/><rect x="82" y="18" width="24" height="34" rx="2" fill="#0284C7" stroke="#191919" stroke-width="1.8"/><circle cx="88" cy="28" r="2.2" fill="#191919"/><circle cx="94" cy="28" r="2.2" fill="#191919"/><circle cx="100" cy="28" r="2.2" fill="#191919"/></svg>',
+        "m5_bolt": '<svg viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="24" width="12" height="22" rx="2" fill="#1D4ED8" stroke="#191919" stroke-width="1.5"/><rect x="30" y="19" width="4" height="32" fill="#94A3B8" stroke="#191919" stroke-width="1.2"/><rect x="34" y="28" width="32" height="14" fill="#93C5FD" stroke="#191919" stroke-width="1.5"/><rect x="74" y="21" width="22" height="28" rx="3" fill="#475569" stroke="#191919" stroke-width="1.5"/><circle cx="85" cy="35" r="4" fill="#FFF"/></svg>',
     }
     return thumbs[kind]
 
@@ -382,6 +395,8 @@ JS_RUNTIME = """
   }
   function renderView3() {
     document.getElementById("pano-audit-wrap").innerHTML = `<img src="${DATA.cad_uris.cad_audit_full}" alt="06S 4-panel CAD audit"/>`;
+    const simWrap = document.getElementById("pano-21v2-wrap");
+    if (simWrap && DATA.cad_uris.cad_21v2_sim) simWrap.innerHTML = `<img src="${DATA.cad_uris.cad_21v2_sim}" alt="21_V2 折展四态 Blender 仿真审计图"/>`;
     document.getElementById("glossary-grid").innerHTML = DATA.glossary.map(g=>`<div class="info-card"><h3>${esc(g.term)}</h3><p>${esc(g.plain)}</p></div>`).join("");
     document.getElementById("troubleshoot-grid").innerHTML = DATA.troubleshoot.map(t=>`<div class="panic-card"><h3>${esc(t.title)}</h3><p>${esc(t.fix)}</p></div>`).join("");
   }
@@ -412,7 +427,13 @@ JS_RUNTIME = """
     if (zoomStep) { const st = DATA.steps[Number(zoomStep.getAttribute("data-zoom-step"))]; openLightbox(`步骤 ${st.num}：${st.title}`, buildStepVisualMarkup(st)); return; }
     const zoomPart = e.target.closest("[data-zoom-part]");
     if (zoomPart) { const p = partMap[zoomPart.getAttribute("data-zoom-part")]; if (p) openLightbox(`${p.name} · ${p.dims}`, `<div style="background:#fff;padding:24px;border-radius:4px;max-width:480px;margin:0 auto">${p.img}<p style="margin-top:12px;font-size:15px">${esc(p.notes)}</p></div>`); return; }
-    if (e.target.closest("[data-zoom-pano]")) { openLightbox("06S 一体滑车四视图布尔与孔壁审计总图", `<img src="${DATA.cad_uris.cad_audit_full}" alt="06S audit"/>`); return; }
+    const zp = e.target.closest("[data-zoom-pano]");
+    if (zp) {
+      const k = zp.getAttribute("data-zoom-pano");
+      if (k === "sim21") openLightbox("21_V2 后托架 Blender 4.5 折展全行程仿真审计图", `<img src="${DATA.cad_uris.cad_21v2_sim}" alt="21_V2 sim audit"/>`);
+      else openLightbox("06S 一体滑车四视图布尔与孔壁审计总图", `<img src="${DATA.cad_uris.cad_audit_full}" alt="06S audit"/>`);
+      return;
+    }
     const bomCat = e.target.closest("[data-bom-cat]");
     if (bomCat) { activeBomCat = bomCat.getAttribute("data-bom-cat"); renderBom(); return; }
   });
@@ -445,8 +466,10 @@ JS_RUNTIME = """
 def main():
     t_06s = load_stl(DIR / "06S_SpritePro_专用一体滑车_A1_55mm.stl")
     t_06c = load_stl(DIR / "06C_SpritePro_裸头6孔试配薄片_5min.stl")
+    t_21r = load_stl(B21_DIR / "21_V2_折叠龙门后支撑托架_右_0支撑.stl")
     u_06s = to_upright(t_06s)
     u_06c = to_upright(t_06c)
+    u_21r = inv_21_right(t_21r)
 
     # Note 06C upright coords: original Y_06c = y_orig - 46.5, Z_06c = 0..5 -> upright (X, -Z, -Y)
     cad_06c_uri, c_06c = render_cad_webp(u_06c, 18, -90, "#60A5FA", "#1E3A8A", 0.94, [
@@ -477,8 +500,18 @@ def main():
         {"xyz": (10.8, -13.65, -45.0), "n": 4, "label": "背面双加强筋", "dim": "与沉头孔保持 ≥1.1 mm 净距"},
         {"xyz": (-8.475, -8.65, -53.434), "n": 5, "label": "灰体下排 o_BL / o_BR", "dim": "先拧 M3×16×2 定位承重！"},
     ])
+    cad_21v2_uri, c_21v2 = render_cad_webp(u_21r, 25, -132, "#FB923C", "#431407", 0.80, [
+        {"xyz": (184.0, 127.0, 97.5), "n": 1, "side": "right", "label": "顶面三档调高滑垫槽", "dim": "先装 2凹口(100mm)，按落座换1/3档"},
+        {"xyz": (175.2, 120.0, 74.0), "n": 2, "side": "left", "label": "前端竖直面（避让 03 柱顶座）", "dim": "距展开态柱顶座留 2.58 mm 3D 净空"},
+        {"xyz": (165.0, 133.0, 43.7), "n": 3, "side": "left", "label": "内侧顶法兰 2×M5 + 2道45°筋", "dim": "用 M5×10+1mm平垫 锁 2040 顶槽"},
+        {"xyz": (173.6, 153.0, 29.0), "n": 4, "side": "left", "label": "2040 上侧 T 槽抗剪定位键", "dim": "压入上侧槽分担剪力防前后移位"},
+        {"xyz": (175.2, 173.0, 29.0), "n": 5, "side": "right", "label": "隐藏外侧 2×M5 沉孔（清薄膜）", "dim": "外侧伸入 2×M5×10+平垫 锁上侧槽"},
+    ])
 
-    callouts_by_key = {"cad_06c_gauge": c_06c, "cad_06s_print": c_print, "cad_06s_front": c_front, "cad_06s_rear": c_rear}
+    callouts_by_key = {
+        "cad_06c_gauge": c_06c, "cad_06s_print": c_print, "cad_06s_front": c_front,
+        "cad_06s_rear": c_rear, "cad_21v2_bracket": c_21v2,
+    }
     steps_out = []
     for st in STEPS:
         item = dict(st)
@@ -493,7 +526,9 @@ def main():
             "cad_06s_print": cad_06s_print_uri,
             "cad_06s_front": cad_06s_front_uri,
             "cad_06s_rear": cad_06s_rear_uri,
+            "cad_21v2_bracket": cad_21v2_uri,
             "cad_audit_full": png_to_webp_uri(DIR / "audit_monolithic_views.png"),
+            "cad_21v2_sim": png_to_webp_uri(B21_DIR / "preview_21_v2_simulation_states.png"),
         },
         "svg_steps": SVG_STEPS,
         "parts": parts_out,
@@ -510,7 +545,7 @@ def main():
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fold Mix · Sprite Pro 06S 专用一体滑车安装乐高式小白说明书</title>
+  <title>Fold Mix · Sprite Pro 06S 滑车 &amp; 21_V2 后托架安装乐高式小白说明书</title>
   <style>{CSS_TEXT}{ARCHIVE_CSS}</style>
 </head>
 <body>
@@ -518,18 +553,18 @@ def main():
     <div class="brand">
       <div class="brand-dot" aria-hidden="true"></div>
       <div>
-        <div class="brand-title">FOLD MIX · Sprite Pro 06S 专用一体滑车安装说明书</div>
-        <div class="brand-sub">4 册 · 10 个超细步骤 · 实测 6 孔防顶穿版（纯离线单文件）</div>
+        <div class="brand-title">FOLD MIX · Sprite Pro 06S 滑车 &amp; 21_V2 后托架安装说明书</div>
+        <div class="brand-sub">4 册 · 11 个超细步骤 · 06S 实测 6 孔 + 21_V2 折叠后托架版（纯离线单文件）</div>
       </div>
     </div>
     <nav class="nav-tabs" aria-label="主导航">
       <button class="tab-btn active" data-tab="asm">分步装机（乐高模式）</button>
       <button class="tab-btn" data-tab="bom">零件图鉴 &amp; 孔深尺</button>
-      <button class="tab-btn" data-tab="fold">四视图审计 &amp; 急救</button>
-      <button class="tab-btn" data-tab="log">测试记录 &amp; 导出存档<span id="log-tab-badge" class="tab-badge">0/23</span></button>
+      <button class="tab-btn" data-tab="fold">四视图 &amp; 21_V2 仿真 &amp; 急救</button>
+      <button class="tab-btn" data-tab="log">测试记录 &amp; 导出存档<span id="log-tab-badge" class="tab-badge">0/26</span></button>
     </nav>
     <div class="top-actions">
-      <div class="progress-pill"><span id="prog-text">进度 0 / 10</span><div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div></div>
+      <div class="progress-pill"><span id="prog-text">进度 0 / 11</span><div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div></div>
       <button id="btn-top-export" type="button">导出存档 (.json)</button>
       <button id="btn-print" class="btn-accent" type="button">打印 / 导出 PDF</button>
     </div>
@@ -551,14 +586,15 @@ def main():
     <div class="bom-wrap">
       <div class="section-block"><h2 class="section-title">螺丝探出深度 vs 实测孔深比例尺（绝不顶穿浅孔）</h2><p class="section-sub">上方 4 个浅孔只有 3.5 / 4.0 mm 深，必须用 M3×8；下排 2 个深孔有 18 / 20 mm，用 M3×16 承担主要拉力。</p><div class="ruler-grid" id="ruler-grid"></div></div>
       <div class="section-block"><div class="bom-controls"><div><h2 class="section-title" style="margin-bottom:2px">打印件、螺丝与工具图鉴（点击可放大）</h2><p class="section-sub" style="margin:0">按卡片把桌面上的 6 颗喷头螺丝与 4 颗原导轨螺丝摆齐，支持打勾“已备齐”。</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="bom-search" class="search-input" type="search" placeholder="按名称 / 规格筛选..."/><button id="btn-clear-bom" type="button">清空备料勾选</button></div></div><div class="filter-pills" id="bom-filters" style="margin-bottom:14px"></div><div class="bom-grid" id="bom-grid"></div></div>
-      <div class="section-block"><h2 class="section-title">06S 一体滑车 10 颗螺丝“防错速查表”</h2><p class="section-sub">装机时迷糊看这一张表：从哪一面拧、拧哪颗螺丝、先装谁后装谁一目了然。</p><div style="overflow-x:auto"><table class="spec-table" id="quick-table"></table></div></div>
+      <div class="section-block"><h2 class="section-title">06S 一体滑车（10 颗 M3）&amp; 21_V2 后托架（8 颗 M5）“防错速查表”</h2><p class="section-sub">装机时迷糊看这一张表：从哪一面拧、拧哪颗螺丝、先装谁后装谁一目了然。</p><div style="overflow-x:auto"><table class="spec-table" id="quick-table"></table></div></div>
     </div>
   </section>
   <section id="view-fold" class="view-panel">
     <div class="bom-wrap">
       <div class="section-block"><h2 class="section-title">06S 一体滑车四视图布尔与孔壁审计总图（点击可放大）</h2><p class="section-sub">真 3D 布尔穿碰均为 0.0 mm³，最小孔壁 2.437 mm，喷嘴比实测 A1=55 mm 留 +9.5 mm 余量，相对 06B 省去 13.5 mm 前伸悬臂。</p><div class="pano-wrap" id="pano-audit-wrap" data-zoom-pano="audit"></div></div>
+      <div class="section-block"><h2 class="section-title">21_V2 折叠龙门后托架 Blender 4.5 折展四态仿真审计图（点击可放大）</h2><p class="section-sub">46 帧折叠 + 50 帧回抽除 Z=100.00 滑动面外 0 碰撞；展开态与 03_柱顶座留 2.58 mm 3D 净距；dy=0 单侧峰值承重 29.21 N。</p><div class="pano-wrap" id="pano-21v2-wrap" data-zoom-pano="sim21"></div></div>
       <div class="section-block"><h2 class="section-title">小白术语翻译小词典（1 分钟看懂行话）</h2><div class="cards-2col" id="glossary-grid"></div></div>
-      <div class="section-block"><h2 class="section-title">装机翻车 6 条急救指南</h2><div class="cards-2col" id="troubleshoot-grid"></div></div>
+      <div class="section-block"><h2 class="section-title">装机翻车 8 条急救指南</h2><div class="cards-2col" id="troubleshoot-grid"></div></div>
     </div>
   </section>
   {ARCHIVE_VIEW_HTML}
