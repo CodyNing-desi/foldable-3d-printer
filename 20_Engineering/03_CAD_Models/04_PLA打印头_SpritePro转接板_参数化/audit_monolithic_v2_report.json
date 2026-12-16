@@ -96,6 +96,95 @@
       "pass": true
     }
   ],
+  "belt_clamp_and_gt2_audit": {
+    "holes": [
+      {
+        "hole": "BELT_1",
+        "xz": [
+          -7.0,
+          17.9
+        ],
+        "through_open": true,
+        "top_clamp_wall_mm": 4.2,
+        "nut_slot_depth_mm": 2.8,
+        "bottom_wall_mm": 2.0,
+        "nut_slot_height_mm": 5.85,
+        "y_hits_r2_3": [
+          -36.4,
+          -32.2,
+          -29.4,
+          -27.4
+        ],
+        "pass": true
+      },
+      {
+        "hole": "BELT_2",
+        "xz": [
+          7.0,
+          17.9
+        ],
+        "through_open": true,
+        "top_clamp_wall_mm": 4.2,
+        "nut_slot_depth_mm": 2.8,
+        "bottom_wall_mm": 2.0,
+        "nut_slot_height_mm": 5.85,
+        "y_hits_r2_3": [
+          -36.4,
+          -32.2,
+          -29.4,
+          -27.4
+        ],
+        "pass": true
+      },
+      {
+        "hole": "BELT_3",
+        "xz": [
+          -7.0,
+          30.4
+        ],
+        "through_open": true,
+        "top_clamp_wall_mm": 4.2,
+        "nut_slot_depth_mm": 2.8,
+        "bottom_wall_mm": 2.0,
+        "nut_slot_height_mm": 5.85,
+        "y_hits_r2_3": [
+          -36.4,
+          -32.2,
+          -29.4,
+          -27.4
+        ],
+        "pass": true
+      },
+      {
+        "hole": "BELT_4",
+        "xz": [
+          7.0,
+          30.4
+        ],
+        "through_open": true,
+        "top_clamp_wall_mm": 4.2,
+        "nut_slot_depth_mm": 2.8,
+        "bottom_wall_mm": 2.0,
+        "nut_slot_height_mm": 5.85,
+        "y_hits_r2_3": [
+          -36.4,
+          -32.2,
+          -29.4,
+          -27.4
+        ],
+        "pass": true
+      }
+    ],
+    "gt2_slot": {
+      "slot_floor_y_mm": -35.3,
+      "tooth_tip_y_mm": -36.0,
+      "shoulder_front_y_mm": -36.4,
+      "shoulder_rear_y_mm": -36.4,
+      "raised_vs_06_mm": 13.075,
+      "pass": true
+    },
+    "pass": true
+  },
   "sprite_anti_pierce_audit": [
     {
       "name": "o_TL",
@@ -162,7 +251,6 @@
     "min_cbore_to_mgn12h_gap_mm": 13.399999999999999,
     "pass": true
   },
-  "belt_tower_diff_mm3": 0.0,
   "endstop_trigger_x_mm": -32.8,
   "overhang_comparison": {
     "06S": {
@@ -170,59 +258,63 @@
       "key_zones_mm2": {
         "endstop_tab": 11.7,
         "mgn12h_cbore_closed_bridge": 0.0,
-        "upper_06_holes_z12_3": 19.12,
+        "belt_tower_recess_and_nuts": 0.0,
         "tie_bridge_top_flat": 0.0
       }
     },
     "06S_V2": {
-      "total_overhang_area_mm2": 256.14,
+      "total_overhang_area_mm2": 315.28,
       "key_zones_mm2": {
         "endstop_tab": 0.0,
         "mgn12h_cbore_closed_bridge": 145.16,
-        "upper_06_holes_z12_3": 0.0,
+        "belt_tower_recess_and_nuts": 159.6,
         "tie_bridge_top_flat": 6.0
       }
     }
   },
   "collision_volume_mm3": {
     "carriage_vs_mgn12h_mm3": 0.0,
-    "carriage_vs_sprite_mm3": 0.0
+    "carriage_vs_sprite_mm3": 0.0,
+    "carriage_vs_lower_belt_mm3": 0.0,
+    "carriage_vs_lower_belt_3_5mm_margin_mm3": 0.0
   },
   "mesh": {
     "status": "NoError",
     "bbox_mm": [
       -32.79999999701977,
-      -29.0,
+      -36.4,
       0.0,
       31.0,
       61.5,
-      28.039997863769532
+      29.040000000000003
     ],
     "size_mm": [
       63.79999999701977,
-      90.5,
-      28.039997863769532
+      97.9,
+      29.040000000000003
     ],
-    "volume_mm3": 48829.73286342061,
-    "petg_100_percent_g": 62.013760736544185,
-    "petg_35_percent_est_g": 21.704816257790462,
-    "triangles": 14774,
+    "volume_mm3": 54578.28490103103,
+    "petg_100_percent_g": 69.3144218243094,
+    "petg_35_percent_est_g": 24.26004763850829,
+    "triangles": 18226,
     "non_manifold_edges": 0,
     "connected_components": 1,
     "bed_min_z_mm": 0.0
   },
   "screw_list": {
     "MGN12H_front": "4x M3x8 (3.60 mm shallow counterbore + 5.05 mm wall + 0.20 mm bridge, NO washers needed)",
+    "16X_belt_clamp": "4x M3x12 + 4x M3 hex nuts (side-inserted anti-spin pockets; compatible with M3x14 or M3x16 + 1-2 mm washers)",
     "o_TL_TR_motor_LR": "4x M3x8 (3.2 / 2.8 mm into 4.0 / 3.5 mm holes)",
     "o_BL_BR": "2x M3x16 (11.0 mm into 18/20 mm holes via +3.0 mm tactile guide sleeves)"
   },
   "assembly_order": [
     "1. Pierce the 4x 0.20 mm sacrificial bridges in MGN12H holes with 2.5 mm hex key or M3 screw.",
-    "2. Mount 06S_V2 onto MGN12H rail block from front using 4x M3x8 (NO washers needed); check zero wobble.",
-    "3. Re-install X GT2 belt and 16_X clamp onto top tower; verify X=-32.8 mm tab clicks X-12 endstop cleanly.",
-    "4. Align Sprite Pro bare-head onto front face (center hex pocket seats automatically) and fasten 2x M3x16 into the +3.0 mm raised sleeves marked '16' first.",
-    "5. Lightly tighten 4x M3x8 into the flush upper holes marked '8' (o_TL/TR, o_motor_L/R) until seated; do NOT over-torque.",
-    "6. Route Sprite Pro ribbon/cables through the rear-right tie bridge with zip tie and manually verify X/Y/Z clearance."
+    "2. Slide 4x M3 hex nuts into the side-inserted pockets on the raised belt tower until seated against the inner stop (auto-aligned).",
+    "3. Mount 06S_V2 onto MGN12H rail block from front using 4x M3x8 (NO washers needed); check zero wobble.",
+    "4. Seat upper GT2 belt teeth into the recessed 13-tooth slot (lower run passes freely below) and fasten 16_X clamp with 4x M3x12 (or M3x14 / M3x16+washer); verify X=-32.8 mm tab clicks X-12 endstop cleanly.",
+    "5. Align Sprite Pro bare-head onto front face (center hex pocket seats automatically) and fasten 2x M3x16 into the +3.0 mm raised sleeves marked '16' first.",
+    "6. Lightly tighten 4x M3x8 into the flush upper holes marked '8' (o_TL/TR, o_motor_L/R) until seated; do NOT over-torque.",
+    "7. Route Sprite Pro ribbon/cables through the rear-right tie bridge with zip tie and manually verify X/Y/Z clearance."
   ],
   "verification_scope": "CAD_GEOMETRY_RAYCAST_BOOLEAN_ONLY (physical print & on-machine trial PENDING)",
   "overall_pass": true
