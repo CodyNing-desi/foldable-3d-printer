@@ -1,0 +1,229 @@
+{
+  "inputs": {
+    "a1": 55.0,
+    "clearance": 9.5,
+    "check_only": false,
+    "y_otl_mm": 35.0,
+    "y_bottom_mm": 61.5,
+    "nozzle_below_06_mm": 64.5,
+    "nozzle_x_offset_mm": -22.5,
+    "offset_delta_vs_06s_mm": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "dz": 0.0
+    }
+  },
+  "reference_sha256": "9333506a77cd0573ae395ac566467da0e31713b34676d6e5744cc8888f401aa5",
+  "mgn12h_raycast_audit": [
+    {
+      "hole": "MGN12H_1",
+      "xy": [
+        -10.0,
+        -8.0
+      ],
+      "cbore_depth_mm": 3.6,
+      "bridge_thickness_mm": 0.2,
+      "effective_wall_mm": 5.05,
+      "through_dia_3_35_ok": true,
+      "z_hits_r0": [
+        10.8,
+        11.0
+      ],
+      "z_hits_r250": [
+        10.8,
+        15.85
+      ],
+      "pass": true
+    },
+    {
+      "hole": "MGN12H_2",
+      "xy": [
+        10.0,
+        -8.0
+      ],
+      "cbore_depth_mm": 3.6,
+      "bridge_thickness_mm": 0.2,
+      "effective_wall_mm": 5.05,
+      "through_dia_3_35_ok": true,
+      "z_hits_r0": [
+        10.8,
+        11.0
+      ],
+      "z_hits_r250": [
+        10.8,
+        15.85
+      ],
+      "pass": true
+    },
+    {
+      "hole": "MGN12H_3",
+      "xy": [
+        -10.0,
+        12.0
+      ],
+      "cbore_depth_mm": 3.6,
+      "bridge_thickness_mm": 0.2,
+      "effective_wall_mm": 5.05,
+      "through_dia_3_35_ok": true,
+      "z_hits_r0": [
+        10.8,
+        11.0
+      ],
+      "z_hits_r250": [
+        10.8,
+        15.85
+      ],
+      "pass": true
+    },
+    {
+      "hole": "MGN12H_4",
+      "xy": [
+        10.0,
+        12.0
+      ],
+      "cbore_depth_mm": 3.6,
+      "bridge_thickness_mm": 0.2,
+      "effective_wall_mm": 5.05,
+      "through_dia_3_35_ok": true,
+      "z_hits_r0": [
+        10.8,
+        11.0
+      ],
+      "z_hits_r250": [
+        10.8,
+        15.85
+      ],
+      "pass": true
+    }
+  ],
+  "sprite_anti_pierce_audit": [
+    {
+      "name": "o_TL",
+      "screw": "M3x8",
+      "web_mm": 4.8,
+      "engage_mm": 3.2,
+      "hole_depth_mm": 4.0,
+      "margin_mm": 0.8
+    },
+    {
+      "name": "o_TR",
+      "screw": "M3x8",
+      "web_mm": 4.8,
+      "engage_mm": 3.2,
+      "hole_depth_mm": 4.0,
+      "margin_mm": 0.8
+    },
+    {
+      "name": "o_BL",
+      "screw": "M3x16",
+      "web_mm": 5.0,
+      "engage_mm": 11.0,
+      "hole_depth_mm": 18.0,
+      "margin_mm": 7.0
+    },
+    {
+      "name": "o_BR",
+      "screw": "M3x16",
+      "web_mm": 5.0,
+      "engage_mm": 11.0,
+      "hole_depth_mm": 20.0,
+      "margin_mm": 9.0
+    },
+    {
+      "name": "o_motor_R",
+      "screw": "M3x8",
+      "web_mm": 5.2,
+      "engage_mm": 2.8,
+      "hole_depth_mm": 3.5,
+      "margin_mm": 0.7
+    },
+    {
+      "name": "o_motor_L",
+      "screw": "M3x8",
+      "web_mm": 5.2,
+      "engage_mm": 2.8,
+      "hole_depth_mm": 3.5,
+      "margin_mm": 0.7
+    }
+  ],
+  "hole_wall_audit": {
+    "minimum_hole_pair": {
+      "pair": "o_TL__vs__o_motor_R",
+      "effective_dist_mm": 9.43716058992322,
+      "counterbore_wall_mm": 2.43716058992322,
+      "through_hole_wall_mm": 5.93716058992322
+    },
+    "min_rib_to_cbore_gap_mm": 1.5,
+    "min_rib_to_cbore_detail": {
+      "rib": "right_edge",
+      "hole": "o_motor_L",
+      "gap_mm": 1.5
+    },
+    "min_cbore_to_mgn12h_gap_mm": 13.399999999999999,
+    "pass": true
+  },
+  "belt_tower_diff_mm3": 0.0,
+  "endstop_trigger_x_mm": -32.8,
+  "overhang_comparison": {
+    "06S": {
+      "total_overhang_area_mm2": 287.6,
+      "key_zones_mm2": {
+        "endstop_tab": 11.7,
+        "mgn12h_cbore_closed_bridge": 0.0,
+        "upper_06_holes_z12_3": 19.12,
+        "tie_bridge_top_flat": 0.0
+      }
+    },
+    "06S_V2": {
+      "total_overhang_area_mm2": 256.14,
+      "key_zones_mm2": {
+        "endstop_tab": 0.0,
+        "mgn12h_cbore_closed_bridge": 145.16,
+        "upper_06_holes_z12_3": 0.0,
+        "tie_bridge_top_flat": 6.0
+      }
+    }
+  },
+  "collision_volume_mm3": {
+    "carriage_vs_mgn12h_mm3": 0.0,
+    "carriage_vs_sprite_mm3": 0.0
+  },
+  "mesh": {
+    "status": "NoError",
+    "bbox_mm": [
+      -32.79999999701977,
+      -29.0,
+      0.0,
+      31.0,
+      61.5,
+      28.039997863769532
+    ],
+    "size_mm": [
+      63.79999999701977,
+      90.5,
+      28.039997863769532
+    ],
+    "volume_mm3": 48829.73286342061,
+    "petg_100_percent_g": 62.013760736544185,
+    "petg_35_percent_est_g": 21.704816257790462,
+    "triangles": 14774,
+    "non_manifold_edges": 0,
+    "connected_components": 1,
+    "bed_min_z_mm": 0.0
+  },
+  "screw_list": {
+    "MGN12H_front": "4x M3x8 (3.60 mm shallow counterbore + 5.05 mm wall + 0.20 mm bridge, NO washers needed)",
+    "o_TL_TR_motor_LR": "4x M3x8 (3.2 / 2.8 mm into 4.0 / 3.5 mm holes)",
+    "o_BL_BR": "2x M3x16 (11.0 mm into 18/20 mm holes via +3.0 mm tactile guide sleeves)"
+  },
+  "assembly_order": [
+    "1. Pierce the 4x 0.20 mm sacrificial bridges in MGN12H holes with 2.5 mm hex key or M3 screw.",
+    "2. Mount 06S_V2 onto MGN12H rail block from front using 4x M3x8 (NO washers needed); check zero wobble.",
+    "3. Re-install X GT2 belt and 16_X clamp onto top tower; verify X=-32.8 mm tab clicks X-12 endstop cleanly.",
+    "4. Align Sprite Pro bare-head onto front face (center hex pocket seats automatically) and fasten 2x M3x16 into the +3.0 mm raised sleeves marked '16' first.",
+    "5. Lightly tighten 4x M3x8 into the flush upper holes marked '8' (o_TL/TR, o_motor_L/R) until seated; do NOT over-torque.",
+    "6. Route Sprite Pro ribbon/cables through the rear-right tie bridge with zip tie and manually verify X/Y/Z clearance."
+  ],
+  "verification_scope": "CAD_GEOMETRY_RAYCAST_BOOLEAN_ONLY (physical print & on-machine trial PENDING)",
+  "overall_pass": true
+}
