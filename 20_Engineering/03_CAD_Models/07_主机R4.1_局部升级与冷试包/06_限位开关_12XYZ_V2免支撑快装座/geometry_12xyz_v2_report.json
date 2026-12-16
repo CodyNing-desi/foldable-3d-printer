@@ -1,0 +1,274 @@
+{
+  "parts": {
+    "12X_V2_SS-5GL2限位座_M5x10_M2x16_0支撑.stl": {
+      "name": "12X_V2_SS-5GL2限位座_M5x10_M2x16_0支撑.stl",
+      "triangles": 822,
+      "size_mm": [
+        31.6,
+        31.0,
+        52.5
+      ],
+      "z_min_mm": 0.0,
+      "volume_cm3": 5.589,
+      "pla_mass_g_approx": 6.93,
+      "bad_edges": 0,
+      "islands": 1,
+      "bed_contact_mm2": 111.0,
+      "overhang_gt45_mm2": 0.0,
+      "design_meta": {
+        "m2_centers_world": [
+          [
+            -139.3,
+            -7.6,
+            142.0
+          ],
+          [
+            -139.3,
+            -7.6,
+            151.5
+          ]
+        ],
+        "m2_pitch_mm": 9.5,
+        "m5_centers_world": [
+          [
+            -97.5,
+            14.0,
+            167.0
+          ]
+        ],
+        "m5_flange_thickness_mm": 5.0,
+        "m2_pad_thickness_mm": 6.0,
+        "m2_tip_y_world": 2.0,
+        "switch_shift_mm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "12Y_V2_SS-5GL2限位座_M5x10_M2x16_0支撑.stl": {
+      "name": "12Y_V2_SS-5GL2限位座_M5x10_M2x16_0支撑.stl",
+      "triangles": 754,
+      "size_mm": [
+        13.75,
+        35.0,
+        30.5
+      ],
+      "z_min_mm": 0.0,
+      "volume_cm3": 4.142,
+      "pla_mass_g_approx": 5.14,
+      "bad_edges": 0,
+      "islands": 1,
+      "bed_contact_mm2": 146.25,
+      "overhang_gt45_mm2": 0.0,
+      "design_meta": {
+        "m2_centers_world": [
+          [
+            56.8,
+            -204.0,
+            37.5
+          ],
+          [
+            56.8,
+            -204.0,
+            47.0
+          ]
+        ],
+        "m2_pitch_mm": 9.5,
+        "m5_center_world": [
+          45.05,
+          -187.0,
+          29.0
+        ],
+        "m5_flange_thickness_mm": 5.0,
+        "m2_pad_thickness_mm": 6.0,
+        "m2_tip_x_world": 47.2,
+        "switch_shift_mm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "12Z左_V2_SS-5GL2限位座_M5x10_M2x16_0支撑.stl": {
+      "name": "12Z左_V2_SS-5GL2限位座_M5x10_M2x16_0支撑.stl",
+      "triangles": 1060,
+      "size_mm": [
+        31.5,
+        42.0,
+        7.2
+      ],
+      "z_min_mm": 0.0,
+      "volume_cm3": 6.354,
+      "pla_mass_g_approx": 7.88,
+      "bad_edges": 0,
+      "islands": 1,
+      "bed_contact_mm2": 1259.91,
+      "overhang_gt45_mm2": 0.0,
+      "design_meta": {
+        "m2_centers_world": [
+          [
+            -200.05,
+            21.5,
+            310.5
+          ],
+          [
+            -200.05,
+            31.0,
+            310.5
+          ]
+        ],
+        "m2_pitch_mm": 9.5,
+        "m5_center_world": [
+          -195.05,
+          40.0,
+          333.0
+        ],
+        "plate_thickness_mm": 5.0,
+        "back_cbore_depth_mm": 2.3,
+        "m2_web_thickness_mm": 2.7,
+        "switch_shift_mm": [
+          0.95,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "12Z右_V2_SS-5GL2限位座_M5x10_M2x16_0支撑.stl": {
+      "name": "12Z右_V2_SS-5GL2限位座_M5x10_M2x16_0支撑.stl",
+      "triangles": 1060,
+      "size_mm": [
+        31.5,
+        42.0,
+        7.2
+      ],
+      "z_min_mm": 0.0,
+      "volume_cm3": 6.354,
+      "pla_mass_g_approx": 7.88,
+      "bad_edges": 0,
+      "islands": 1,
+      "bed_contact_mm2": 1259.91,
+      "overhang_gt45_mm2": 0.0,
+      "design_meta": {
+        "m2_centers_world": [
+          [
+            200.05,
+            21.5,
+            310.5
+          ],
+          [
+            200.05,
+            31.0,
+            310.5
+          ]
+        ],
+        "m2_pitch_mm": 9.5,
+        "m5_center_world": [
+          195.05,
+          40.0,
+          333.0
+        ],
+        "plate_thickness_mm": 5.0,
+        "back_cbore_depth_mm": 2.3,
+        "m2_web_thickness_mm": 2.7,
+        "switch_shift_mm": [
+          -0.95,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "all_pass": true,
+  "hole_raycast": {
+    "12X_V2_SS-5GL2限位座_M5x10_M2x16_0支撑.stl": {
+      "M2_lo": {
+        "center_hits": 0,
+        "ring_hits": 2,
+        "pass": true
+      },
+      "M2_hi": {
+        "center_hits": 0,
+        "ring_hits": 2,
+        "pass": true
+      },
+      "M5": {
+        "center_hits": 0,
+        "ring_hits": 2,
+        "pass": true
+      },
+      "zip": {
+        "center_hits": 0,
+        "ring_hits": 2,
+        "pass": true
+      }
+    },
+    "12Y_V2_SS-5GL2限位座_M5x10_M2x16_0支撑.stl": {
+      "M2_lo": {
+        "center_hits": 0,
+        "ring_hits": 2,
+        "pass": true
+      },
+      "M2_hi": {
+        "center_hits": 0,
+        "ring_hits": 2,
+        "pass": true
+      },
+      "M5": {
+        "center_hits": 0,
+        "ring_hits": 2,
+        "pass": true
+      },
+      "zip": {
+        "center_hits": 0,
+        "ring_hits": 2,
+        "pass": true
+      }
+    },
+    "12Z左_V2_SS-5GL2限位座_M5x10_M2x16_0支撑.stl": {
+      "M2_1": {
+        "center_hits": 0,
+        "ring_hits": 2,
+        "pass": true
+      },
+      "M2_2": {
+        "center_hits": 0,
+        "ring_hits": 2,
+        "pass": true
+      },
+      "M5": {
+        "center_hits": 0,
+        "ring_hits": 2,
+        "pass": true
+      },
+      "zip": {
+        "center_hits": 0,
+        "ring_hits": 2,
+        "pass": true
+      }
+    },
+    "12Z右_V2_SS-5GL2限位座_M5x10_M2x16_0支撑.stl": {
+      "M2_1": {
+        "center_hits": 0,
+        "ring_hits": 2,
+        "pass": true
+      },
+      "M2_2": {
+        "center_hits": 0,
+        "ring_hits": 2,
+        "pass": true
+      },
+      "M5": {
+        "center_hits": 0,
+        "ring_hits": 2,
+        "pass": true
+      },
+      "zip": {
+        "center_hits": 0,
+        "ring_hits": 2,
+        "pass": true
+      }
+    }
+  },
+  "hole_raycast_pass": true
+}

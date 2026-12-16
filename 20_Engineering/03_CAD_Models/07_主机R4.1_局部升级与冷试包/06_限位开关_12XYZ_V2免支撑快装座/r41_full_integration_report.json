@@ -1,0 +1,50 @@
+{
+  "static_overlaps": {
+    "12X_V2": [],
+    "12Y_V2": [],
+    "12Z_L_V2": [],
+    "12Z_R_V2": [],
+    "Tnuts_vs_V2": 0,
+    "Wires_vs_Frame_and_M5": 0
+  },
+  "x_homing_all_3_routes": {
+    "RouteA_06S_SpritePro": {
+      "first_roller_dx": -88,
+      "collisions": []
+    },
+    "RouteB_06V2_06B_SpritePro": {
+      "first_roller_dx": -88,
+      "collisions": []
+    },
+    "RouteC_F06W1_WaxCarriage": {
+      "first_roller_dx": null,
+      "collisions": []
+    }
+  },
+  "z_homing_standard_and_optional": {
+    "Standard_04_05": {
+      "first_roller_dz": 124,
+      "collisions_up_to_132": []
+    },
+    "Optional_E04_E05A": {
+      "first_roller_dz": 124,
+      "collisions_up_to_132": []
+    }
+  },
+  "fold_retract_vs_real_21V2_09B1_12Y_base": [
+    {
+      "ang": 90,
+      "dy": 0,
+      "part": "12X_V2",
+      "vs": "冷床｜可拆蜡冷床与排料盒.001",
+      "tris": 6
+    },
+    {
+      "ang": 90,
+      "dy": -80,
+      "part": "12X_V2",
+      "vs": "冷床｜可拆蜡冷床与排料盒.001",
+      "tris": 10
+    }
+  ]
+}

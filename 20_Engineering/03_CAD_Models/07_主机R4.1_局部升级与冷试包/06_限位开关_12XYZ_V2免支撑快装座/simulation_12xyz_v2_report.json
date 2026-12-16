@@ -1,0 +1,82 @@
+{
+  "static_bracket_overlaps": {
+    "12X_V2": [],
+    "12Y_V2": [],
+    "12Z_L_V2": [],
+    "12Z_R_V2": []
+  },
+  "tnut_vs_bracket": {
+    "12X_Tnut_vs_12X": {
+      "center": 0,
+      "slot_extremes": 0
+    },
+    "12Y_Tnut_vs_12Y": {
+      "center": 0,
+      "slot_extremes": 0
+    },
+    "12ZR_Tnut_vs_12ZR": {
+      "center": 0,
+      "slot_extremes": 0
+    },
+    "12ZL_Tnut_vs_12ZL": {
+      "center": 0,
+      "slot_extremes": 0
+    }
+  },
+  "m5_head_overlaps": {
+    "12X_M5": [],
+    "12Y_M5": [],
+    "12ZR_M5": [],
+    "12ZL_M5": []
+  },
+  "m2_env_overlaps": {},
+  "wire_overlaps": {
+    "12X_wire": [],
+    "12Y_wire": [],
+    "12ZR_wire": [],
+    "12ZL_wire": []
+  },
+  "tool_corridor_overlaps": {
+    "12X_M5_allen_below": [],
+    "12X_M2_front_driver": [],
+    "12X_M2_rear_nut_finger": [],
+    "12Y_M5_allen_side": [],
+    "12Y_M2_outer_driver": [],
+    "12Y_M2_inner_nut_space": [],
+    "12ZR_M5_allen_outer": [],
+    "12ZL_M5_allen_outer": []
+  },
+  "x_homing_first_roller": {
+    "dx": -88,
+    "06s_hit_roller": 21,
+    "06s_hit_12X": 0,
+    "06s_hit_sw": 0,
+    "06s_hit_wire": 0,
+    "06s_hit_M5": 0,
+    "sp_hit_12X": 0,
+    "sp_hit_sw": 0,
+    "sp_hit_wire": 0
+  },
+  "x_homing_any_collision": [],
+  "y_homing_first_roller": {
+    "dy": -88,
+    "07_hit_roller": 4,
+    "07_hit_12Y": 0,
+    "bed_hit_12Y": 0,
+    "07_hit_sw": 0,
+    "07_hit_M5": 0
+  },
+  "y_homing_any_collision": [],
+  "z_homing_first_roller": {
+    "dz": 124,
+    "05_hit_ZR_roller": 4,
+    "05_hit_12ZR": 0,
+    "05_hit_ZR_sw": 0,
+    "04_hit_ZL_roller": 4,
+    "04_hit_12ZL": 0,
+    "04_hit_ZL_sw": 0
+  },
+  "z_homing_any_collision_up_to_132": [],
+  "z_down_30mm_hits": [],
+  "fold_retract_hits_20C_removed": []
+}

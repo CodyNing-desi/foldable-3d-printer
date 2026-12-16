@@ -1,0 +1,67 @@
+{
+  "source_ref": "06S_V2_base_from_install_team.stl",
+  "source_sha256": "ffce1be9eeac11d8e304e02a38fafc179cf666765258dd11c91a5f0406287af7",
+  "improvements": [
+    "Rebuilt upper-belt tower for 100% 0-support printing (45-deg teardrops, 45-deg channel bevel, 2.8mm nut bridges)",
+    "Eliminated +0.38mm belt-hole offset: holes aligned 0.00mm to Scene 44 16_X (X=+-7.00, Y_w=-7.10/+5.40)",
+    "Added paired 16_X_V2 flat-bottom clamp (27.7 x 22.0 x 4.20 mm, 0 support)"
+  ],
+  "carriage_06s_v2_1": {
+    "status": "NoError",
+    "bbox_mm": [
+      [
+        -32.8,
+        -36.4,
+        0.0
+      ],
+      [
+        31.0,
+        61.5,
+        28.65
+      ]
+    ],
+    "size_mm": [
+      63.8,
+      97.9,
+      28.65
+    ],
+    "volume_mm3": 54551.63,
+    "triangles": 15674,
+    "non_manifold_edges": 0,
+    "connected_components": 1,
+    "bed_min_z_mm": 0.0,
+    "overhang_gt45_area_mm2": 513.76
+  },
+  "clamp_16x_v2": {
+    "status": "NoError",
+    "bbox_mm": [
+      [
+        -13.85,
+        -11.0,
+        0.0
+      ],
+      [
+        13.85,
+        11.0,
+        4.2
+      ]
+    ],
+    "size_mm": [
+      27.7,
+      22.0,
+      4.2
+    ],
+    "volume_mm3": 2393.47,
+    "triangles": 1100,
+    "non_manifold_edges": 0,
+    "connected_components": 1,
+    "bed_min_z_mm": 0.0,
+    "overhang_gt45_area_mm2": 0.0
+  },
+  "recommended_fasteners": {
+    "MGN12H_front_4x": "4x M3x8 (3.6mm shallow cbore, NO washer needed; pierce 0.2mm bridge membrane first)",
+    "belt_clamp_4x": "4x M3x12 + 4x M3 hex nuts (side-insert slots); M3x16 also clears bottom",
+    "sprite_pro_6x": "2x M3x16 (lower o_BL/o_BR) + 4x M3x8 (upper o_TL/TR + o_motor_L/R)",
+    "klipper_note": "Upper-belt clamping reverses X direction vs 06/06S -> invert [stepper_x] dir_pin before G28!"
+  }
+}

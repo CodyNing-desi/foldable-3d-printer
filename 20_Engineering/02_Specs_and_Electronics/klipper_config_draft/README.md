@@ -1,21 +1,21 @@
 # Fold Mix R4.0 + Electrics Box v3 Klipper Configuration Drafts (`klipper_config_draft`)
 
-> Updated: 2026-12-15  
+> Updated: 2026-12-16  
 > Status: **OFFLINE DRAFT — NOT ACTIVE ON CB1** (`stageB` 4-axis bench test passed on `2026-12-11`; Sprite Pro bench passed on `2026-12-14`; CB1 rolled back to `printer_safe_kinematics_none.cfg`; `bed_endstops_bench_test/` added offline `2026-12-15`)
 
 This directory holds the modular Klipper configuration skeleton, pin-verified Manta M8P V2.0 R4.0 draft, toolhead profiles, macros, and `foldmix-head-detect` CAN UUID auto-switching service prototype.
 
 ## File Structure
 
-- `printer_r4_draft.cfg` — **Primary R4.0 host skeleton** for **Manta M8P V2.0 + CB1 V2.2** (`cartesian`, no Z probe, `Y_max` right-front endstop, dual-Z independent upper-column endstops `PF2`/`PF1` with `Tr8×8` `rotation_distance: 8`, `[skew_correction]`, `[heater_bed]`, and temperature sensors; external 220V NC E-stop replaces K1/interlock).
+- `printer_r4_draft.cfg` — **Primary R4.0 host skeleton** for **Manta M8P V2.0 + CB1 V2.2** (`cartesian`, no Z probe, `Y_max` right-front endstop, dual-Z independent upper-column endstops `PF2`/`PF1` with `Tr8×8` `rotation_distance: 8`, `[skew_correction]`, `[heater_bed]`, global `[idle_timeout] timeout: 600` protecting dual-head PLA/bed defaults, and temperature sensors; external 220V NC E-stop replaces K1/interlock).
 - `printer_bench_draft.cfg` — Legacy R2.9 host skeleton kept for reference (`[z_tilt]` / `K1` interlock template; superseded by `printer_r4_draft.cfg`).
 - `toolheads/toolhead_none.cfg` — Safe unloaded / no-toolhead profile (also deployed in read-only form on CB1).
 - `toolheads/toolhead_pla_draft.cfg` — PLA verification head (`EBB36 CAN V1.2`, single hotend, `ADXL345`, `Y_offset = -12 mm`).
 - `toolheads/toolhead_sprite_pro_m8p_draft.cfg` — **Offline draft only**: Creality Sprite Pro full upgrade kit directly on Manta M8P V2.0 (`Motor5 PG13/PG12/!PG15/PG14`, `HE0=PA0`, `TH0=PB0`, hotend fan `FAN2=PF6`, part fan `FAN3=PF8` with `VF2/VF3` jumpered horizontally to `VIN 24V`; `rotation_distance: 7.531` without `gear_ratio` to avoid 3.5x over-extrusion; `[tmc2209 extruder]` commented by default for Standalone `D7` compatibility, or `run_current: 0.600` when a UART-capable fifth driver is fitted). Never activate for a 24P-only OEM head or before full-kit and pinout verification; arrange an owned fifth driver before returning `D7`.
-- `toolheads/toolhead_wax_draft.cfg` — Wax piston extruder head (`EBB36 CAN V1.2`, single-zone `24V 30W` heater on `HE0` + Bambu A1 `Generic 3950` on `TH0`, `65 °C` operating / `75 °C` hard cap, `[verify_heater extruder]` `check_gain_time: 20`, `[gcode_macro M140/M190]` wax-mode bed lock, `2 mm` T8 leadscrew, onboard `TMC2209`, plunger NC home switch on `^EBBCan:PB6`, `4010` fan on `FAN2` `EBBCan:PA1`, `PA = 0`, legacy `Y_offset = -39 mm` pending R4.0 `H-14` measurement).
-- `2026-12-10_蜡头GH与Python_Gcode接口合同_R4.0.md` — One-page cross-group (`Group 11 × Group 8 × Algorithm`) relative-extrusion (`M83`) G-code & macro contract (unit mapping, `PRINT` head/tail skeleton, `65 °C` / `verify_heater` / `PB6` safety boundaries).
+- `toolheads/toolhead_wax_draft.cfg` — Wax piston extruder head (`EBB36 CAN V1.2`, `24V 10W` `50×50 mm` silicone heater pad on `HE0` after `30W` cartridge retirement + Bambu A1 `Generic 3950` on pad surface `TH0`; `2026-12-16` bench baseline `watermark ±1 °C`, `max_power: 0.75`, `max_temp: 60 °C` pending thermal-limit signoff, `[verify_heater extruder]` `check_gain_time: 70 / max_error: 120 / hysteresis: 5 / heating_gain: 1`, `[gcode_macro M140/M190]` wax-mode bed lock, `2 mm` T8 leadscrew, onboard `TMC2209`, plunger NC home switch on `^EBBCan:PB6`, `4010` fan on `FAN2` `EBBCan:PA1`, `PA = 0`, legacy `Y_offset = -39 mm` pending R4.0 `H-14` measurement).
+- `2026-12-10_蜡头GH与Python_Gcode接口合同_R4.0.md` — One-page cross-group (`Group 11 × Group 8 × Algorithm`) relative-extrusion (`M83`) G-code & macro contract (unit mapping, `WAX_PRINT_START` / `WAX_PRINT_END` / `WAX_SAFE_ABORT` lifecycle, `24V 10W` silicone-pad `max_temp: 60 °C` / `verify_heater` / `idle_timeout: 600` / `PB6` safety boundaries).
 - `macros_fold_calib_draft.cfg` — R4.0 `FOLD_UNFOLD_CALIBRATE` (`G28` dual-Z upper-endstop homing → `SKEW_PROFILE LOAD=hinge_yz_baseline`; `Z_TILT_ADJUST` retired).
-- `macros_wax_extrusion_draft.cfg` — Wax piston preload, travel depressurize/recover, stop-relief, and parameterized `PLUNGE_MM` plunge macro (`WAX_PRIME_PRELOAD`, `WAX_TRAVEL_DEPRESSURIZE`, `WAX_TRAVEL_RECOVER`, `WAX_STOP_RELIEF`, `PLUNGE_MM`).
+- `macros_wax_extrusion_draft.cfg` — Wax piston preload, travel depressurize/recover, stop-relief, parameterized `PLUNGE_MM`, and dual-head safe thermal lifecycle macros (`WAX_PRIME_PRELOAD`, `WAX_TRAVEL_DEPRESSURIZE`, `WAX_TRAVEL_RECOVER`, `WAX_STOP_RELIEF`, `PLUNGE_MM`, `WAX_PRINT_START`, `WAX_PRINT_END`, `WAX_SAFE_ABORT`).
 - `macros_temp_fan_linkage_draft.cfg` — Automated temperature-to-fan linkage (`> 56.0 °C` ON / `<= 54.0 °C` OFF with `2.0 °C` hysteresis watchdog + `[temperature_fan]` native option).
 - `foldmix-head-detect.sh` & `foldmix-head-detect.service` — Pre-Klipper systemd oneshot script that queries `can0` UUIDs and updates the `toolhead_active.cfg` symlink automatically (falling back to `toolhead_none.cfg`).
 - `motor_bench_test/` — Unloaded desktop motor, enclosure fan & TMC2209 bring-up pack (`2026-12-08` T0/T1 frame, no heaters / no `G28` homing):
@@ -40,9 +40,9 @@ This directory holds the modular Klipper configuration skeleton, pin-verified Ma
 - `wax_heater_bench_test/` — Group 8 time-sliced zero-SSH HTTP wax heater bench pack (2026-12-07, `kinematics: none`, zero steppers):
   - `HANDOFF_第8组蜡头加热台架测试_Agent交接单.md` — Step-by-step operational handoff & 24V safety gates for Group 8's laptop/agent.
   - `deploy_wax_heater_http.ps1` — Zero-SSH Moonraker HTTP (`--noproxy '*'`) `status` / `deployWaxHeater` / `off` / `rollback` helper.
-  - `printer_bench_wax_heater_only.cfg` — Self-contained `wax_heater` (`HE0=PB13`, `TH0=PA3`), `wax_cooling_fan` (`FAN2=PA1`), `PB6` NC switch & `>56 °C` watchdog config.
+  - `printer_bench_wax_heater_only.cfg` — Self-contained `wax_heater` (`HE0=PB13` `24V 10W` silicone pad, `TH0=PA3` on pad, `watermark ±1 °C`, `max_power: 0.75`, `max_temp: 60`, `check_gain_time: 70`, `WAX_HEAT_SAFE` clamped `30–55 °C` with `WAX_HEAT_60`/`WAX_PID_60` blocked pending signoff), `wax_cooling_fan` (`FAN2=PA1`), `PB6` NC switch & `>56 °C` auxiliary watchdog config.
   - `printer_safe_3node_can_none.cfg` — Deterministic 3-node read-only `kinematics: none` rollback target (`5813e9584280` + `2ddc550f83f9`).
-  - `wax_heater_test_record.md` — Cold resistance, `60 °C` `PID_CALIBRATE`, hold ripple, and rollback signoff sheet.
+  - `wax_heater_test_record.md` — Cold resistance, `PID_CALIBRATE`, 2026-12-16 `10W` silicone-pad test log (including `verify_heater` vs `600 s` `idle_timeout` analysis), and rollback signoff sheet.
 
 ## Items Marked `# TBD_R4_BENCH` (Must Verify Before Full-Frame Motion)
 
