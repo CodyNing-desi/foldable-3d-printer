@@ -38,6 +38,7 @@ This directory holds the modular Klipper configuration skeleton, pin-verified Ma
   - `printer_bench_wax_heater_only.cfg` — Self-contained `wax_heater` (`HE0=PB13`, `TH0=PA3`), `wax_cooling_fan` (`FAN2=PA1`), `PB6` NC switch & `>56 °C` watchdog config.
   - `printer_safe_3node_can_none.cfg` — Deterministic 3-node read-only `kinematics: none` rollback target (`5813e9584280` + `2ddc550f83f9`).
   - `wax_heater_test_record.md` — Cold resistance, `60 °C` `PID_CALIBRATE`, hold ripple, and rollback signoff sheet.
+  - [2026-12-16 第 8 组蜡头温控实测与联调清单](wax_heater_bench_test/2026-12-16_第8组蜡挤出头温度修改意见.md) — 新版使用 24 V / 10 W 硅胶片，TH0 测片温。台架功率上限 75%，约 600 秒后目标清零，60℃ 恒温待验证。下列旧版加热棒配置不适用于新片。
   - [2026-12-14 第 8 组大豆蜡挤出头台架测试记录](wax_heater_bench_test/2026-12-14_第8组大豆蜡挤出头台架测试记录.md) — 风扇启停、PB6 手动触发及丝杆空载 28 mm 多次往返通过。程序沿用返回已标定的 0 mm 坐标。水浴预热后可电机挤出并手持堆叠，出料连续性待改善。**原加热棒与 PETG 接触处出现熔损，已停用并隔离。**
 
 ## Items Marked `# TBD_R4_BENCH` (Must Verify Before Full-Frame Motion)

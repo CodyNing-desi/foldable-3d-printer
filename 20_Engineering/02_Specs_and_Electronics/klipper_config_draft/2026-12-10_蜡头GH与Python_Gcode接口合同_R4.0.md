@@ -1,5 +1,7 @@
 # Fold Mix R4.0 蜡头 GH / Python 自写 G-code 接口合同（一页版）
 
+> **12 月 16 日联调提示**　下方固定 60℃ 的样例仍是整机离线草案，不能直接发送到当前硅胶片台架。请按 [第 8 组温控修改意见](wax_heater_bench_test/2026-12-16_第8组蜡挤出头温度修改意见.md) 核对测温位置、允许温区、任务保温和退出关热。
+
 > 日期：2026-12-10｜适用组别：**第 11 组（主机/电控）× 第 8 组（蜡材挤出头）× 算法/场景路径线**  
 > 关联配置：[`toolhead_wax_draft.cfg`](toolheads/toolhead_wax_draft.cfg) · [`macros_wax_extrusion_draft.cfg`](macros_wax_extrusion_draft.cfg) · [`printer_r4_draft.cfg`](printer_r4_draft.cfg)｜状态：**离线冻结草案（导程与流量系数待 `T2/M3` 实测填值）**
 
