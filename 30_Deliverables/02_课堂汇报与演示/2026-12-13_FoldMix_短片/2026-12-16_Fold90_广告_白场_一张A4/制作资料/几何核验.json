@@ -1,0 +1,111 @@
+{
+  "source_sha256": {
+    "Fold90_R41_广告拼装.blend": "75f46c167574051cb42749c706c00f17eec99058fef44c085b68603f99e79fdd",
+    "placement_script_lf": "20d48b414f4affc77eeb4d4eb1ba071838c888829e8d03fc1b2670e565b5f7ac",
+    "12X_V2_SS-5GL2限位座_M5x10_M2x16_0支撑.stl": "7e3af3e4a89224b4d932ca00847fd7a7ebe8e65e764b9ec703ece078f7c17846",
+    "12Y_V2_SS-5GL2限位座_M5x10_M2x16_0支撑.stl": "3330f488ee879be74470ac1d1f3df1c4e8bc129d9ea7525e0b7e9be2dac0f96c",
+    "12Z左_V2_SS-5GL2限位座_M5x10_M2x16_0支撑.stl": "f2eeb526691e85beb63999af256ed73e7bbec32e9c3d0113e2cd38e39e1c3768",
+    "12Z右_V2_SS-5GL2限位座_M5x10_M2x16_0支撑.stl": "8c6915c90beb8662637c1b801ec83991d236cf5705cefa2eeaf23ad1a77741f3"
+  },
+  "unit": "mm",
+  "z_reference": -1.0,
+  "switch_dx": {
+    "R": -0.95,
+    "L": 0.95
+  },
+  "paper_wh": [
+    297,
+    210
+  ],
+  "pivot": [
+    0,
+    55,
+    95
+  ],
+  "rotation_x_deg": -90,
+  "travel_y": -196,
+  "bed_dy": -46,
+  "camera": "orthographic",
+  "upright": {
+    "meshes": 215,
+    "min": [
+      -208.2,
+      -235.0,
+      -1.0
+    ],
+    "max": [
+      208.2,
+      215.0,
+      449.5
+    ],
+    "height": 450.5,
+    "top": "传动｜右Z_TR8丝杆.001",
+    "paper_over_product_px_1080p": -463.37,
+    "paper_top_lower_end_y_px": 557.71,
+    "product_top_y_px": 94.33
+  },
+  "laid": {
+    "meshes": 200,
+    "min": [
+      -208.2,
+      -235.0,
+      -1.0
+    ],
+    "max": [
+      208.2,
+      409.5,
+      175.0
+    ],
+    "height": 176.0,
+    "top": "06_V2",
+    "paper_over_product_px_1080p": -67.9,
+    "paper_top_lower_end_y_px": 274.87,
+    "product_top_y_px": 206.96001
+  },
+  "stowed": {
+    "meshes": 202,
+    "min": [
+      -208.2,
+      -235.0,
+      -1.0
+    ],
+    "max": [
+      208.2,
+      215.0,
+      175.0
+    ],
+    "height": 176.0,
+    "top": "06_V2",
+    "paper_over_product_px_1080p": 51.23,
+    "paper_top_lower_end_y_px": 476.16,
+    "product_top_y_px": 527.39001
+  },
+  "parked_min_z": [
+    -1.0,
+    -1.0
+  ],
+  "column_base_z": [
+    100.0,
+    100.0
+  ],
+  "pad_top_z": [
+    100.0,
+    100.0
+  ],
+  "detent_gap_y": 0.2,
+  "paper_gap_mm": 34.0,
+  "frames_checked": 720,
+  "min_LTRB_px": [
+    120.37,
+    61.52,
+    106.99,
+    82.09
+  ],
+  "closest_frames": [
+    539,
+    380,
+    469,
+    375
+  ],
+  "min_z_all_frames": -1.00001
+}
