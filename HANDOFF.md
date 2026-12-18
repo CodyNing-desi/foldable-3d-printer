@@ -1,6 +1,11 @@
 # FoldMix 项目接续交接单（HANDOFF）
 
-更新于 2026-12-16 23:39（新加坡时间）。供下一次会话或协作者从当前断点无缝接手。
+更新于 2026-12-18。
+
+**2026-12-18　第 8 组[蜡头挤出单测](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/wax_heater_bench_test/2026-12-18_蜡头挤出单测_v1.0.md)**
+
+- 下次优先使用[独立台架配置](20_Engineering/02_Specs_and_Electronics/klipper_config_draft/wax_heater_bench_test/printer_bench_wax_extrusion.cfg)。操作者选定 60°C、活塞 0.4 mm/s。目标上限和片面停热均为 65°C，固件上限 70°C。只适用 24 V 10 W 硅胶片。
+- 末次回退至软件零位，上限位仍未装妥。现场已交接给下一位测试人员，后续操作前先确认设备占用状态。先确认实际位置，再按单测说明操作。当天实测使用显式指令；新版默认值和零点确认仅离线验证。此前纯加热、整机和 Sprite Pro 配置保持独立。
 
 **2026-12-16 23:39　终评广告《一张 A4》30 秒白场版已完成本地核验**
 
