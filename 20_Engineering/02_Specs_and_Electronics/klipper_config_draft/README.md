@@ -1,7 +1,9 @@
 # Fold Mix R4.0 + Electrics Box v3 Klipper Configuration Drafts (`klipper_config_draft`)
 
-> Updated: 2026-12-16  
-> Status: **OFFLINE DRAFT — NOT ACTIVE ON CB1** (`stageB` 4-axis bench test passed on `2026-12-11`; Sprite Pro bench passed on `2026-12-14`; CB1 rolled back to `printer_safe_kinematics_none.cfg`; `bed_endstops_bench_test/` added offline `2026-12-15`)
+> Updated: 2026-12-18
+> **Group 8 wax extrusion, 2026-12-18** — [Bench procedure](wax_heater_bench_test/2026-12-18_蜡头挤出单测_v1.0.md) · [Standalone printer.cfg](wax_heater_bench_test/printer_bench_wax_extrusion.cfg). Selected pad target 60 °C and plunger speed 0.4 mm/s. Input cap and pad cutoff 65 °C, MCU limit 70 °C. Confirm physical zero before use. Reusable defaults tested offline only.
+>
+> Earlier integration status: **OFFLINE DRAFT** (`stageB` 4-axis bench test passed on `2026-12-11`; Sprite Pro bench passed on `2026-12-14`; CB1 rolled back to `printer_safe_kinematics_none.cfg`; `bed_endstops_bench_test/` added offline `2026-12-15`)
 
 This directory holds the modular Klipper configuration skeleton, pin-verified Manta M8P V2.0 R4.0 draft, toolhead profiles, macros, and `foldmix-head-detect` CAN UUID auto-switching service prototype.
 
@@ -37,7 +39,8 @@ This directory holds the modular Klipper configuration skeleton, pin-verified Ma
   - `deploy_bed_endstops_http.ps1` — PowerShell 5.1 zero-SSH Moonraker HTTP `status` / `deployBedEndstops` / `off` / `rollback` helper with auto WLAN `BindIp` (Mihomo TUN bypass) and 6-item 24V safety gate.
   - `bed_endstops_bench_test_record.md` — Offline `PENDING` signoff sheet for `E5` insulation/cold resistance, 4-channel `SS-5GL2` polarity inference, and heated bed `40 °C` / `60 °C PID` checks.
   - `Fold_Mix_联测前最后组件测试_乐高式小白教程.html` — Pure offline LEGO-style interactive tutorial (`4` booklets / `10` steps, M8P pin callouts, one-click copy commands, `31`-field recorder, `7` live safety gates with `endstop_pin` & `max_power` auto-inference, and `.json`/`.md`/YAML export).
-- `wax_heater_bench_test/` — Group 8 time-sliced zero-SSH HTTP wax heater bench pack (2026-12-07, `kinematics: none`, zero steppers):
+- `wax_heater_bench_test/` — Group 8 time-sliced zero-SSH HTTP wax bench pack (`kinematics: none`; heater-only and plunger profiles):
+  - `printer_bench_wax_extrusion.cfg` — 2026-12-18 silicone pad and manual plunger profile. Use the bench procedure linked above.
   - `HANDOFF_第8组蜡头加热台架测试_Agent交接单.md` — Step-by-step operational handoff & 24V safety gates for Group 8's laptop/agent.
   - `deploy_wax_heater_http.ps1` — Zero-SSH Moonraker HTTP (`--noproxy '*'`) `status` / `deployWaxHeater` / `off` / `rollback` helper.
   - `printer_bench_wax_heater_only.cfg` — Self-contained `wax_heater` (`HE0=PB13` `24V 10W` silicone pad, `TH0=PA3` on pad, `watermark ±1 °C`, `max_power: 0.75`, `max_temp: 60`, `check_gain_time: 70`, `WAX_HEAT_SAFE` clamped `30–55 °C` with `WAX_HEAT_60`/`WAX_PID_60` blocked pending signoff), `wax_cooling_fan` (`FAN2=PA1`), `PB6` NC switch & `>56 °C` auxiliary watchdog config.
