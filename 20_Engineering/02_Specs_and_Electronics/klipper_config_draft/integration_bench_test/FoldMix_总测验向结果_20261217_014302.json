@@ -1,0 +1,115 @@
+{
+  "schema": "foldmix_r4_integration_direction_report_v1",
+  "generated_at": "2026-12-16T17:43:02.738Z",
+  "klipper_state": "ready",
+  "endstops": {
+    "stepper_x": "open",
+    "stepper_y": "open",
+    "stepper_z": "open",
+    "z1": "open"
+  },
+  "axes": [
+    {
+      "axis": "stepper_x",
+      "slot": "Motor1",
+      "current_dir_pin": "PE5",
+      "buzzed": false,
+      "status": "reversed",
+      "movedAxis": "",
+      "note": "安装没到位 目测位移少了",
+      "human_choice": "往左动了（方向反了）"
+    },
+    {
+      "axis": "stepper_y",
+      "slot": "Motor2 (34mm)",
+      "current_dir_pin": "PE1",
+      "buzzed": false,
+      "status": "ok",
+      "movedAxis": "",
+      "note": "",
+      "human_choice": "往前动了（正常）"
+    },
+    {
+      "axis": "stepper_z",
+      "slot": "Motor3A (左Z)",
+      "current_dir_pin": "!PB7",
+      "buzzed": true,
+      "status": "no_move",
+      "movedAxis": "",
+      "note": "",
+      "human_choice": "只有右边动、左边没动"
+    },
+    {
+      "axis": "stepper_z1",
+      "slot": "Motor4 (右Z)",
+      "current_dir_pin": "PB3",
+      "buzzed": true,
+      "status": "moved_unverified",
+      "movedAxis": "",
+      "note": "",
+      "human_choice": "只有右边动、左边没动"
+    },
+    {
+      "axis": "extruder",
+      "slot": "Motor5 (Sprite Pro)",
+      "current_dir_pin": "PG12",
+      "buzzed": false,
+      "status": "ok",
+      "movedAxis": "",
+      "note": "",
+      "human_choice": "齿轮正常转了"
+    }
+  ],
+  "homing": [
+    {
+      "id": "home_z",
+      "cmd": "G28 Z",
+      "result": "未测",
+      "note": ""
+    },
+    {
+      "id": "home_x",
+      "cmd": "G28 X",
+      "result": "未测",
+      "note": ""
+    },
+    {
+      "id": "home_y",
+      "cmd": "G28 Y",
+      "result": "未测",
+      "note": ""
+    },
+    {
+      "id": "home_all",
+      "cmd": "G28",
+      "result": "未测",
+      "note": ""
+    }
+  ],
+  "derived_summary": {
+    "dir_pin_changes": [
+      {
+        "axis": "stepper_x",
+        "old_dir_pin": "PE5",
+        "new_dir_pin": "!PE5"
+      }
+    ],
+    "unresolved_or_faults": [
+      {
+        "axis": "stepper_z",
+        "label": "3. 左立柱（同步）",
+        "status": "no_move",
+        "movedAxis": "",
+        "note": ""
+      },
+      {
+        "axis": "stepper_z1",
+        "label": "3. 右立柱（同步）",
+        "status": "moved_unverified",
+        "movedAxis": "",
+        "note": ""
+      }
+    ],
+    "ready_for_full_g28": false
+  }
+}

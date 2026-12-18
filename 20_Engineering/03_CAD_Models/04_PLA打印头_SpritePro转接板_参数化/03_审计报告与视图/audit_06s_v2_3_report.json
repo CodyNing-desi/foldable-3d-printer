@@ -1,0 +1,310 @@
+{
+  "source_ref": "06S_V2.1_SpritePro_易装一体滑车_0支撑.stl",
+  "source_sha256": "2060e97d8f0f2ead37afbef2f23fbf722c66cfcd17e5e228b9840ac9e8318758",
+  "nozzle_geometry": {
+    "x_otl_mm": -8.5,
+    "y_otl_mm": 56.0,
+    "nozzle_x_offset_mm": -21.5,
+    "nozzle_y_bed_mm": 113.8,
+    "nozzle_below_06_bottom_mm": 84.8,
+    "effective_drop_vs_ruler_photo_mm": 24.15
+  },
+  "sprite_holes_06s_v23_xy": [
+    {
+      "name": "o_TL",
+      "x": -8.5,
+      "y": 56.0,
+      "web": 4.8,
+      "cbore_d": 6.3,
+      "slot_x": 0.0,
+      "slot_y": 0.0,
+      "screw": "M3x8"
+    },
+    {
+      "name": "o_TR",
+      "x": -20.5,
+      "y": 56.0,
+      "web": 4.8,
+      "cbore_d": 6.4,
+      "slot_x": 0.3,
+      "slot_y": 0.2,
+      "screw": "M3x8"
+    },
+    {
+      "name": "o_BL",
+      "x": -8.5,
+      "y": 73.8,
+      "web": 5.0,
+      "cbore_d": 6.4,
+      "slot_x": 0.35,
+      "slot_y": 0.3,
+      "screw": "M3x16"
+    },
+    {
+      "name": "o_BR",
+      "x": -22.3,
+      "y": 73.8,
+      "web": 5.0,
+      "cbore_d": 6.4,
+      "slot_x": 0.45,
+      "slot_y": 0.3,
+      "screw": "M3x16"
+    },
+    {
+      "name": "o_motor_R",
+      "x": -0.5999999999999996,
+      "y": 57.5,
+      "web": 5.2,
+      "cbore_d": 6.2,
+      "slot_x": 0.3,
+      "slot_y": 0.25,
+      "screw": "M3x8"
+    },
+    {
+      "name": "o_motor_L",
+      "x": 18.4,
+      "y": 57.5,
+      "web": 5.2,
+      "cbore_d": 6.5,
+      "slot_x": 0.5,
+      "slot_y": 0.25,
+      "screw": "M3x8"
+    }
+  ],
+  "center_hex_pocket": {
+    "x": -13.3,
+    "y": 64.2,
+    "dia_mm": 9.6,
+    "cyl_depth_mm": 3.8,
+    "cone_apex_z_mm": 8.6,
+    "rear_dome_z_mm": 10.8
+  },
+  "shroud_screw_cutout": {
+    "motor_side_y_max_mm": 67.5,
+    "gray_leg_x_max_mm": -3.2,
+    "bevel_segment_mm": [
+      [
+        -3.2,
+        76.0
+      ],
+      [
+        -7.7,
+        80.5
+      ]
+    ],
+    "gray_leg_y_max_mm": 80.5,
+    "shroud_screws_bed_xy": [
+      {
+        "name": "shroud_R",
+        "x": -0.5999999999999996,
+        "y": 82.0,
+        "r_head": 3.4
+      },
+      {
+        "name": "shroud_L",
+        "x": 18.4,
+        "y": 82.0,
+        "r_head": 3.4
+      }
+    ]
+  },
+  "layout_audit": {
+    "min_hole_pair": {
+      "pair": "o_TL__vs__o_motor_R",
+      "effective_dist_mm": 7.702,
+      "cbore_wall_mm": 1.452,
+      "thru_wall_mm": 4.202
+    },
+    "min_rib_gap": {
+      "hole": "o_BL",
+      "rib": "gray_bottom_lip",
+      "gap_mm": 1.0
+    },
+    "min_hex_dome_gap": {
+      "hole": "o_TL",
+      "gap_mm": 2.152
+    },
+    "min_cbore_to_mgn12h_mm": 37.2,
+    "shroud_screw_clearance": {
+      "shroud_R_bevel_air_gap_mm": 2.681,
+      "shroud_R_vert_air_gap_mm": 11.1,
+      "shroud_L_vert_air_gap_mm": 11.1,
+      "o_BL_cbore_wall_to_Xcut_mm": 1.75,
+      "o_BL_cbore_wall_to_bevel_mm": 1.644
+    },
+    "pass": true
+  },
+  "raycast_audit": {
+    "mgn12h_bridges": {
+      "(-10.0,-8.0)": [
+        3.6,
+        3.8
+      ],
+      "(10.0,-8.0)": [
+        3.6,
+        3.8
+      ],
+      "(-10.0,12.0)": [
+        3.6,
+        3.8
+      ],
+      "(10.0,12.0)": [
+        3.6,
+        3.8
+      ]
+    },
+    "sprite_holes": {
+      "o_TL": {
+        "center_thru": [],
+        "cbore_rim_z": [
+          0.0,
+          4.8
+        ]
+      },
+      "o_TR": {
+        "center_thru": [],
+        "cbore_rim_z": [
+          0.0,
+          4.8
+        ]
+      },
+      "o_BL": {
+        "center_thru": [],
+        "cbore_rim_z": [
+          0.0,
+          5.0
+        ]
+      },
+      "o_BR": {
+        "center_thru": [],
+        "cbore_rim_z": [
+          0.0,
+          5.0
+        ]
+      },
+      "o_motor_R": {
+        "center_thru": [],
+        "cbore_rim_z": [
+          0.0,
+          5.2
+        ]
+      },
+      "o_motor_L": {
+        "center_thru": [],
+        "cbore_rim_z": [
+          0.0,
+          5.2
+        ]
+      }
+    },
+    "hex_center_roof": [
+      8.6,
+      14.0
+    ]
+  },
+  "carriage_06s_v2_3": {
+    "status": "NoError",
+    "bbox_mm": [
+      [
+        -32.8,
+        -36.4,
+        0.0
+      ],
+      [
+        31.0,
+        80.5,
+        28.65
+      ]
+    ],
+    "size_mm": [
+      63.8,
+      116.9,
+      28.65
+    ],
+    "volume_mm3": 65540.45,
+    "triangles": 16858,
+    "non_manifold_edges": 0,
+    "connected_components": 1,
+    "bed_min_z_mm": 0.0,
+    "overhang_gt45_area_mm2": 312.43
+  },
+  "coupon_06c_v3": {
+    "status": "NoError",
+    "bbox_mm": [
+      [
+        -31.0,
+        -20.25,
+        0.0
+      ],
+      [
+        31.0,
+        15.75,
+        5.0
+      ]
+    ],
+    "size_mm": [
+      62.0,
+      36.0,
+      5.0
+    ],
+    "volume_mm3": 6750.32,
+    "triangles": 1944,
+    "non_manifold_edges": 0,
+    "connected_components": 1,
+    "bed_min_z_mm": 0.0,
+    "overhang_gt45_area_mm2": 0.0
+  },
+  "blender_scene44_audit": {
+    "static_clearances": {
+      "mgn12h_baseline_tris_v21": 26,
+      "mgn12h_tris_v23": 26,
+      "x_rail_overlap_tris": 0,
+      "x_beam_overlap_tris": 0,
+      "clamp_16x_v2_0.02mm_clear_tris": 0,
+      "sprite_pro_0.02mm_clear_tris": 0,
+      "shroud_screws_overlap_tris": 0,
+      "lower_gt2_belt_clearance_mm": 3.7
+    },
+    "x_homing": {
+      "first_roller_dx_mm": -88,
+      "collisions": []
+    },
+    "fold_90_retract_196": {
+      "hits_no_sprite": [],
+      "hits_with_sprite_folded": [],
+      "unfolded_bed_reach_info": [
+        {
+          "ang": 0,
+          "dy": 0,
+          "vs": "运动｜热床平台总成.001",
+          "tris": 8
+        },
+        {
+          "ang": 0,
+          "dy": 0,
+          "vs": "冷床｜可拆蜡冷床与排料盒.001",
+          "tris": 16
+        }
+      ],
+      "z_max_mm": 167.8,
+      "folded_z_range_mm": [
+        139.15,
+        167.8
+      ],
+      "folded_y_range_mm": [
+        -137.5,
+        -20.6
+      ]
+    },
+    "scene44_z_reach": {
+      "06S_V2.3_world_z_range": [
+        98.5,
+        215.4
+      ],
+      "sprite_nozzle_world_z_mm": 65.2,
+      "scene44_bed_top_z_mm": 75.4,
+      "flange_bottom_above_nozzle_mm": 33.3
+    },
+    "blender_bvh_pass": true
+  }
+}

@@ -21,7 +21,7 @@
 | **白 `MX1.25` 2P 插头 + 红黑细线（带 `F1` 白标签）**（连侧面立装涡轮扇） | 喉管散热扇（吹银色鳍片） | `FAN2` (`PF6`，`VF2=24V`) |
 | **白 `MX1.25` 2P 插头 + 红黑细线**（连底部 `Caution Hot` 罩风扇） | 模型吹料扇（吹黄铜喷嘴） | `FAN3` (`PF8`，`VF3=24V`) |
 
-- **`2026-12-14` 线下接线进度**：微信原稿与工作区已归档版 [Fold_Mix_SpritePro_打印头延长线_乐高式小白说明书.html](Fold_Mix_SpritePro_打印头延长线_乐高式小白说明书.html) SHA-256 一致；用户确认昨晚已按手册完成延长线制作并将 `HE0 / TH0 / FAN2 / FAN3 / Motor5` 全部接入 `Manta M8P V2.0`。CB1 启动卡 `E:\system.cfg` 已备份至 `E:\system.cfg.bak_20261214` 并切回 `你宁导开的网`（密钥未写入工作区）。
+- **`2026-12-14` 线下接线进度**：微信原稿与工作区已归档版 [FoldMix_SpritePro_打印头延长线_乐高式小白说明书.html](FoldMix_SpritePro_打印头延长线_乐高式小白说明书.html) SHA-256 一致；用户确认昨晚已按手册完成延长线制作并将 `HE0 / TH0 / FAN2 / FAN3 / Motor5` 全部接入 `Manta M8P V2.0`。CB1 启动卡 `E:\system.cfg` 已备份至 `E:\system.cfg.bak_20261214` 并切回 `你宁导开的网`（密钥未写入工作区）。
 
 ---
 

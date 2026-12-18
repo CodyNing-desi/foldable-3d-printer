@@ -1,0 +1,94 @@
+{
+  "schema": "foldmix_r4_integration_direction_report_v1",
+  "generated_at": "2026-12-17T13:38:41.878Z",
+  "klipper_state": "ready",
+  "endstops": {
+    "stepper_x": "open",
+    "stepper_y": "open",
+    "stepper_z": "open",
+    "z1": "TRIGGERED"
+  },
+  "axes": [
+    {
+      "axis": "stepper_x",
+      "slot": "Motor1",
+      "current_dir_pin": "!PE5",
+      "buzzed": false,
+      "status": "ok",
+      "movedAxis": "",
+      "note": "",
+      "human_choice": "往右动了（正常）"
+    },
+    {
+      "axis": "stepper_y",
+      "slot": "Motor2 (34mm)",
+      "current_dir_pin": "PE1",
+      "buzzed": false,
+      "status": "ok",
+      "movedAxis": "",
+      "note": "",
+      "human_choice": "往前动了（正常）"
+    },
+    {
+      "axis": "stepper_z",
+      "slot": "Motor3A (左Z)",
+      "current_dir_pin": "PB7",
+      "buzzed": false,
+      "status": "ok",
+      "movedAxis": "",
+      "note": "",
+      "human_choice": "左右一起平稳往上（正常）"
+    },
+    {
+      "axis": "stepper_z1",
+      "slot": "Motor4 (右Z)",
+      "current_dir_pin": "PB3",
+      "buzzed": false,
+      "status": "ok",
+      "movedAxis": "",
+      "note": "",
+      "human_choice": "左右一起平稳往上（正常）"
+    },
+    {
+      "axis": "extruder",
+      "slot": "Motor5 (Sprite Pro)",
+      "current_dir_pin": "PG12",
+      "buzzed": false,
+      "status": "ok",
+      "movedAxis": "",
+      "note": "",
+      "human_choice": "齿轮正常转了"
+    }
+  ],
+  "homing": [
+    {
+      "id": "home_z",
+      "cmd": "G28 Z",
+      "result": "成功停住",
+      "note": ""
+    },
+    {
+      "id": "home_x",
+      "cmd": "G28 X",
+      "result": "成功停住",
+      "note": ""
+    },
+    {
+      "id": "home_y",
+      "cmd": "G28 Y",
+      "result": "成功停住",
+      "note": ""
+    },
+    {
+      "id": "home_all",
+      "cmd": "G28",
+      "result": "成功停住",
+      "note": ""
+    }
+  ],
+  "derived_summary": {
+    "dir_pin_changes": [],
+    "unresolved_or_faults": [],
+    "ready_for_full_g28": true
+  }
+}

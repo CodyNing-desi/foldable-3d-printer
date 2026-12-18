@@ -1,0 +1,109 @@
+{
+  "schema": "foldmix_r4_integration_direction_report_v1",
+  "generated_at": "2026-12-17T12:09:39.989Z",
+  "klipper_state": "offline",
+  "endstops": {
+    "stepper_x": "open",
+    "stepper_y": "open",
+    "stepper_z": "open",
+    "z1": "open"
+  },
+  "axes": [
+    {
+      "axis": "stepper_x",
+      "slot": "Motor1",
+      "current_dir_pin": "!PE5",
+      "buzzed": false,
+      "status": "ok",
+      "movedAxis": "",
+      "note": "",
+      "human_choice": "往右动了（正常）"
+    },
+    {
+      "axis": "stepper_y",
+      "slot": "Motor2 (34mm)",
+      "current_dir_pin": "PE1",
+      "buzzed": false,
+      "status": "ok",
+      "movedAxis": "",
+      "note": "",
+      "human_choice": "往前动了（正常）"
+    },
+    {
+      "axis": "stepper_z",
+      "slot": "Motor3A (左Z)",
+      "current_dir_pin": "!PB7",
+      "buzzed": true,
+      "status": "untested",
+      "movedAxis": "",
+      "note": "两边都能动 但是相反的 点左电机动是右电机动 右电机有长时间异动 用万用表测过右电机是13响 24响",
+      "human_choice": "还没选"
+    },
+    {
+      "axis": "stepper_z1",
+      "slot": "Motor4 (右Z)",
+      "current_dir_pin": "PB3",
+      "buzzed": true,
+      "status": "untested",
+      "movedAxis": "",
+      "note": "两边都能动 但是相反的 点左电机动是右电机动 右电机有长时间异动 用万用表测过右电机是13响 24响",
+      "human_choice": "还没选"
+    },
+    {
+      "axis": "extruder",
+      "slot": "Motor5 (Sprite Pro)",
+      "current_dir_pin": "PG12",
+      "buzzed": false,
+      "status": "ok",
+      "movedAxis": "",
+      "note": "",
+      "human_choice": "齿轮正常转了"
+    }
+  ],
+  "homing": [
+    {
+      "id": "home_z",
+      "cmd": "G28 Z",
+      "result": "未测",
+      "note": ""
+    },
+    {
+      "id": "home_x",
+      "cmd": "G28 X",
+      "result": "未测",
+      "note": ""
+    },
+    {
+      "id": "home_y",
+      "cmd": "G28 Y",
+      "result": "未测",
+      "note": ""
+    },
+    {
+      "id": "home_all",
+      "cmd": "G28",
+      "result": "未测",
+      "note": ""
+    }
+  ],
+  "derived_summary": {
+    "dir_pin_changes": [],
+    "unresolved_or_faults": [
+      {
+        "axis": "stepper_z",
+        "label": "3. 左立柱（同步）",
+        "status": "untested",
+        "movedAxis": "",
+        "note": "两边都能动 但是相反的 点左电机动是右电机动 右电机有长时间异动 用万用表测过右电机是13响 24响"
+      },
+      {
+        "axis": "stepper_z1",
+        "label": "3. 右立柱（同步）",
+        "status": "untested",
+        "movedAxis": "",
+        "note": "两边都能动 但是相反的 点左电机动是右电机动 右电机有长时间异动 用万用表测过右电机是13响 24响"
+      }
+    ],
+    "ready_for_full_g28": false
+  }
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>机器运动方向测试</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <span class="brand-title">机器运动方向测试</span>
+        <span id="conn-pill" class="pill pill-wait">连接中...</span>
+        <span id="temp-summary" class="temp-text">热端 -- · 热床 --</span>
+        <a href="/calibrate.html" class="btn btn-sec" style="text-decoration:none;padding:6px 12px;font-size:13px;">床面四角标定 →</a>
+        <a href="/studio/" class="btn btn-sec" style="text-decoration:none;padding:6px 12px;font-size:13px;">FoldMix Studio 打印台 →</a>
+      </div>
+      <div class="top-actions">
+        <button id="btn-recover" class="btn btn-amber hidden" type="button">恢复启动</button>
+        <button id="btn-estop" class="btn btn-red" type="button">紧急停止</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <nav id="step-bar" class="step-bar" aria-label="测试步骤"></nav>
+
+    <section id="wizard-stage" class="stage-card"></section>
+
+    <details class="advanced-box">
+      <summary>高级工具与日志（一般不用点）</summary>
+      <div class="adv-inner">
+        <div class="adv-row">
+          <label>主板 IP <input id="cb1-ip" type="text" value="10.171.83.1" /></label>
+          <label>端口 <input id="cb1-port" type="number" value="7125" /></label>
+          <button id="btn-connect" class="btn btn-sec" type="button">重连主板</button>
+          <button id="btn-release-all" class="btn btn-sec" type="button">手动松开所有电机</button>
+          <button id="btn-query-es" class="btn btn-sec" type="button">查限位开关</button>
+          <button id="btn-download-json" class="btn btn-sec" type="button">下载 .json</button>
+          <button id="btn-reset" class="btn btn-outline-red" type="button">清空重测</button>
+        </div>
+        <div id="adv-es-text" class="adv-note">限位状态：未查询</div>
+        <pre id="console-log" class="log-box"></pre>
+      </div>
+    </details>
+  </main>
+
+  <script src="wizard_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

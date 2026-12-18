@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>床面四角手动标定台 · Fold Mix</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="calibrate.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner cal-topbar-inner">
+      <div class="brand-row">
+        <span class="brand-title">床面四角标定台</span>
+        <a href="/" class="nav-link-pill">← 返回验向页</a>
+        <a href="/studio/" class="nav-link-pill">FoldMix Studio 打印台 →</a>
+        <span id="conn-pill" class="pill pill-wait">连接中...</span>
+        <span id="homed-pill" class="pill pill-wait">未回零</span>
+        <span id="temp-summary" class="temp-text">热端 -- · 热床 --</span>
+      </div>
+      <div class="top-actions">
+        <button id="btn-recover" class="btn btn-amber hidden" type="button">恢复启动</button>
+        <button id="btn-estop" class="btn btn-red" type="button">紧急停止</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page cal-page">
+    <div id="lock-banner" class="warn-box hidden"></div>
+
+    <div class="cal-grid">
+      <!-- 左栏：手动操纵区 -->
+      <section class="card-panel">
+        <h2 class="panel-title">手动操纵区（G90 安全限位点动）</h2>
+
+        <div class="coord-bar">
+          <div class="coord-cell"><span>X</span><strong id="pos-x">--</strong><small>mm</small></div>
+          <div class="coord-cell"><span>Y</span><strong id="pos-y">--</strong><small>mm</small></div>
+          <div class="coord-cell"><span>Z</span><strong id="pos-z">--</strong><small>mm</small></div>
+          <div class="coord-cell coord-wide"><span>现行 Z 零点基线</span><strong id="cur-endstop">--</strong><small>mm</small></div>
+        </div>
+
+        <div class="sub-block">
+          <div class="block-label">快捷动作与预热</div>
+          <div class="quick-btns">
+            <button id="btn-home-all" class="btn btn-amber" type="button">一键回零（Z最高 → X最左 → Y最前）</button>
+            <button id="btn-lift-20" class="btn btn-sec" type="button">安全抬高 Z=20</button>
+            <button id="btn-drop-10" class="btn btn-sec" type="button">降到近床位 Z=10</button>
+            <button id="btn-preheat" class="btn btn-sec" type="button">半热态预热 (60°C/150°C)</button>
+            <button id="btn-heaters-off" class="btn btn-outline-red" type="button">一键关热</button>
+          </div>
+          <div id="jog-feedback" class="feedback-line hidden"></div>
+        </div>
+
+        <div class="sub-block">
+          <div class="block-label">直接输入相对位移（G90 安全限位，填负数为向左/前/下）</div>
+          <div class="delta-input-row">
+            <label>X ±mm <input id="inp-dx" type="number" step="0.1" placeholder="0" /></label>
+            <label>Y ±mm <input id="inp-dy" type="number" step="0.1" placeholder="0" /></label>
+            <label>Z ±mm <input id="inp-dz" type="number" step="0.05" placeholder="0" /></label>
+            <button id="btn-run-delta" class="btn btn-blue" type="button">执行位移</button>
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <div class="block-label">XY 平面点动（站在机器前方俯视）</div>
+          <div id="xy-step-row" class="step-row">
+            <button class="step-pill" data-xy="0.5" type="button">0.5 mm</button>
+            <button class="step-pill" data-xy="1" type="button">1 mm</button>
+            <button class="step-pill active" data-xy="5" type="button">5 mm</button>
+            <button class="step-pill" data-xy="10" type="button">10 mm</button>
+            <button class="step-pill" data-xy="20" type="button">20 mm</button>
+            <label class="custom-step-label">
+              自定义 <input id="xy-custom-step" type="number" min="0.1" max="50" step="0.1" placeholder="mm" />
+            </label>
+          </div>
+
+          <div class="dpad-grid">
+            <div class="dpad-spacer"></div>
+            <button id="btn-y-plus" class="btn dpad-btn" type="button">↑ 喷嘴往后<small>Y+</small></button>
+            <div class="dpad-spacer"></div>
+
+            <button id="btn-x-minus" class="btn dpad-btn" type="button">← 往左<small>X-</small></button>
+            <div class="dpad-center">
+              <strong id="xy-step-readout">5 mm</strong>
+              <span>热床前移 = 喷嘴相对往后</span>
+            </div>
+            <button id="btn-x-plus" class="btn dpad-btn" type="button">往右 →<small>X+</small></button>
+
+            <div class="dpad-spacer"></div>
+            <button id="btn-y-minus" class="btn dpad-btn" type="button">↓ 喷嘴往前<small>Y-</small></button>
+            <div class="dpad-spacer"></div>
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <div class="block-label">Z 轴微调（A4 纸高度校准用）</div>
+          <div id="z-step-row" class="step-row">
+            <button class="step-pill" data-z="0.05" type="button">0.05 mm</button>
+            <button class="step-pill" data-z="0.1" type="button">0.1 mm</button>
+            <button class="step-pill" data-z="0.2" type="button">0.2 mm</button>
+            <button class="step-pill active" data-z="1" type="button">1 mm</button>
+            <button class="step-pill" data-z="5" type="button">5 mm</button>
+            <button class="step-pill" data-z="10" type="button">10 mm</button>
+          </div>
+          <div class="z-btn-row">
+            <button id="btn-z-plus" class="btn dpad-btn" type="button">▲ Z 抬高 <span id="z-plus-label">(+1 mm)</span></button>
+            <button id="btn-z-minus" class="btn dpad-btn z-down-btn" type="button">▼ Z 下降 <span id="z-minus-label">(-1 mm)</span></button>
+          </div>
+          <div id="z-guard-note" class="guard-note">低高度防撞：Z ≤ 12 mm 自动禁 10 mm 下降；Z ≤ 3 mm 自动禁 ≥ 5 mm 下降。</div>
+        </div>
+
+        <div class="sub-block">
+          <div class="block-label">已走位移记录（回零后自动清零重计）</div>
+          <div id="delta-from-home" class="delta-summary">距回零点累计：ΔX -- · ΔY -- · ΔZ -- mm</div>
+          <div id="move-history-list" class="move-history-box">暂无位移记录；请先点击「一键回零」。</div>
+        </div>
+      </section>
+
+      <!-- 右栏：热床四角标定区 -->
+      <section class="card-panel">
+        <h2 class="panel-title">热床四角标定区（实时坐标映射）</h2>
+
+        <div class="bed-map-wrap">
+          <div class="bed-axis-top">后方 Y+ · 龙门侧</div>
+          <div class="bed-map-mid">
+            <div class="bed-axis-side">左 X-</div>
+            <div id="bed-map" class="bed-map-box">
+              <svg id="bed-poly-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <rect id="bed-safe-rect" class="bed-safe-rect hidden" x="0" y="0" width="0" height="0" />
+                <polygon id="bed-polygon" class="bed-poly hidden" points="" />
+                <polyline id="bed-polyline" class="bed-poly hidden" points="" />
+              </svg>
+              <div id="dot-back_left" class="map-dot corner-dot hidden" title="左上角">1</div>
+              <div id="dot-back_right" class="map-dot corner-dot hidden" title="右上角">2</div>
+              <div id="dot-front_left" class="map-dot corner-dot hidden" title="左下角">3</div>
+              <div id="dot-front_right" class="map-dot corner-dot hidden" title="右下角">4</div>
+              <div id="dot-center" class="map-dot center-dot hidden" title="床中心">中</div>
+              <div id="nozzle-dot" class="map-dot nozzle-dot hidden" title="当前喷嘴"></div>
+            </div>
+            <div class="bed-axis-side">右 X+</div>
+          </div>
+          <div class="bed-axis-bottom">前方 Y- · 面对你（操作侧）</div>
+        </div>
+
+        <div id="corner-grid" class="corner-grid"></div>
+        <div id="center-card-slot" class="center-slot"></div>
+
+        <div id="summary-box" class="summary-box">请先回零后将喷嘴依次移至热床 4 个角正上方，逐个点击「标定为当前点」。</div>
+
+        <label class="chk-row">
+          <input id="chk-z-paper" type="checkbox" />
+          <span>本次各角 Z 已贴 A4 纸标定（同步计算 <code>Z=0</code> 建议值）</span>
+        </label>
+        <div id="z-paper-warn" class="warn-box hidden"></div>
+
+        <input id="cal-note" class="sub-input cal-note-input" type="text" placeholder="可选备注（如：前左角避开夹子让开 5 mm / 手拧螺母已调平）" />
+
+        <div class="save-row">
+          <button id="btn-save-cal" class="btn btn-green btn-lg" type="button" disabled>保存标定结果（发给 AI）</button>
+          <button id="btn-clear-all" class="btn btn-outline-red" type="button">清空重标</button>
+        </div>
+        <div id="save-status" class="save-ok hidden"></div>
+      </section>
+    </div>
+
+    <details class="advanced-box">
+      <summary>运行日志（G-code 与系统记录）</summary>
+      <div class="adv-inner">
+        <pre id="console-log" class="log-box"></pre>
+      </div>
+    </details>
+  </main>
+
+  <script src="calibrate_math.js"></script>
+  <script src="calibrate.js"></script>
+</body>
+</html>
