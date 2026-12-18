@@ -1,0 +1,13 @@
+{
+  "static_hits": [],
+  "gap_22a_to_21v2_mm": 1.95,
+  "fold_hits": [],
+  "min_fold_clearance_mm": 24.09,
+  "min_fold_clearance_part": "打印件｜01_立柱根部平直电机座_右.001 @ deg=0",
+  "retract_hits_with_22b_parked_y201": [],
+  "park_22b_y201_vs_frame_hits": [],
+  "note_11_storage_clip_overlap_if_parked_without_removal": [
+    "打印件｜11_回抽滑台槽口定位卡扣_右收纳.001",
+    "打印件｜11_回抽滑台槽口定位卡扣_左收纳.001"
+  ]
+}

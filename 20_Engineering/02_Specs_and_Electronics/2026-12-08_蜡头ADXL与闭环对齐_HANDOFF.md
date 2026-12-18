@@ -22,6 +22,6 @@
 
 ## 2. 对后续执行的约束与交接提示
 
-- **主机联调**：电控盒 v3 现已装配完成，可直接按 [`HANDOFF.md`](../../HANDOFF.md)「下次第一步」与 [`tonight_motor_test_checklist.md`](klipper_config_draft/motor_bench_test/tonight_motor_test_checklist.md) 开展 `T0-1 → T0-4` 盒内验证。
+- **主机联调**：电控盒 v3 现已装配完成，可直接按 [`HANDOFF.md`](../../HANDOFF.md)「下次第一步」与 [`tonight_motor_test_checklist.md`](klipper_config_draft/motor_bench_test/2026-12-05_电机空载台架测试记录表.md) 开展 `T0-1 → T0-4` 盒内验证。
 - **蜡头与传感**：第 8 组仍先过热耦合门禁、60 °C PID、`PB6` 原点开关与导程/流量实测；`ADXL345`（`EBB36` 板载已有定义，见 [`toolhead_wax_draft.cfg`](klipper_config_draft/toolheads/toolhead_wax_draft.cfg)）及可选的 `42BL343.0-22.5APro` 只读磁编读头均在不阻塞主线的前提下推进。
 - **后续同步**：若云盘 Google Doc 后续补充了更细硬件选型或读头型号参数，可直接覆盖或追加至本 `.md` 文件。
