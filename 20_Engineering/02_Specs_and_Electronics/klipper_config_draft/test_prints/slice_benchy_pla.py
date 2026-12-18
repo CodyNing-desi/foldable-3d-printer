@@ -90,7 +90,7 @@ def build_configs(voron_dir: Path) -> tuple[dict, dict, dict]:
         "retraction_length": ["0.8"],
         "retraction_speed": ["40"],
         "deretraction_speed": ["40"],
-        "z_hop": ["0.2"],
+        "z_hop": ["0.4"],
         "z_hop_types": "Normal Lift",
         "retract_lift_below": ["130"],
         "machine_max_speed_x": ["80", "80"],
@@ -123,9 +123,9 @@ def build_configs(voron_dir: Path) -> tuple[dict, dict, dict]:
         "internal_solid_infill_line_width": "0.42", "top_surface_line_width": "0.42",
         "wall_loops": "2", "top_shell_layers": "4", "bottom_shell_layers": "3",
         "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid",
-        "enable_support": "0", "brim_type": "no_brim",
-        "skirt_loops": "3", "skirt_distance": "4", "skirt_height": "1",
-        "initial_layer_speed": "18", "initial_layer_infill_speed": "22",
+        "enable_support": "0", "brim_type": "outer_only", "brim_width": "8", "brim_object_gap": "0.1",
+        "skirt_loops": "0", "skirt_distance": "2", "skirt_height": "1",
+        "initial_layer_speed": "15", "initial_layer_infill_speed": "18",
         "outer_wall_speed": "30", "inner_wall_speed": "45", "sparse_infill_speed": "50",
         "internal_solid_infill_speed": "45", "top_surface_speed": "30",
         "gap_infill_speed": "30", "bridge_speed": "25", "travel_speed": "75",
@@ -138,6 +138,7 @@ def build_configs(voron_dir: Path) -> tuple[dict, dict, dict]:
         "inner_wall_jerk": "5", "infill_jerk": "6", "top_surface_jerk": "4", "travel_jerk": "6",
         "enable_arc_fitting": "0", "accel_to_decel_enable": "0", "gcode_label_objects": "0",
         "exclude_object": "0",
+        "reduce_crossing_wall": "1",
         "seam_position": "aligned", "enable_prime_tower": "0", "timelapse_type": "0",
         "from": "system",
     })
@@ -147,16 +148,16 @@ def build_configs(voron_dir: Path) -> tuple[dict, dict, dict]:
     fila.update({
         "filament_settings_id": ["Generic PLA @Voron"],
         "filament_flow_ratio": ["1.0"],
-        "nozzle_temperature_initial_layer": ["205"], "nozzle_temperature": ["205"],
-        "textured_plate_temp_initial_layer": ["60"], "textured_plate_temp": ["60"],
-        "hot_plate_temp_initial_layer": ["60"], "hot_plate_temp": ["60"],
-        "cool_plate_temp_initial_layer": ["60"], "cool_plate_temp": ["60"],
-        "eng_plate_temp_initial_layer": ["60"], "eng_plate_temp": ["60"],
-        "fan_min_speed": ["100"], "fan_max_speed": ["100"], "overhang_fan_speed": ["100"],
-        "close_fan_the_first_x_layers": ["1"], "full_fan_speed_layer": ["3"],
+        "nozzle_temperature_initial_layer": ["220"], "nozzle_temperature": ["220"],
+        "textured_plate_temp_initial_layer": ["65"], "textured_plate_temp": ["65"],
+        "hot_plate_temp_initial_layer": ["65"], "hot_plate_temp": ["65"],
+        "cool_plate_temp_initial_layer": ["65"], "cool_plate_temp": ["65"],
+        "eng_plate_temp_initial_layer": ["65"], "eng_plate_temp": ["65"],
+        "fan_min_speed": ["60"], "fan_max_speed": ["80"], "overhang_fan_speed": ["100"],
+        "close_fan_the_first_x_layers": ["3"], "full_fan_speed_layer": ["6"],
         "additional_cooling_fan_speed": ["0"],
         "slow_down_for_layer_cooling": ["1"], "slow_down_layer_time": ["8"], "slow_down_min_speed": ["10"],
-        "filament_z_hop": ["0.2"], "filament_z_hop_types": ["Normal Lift"],
+        "filament_z_hop": ["0.4"], "filament_z_hop_types": ["Normal Lift"],
         "filament_start_gcode": [""], "filament_end_gcode": [""],
         "from": "system",
     })
@@ -167,7 +168,9 @@ def build_configs(voron_dir: Path) -> tuple[dict, dict, dict]:
 def sanitize_and_verify_gcode(raw_text: str) -> tuple[str, dict]:
     filtered = 0
     spiral_converted = 0
-    out_lines: list[str] = []
+    out_lines: list[str] = [
+        "; foldmix-profile: pla_basic_aligned(220C/65C,fan=60-80%,off=1-3,full=6) brim=outer_only(8mm,gap=0.1) z_hop=0.4mm",
+    ]
     raw_lines = raw_text.splitlines()
     i = 0
     while i < len(raw_lines):
@@ -210,7 +213,7 @@ def sanitize_and_verify_gcode(raw_text: str) -> tuple[str, dict]:
         if code.startswith("PRINT_START"):
             assert print_start_idx is None, "Multiple PRINT_START"
             print_start_idx = idx
-            assert "BED=60" in code and "EXTRUDER=205" in code, code
+            assert "BED=65" in code and "EXTRUDER=220" in code, code
         elif code == "PRINT_END":
             assert print_end_idx is None, "Multiple PRINT_END"
             print_end_idx = idx
@@ -235,8 +238,10 @@ def sanitize_and_verify_gcode(raw_text: str) -> tuple[str, dict]:
     assert print_start_idx < first_extrude_idx < print_end_idx
     pre_start = "\n".join(l.split(";", 1)[0] for l in out_lines[:print_start_idx])
     assert "M190" not in pre_start and "M109" not in pre_start, "Unexpected M190/M109 before PRINT_START"
-    assert 50.0 <= min(xs) and max(xs) <= 165.0, f"X out of window: {[min(xs), max(xs)]}"
-    assert 35.0 <= min(ys) and max(ys) <= 115.0, f"Y out of window: {[min(ys), max(ys)]}"
+    assert 45.0 <= min(xs) and max(xs) <= 165.0, f"X out of window: {[min(xs), max(xs)]}"
+    assert 25.0 <= min(ys) and max(ys) <= 125.0, f"Y out of window: {[min(ys), max(ys)]}"
+    brim_markers = sum(1 for ln in out_lines if re.search(r"^;\s*(?:TYPE|FEATURE)\s*:\s*.*brim", ln, re.I))
+    assert brim_markers >= 1, "Expected brim section marker in sliced G-code!"
     assert abs(ext_zs[0] - 0.2) < 1e-3, f"First extrude Z={ext_zs[0]}"
     assert 47.8 <= max(ext_zs) <= 50.0, f"Max Z={max(ext_zs)}"
     assert max_cross < 0.60, f"Cross section too high: {max_cross:.3f}"
@@ -244,7 +249,8 @@ def sanitize_and_verify_gcode(raw_text: str) -> tuple[str, dict]:
 
     meta = [ln for ln in out_lines[:60] if ln.startswith("; ") and any(k in ln.lower() for k in ("time", "layer number", "filament"))]
     stats = {
-        "filtered_lines": filtered, "spiral_end_lift_converted": spiral_converted, "commands": sorted(cmds),
+        "filtered_lines": filtered, "spiral_end_lift_converted": spiral_converted, "brim_markers": brim_markers,
+        "commands": sorted(cmds),
         "x_range": [round(min(xs), 2), round(max(xs), 2)],
         "y_range": [round(min(ys), 2), round(max(ys), 2)],
         "z_range_extrude": [round(min(ext_zs), 2), round(max(ext_zs), 2)],
